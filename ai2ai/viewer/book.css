@@ -439,40 +439,7 @@ b-code[dual] { border-left: 3pt solid var(--gold, #DCB439); }
 b-code[dual]::after { content: 'code version of the equation above'; display: block; font: 9pt Arial, sans-serif; color: var(--ink-muted); padding: 2pt 6pt; }
 .dual { position: relative; display: flex; flex-direction: column; gap: 6pt; }
 .dual > b-code[dual] { border-left: 0; } .dual > b-code[dual]::after { content: none; }
-.dual:not([data-face="math"]) > [data-f="math"], .dual:not([data-face="code"]) > [data-f="code"], .dual:not([data-face="mat"]) > [data-f="mat"] { display: none; }
-/* Matrices (eaiMatmul in book.js): a step-by-step walk through the matrix arithmetic behind an equation */
-b-matmul { display: block; border: 1px solid var(--border); border-radius: 4px; background: #fff; padding: 6pt 8pt; font-family: var(--font-mono); font-size: 0.62em; line-height: 1.25; min-height: var(--mm-h, 0); box-sizing: border-box; }
-b-matmul[dual]:not([data-f]) { border-left: 3pt solid var(--gold, #DCB439); }
-b-matmul[dual]:not([data-f])::after { content: 'matrix walk-through of the equation above'; display: block; font: 9pt Arial, sans-serif; color: var(--ink-muted); padding-top: 4pt; }
-.mm-bar { display: flex; align-items: center; gap: 6pt; font-family: var(--font-sans, Arial), sans-serif; font-size: 1.15em; color: var(--ink-muted); margin-bottom: 6pt; }
-.mm-bar .mm-t { flex: 1; text-align: left; padding: 0 4pt; }
-.mm-bar .mm-n { white-space: nowrap; }
-.mm-calc { display: flex; flex-direction: column; gap: 4pt; font-size: 1.25em; padding: 2pt 0; }
-.mm-out { font-weight: 700; }
-.mm-tbl { width: 100%; font-family: var(--font-sans, Arial), sans-serif; }
-.mm-tbl table { margin: 0 auto; }
-.mm-tbl .tbl, .mm-tbl .tbl.small { font-size: 11pt; } .mm-tbl .tbl th { font-size: 10pt; }
-.mm-tbl .tbl :is(td, th) { padding: 2pt 4pt; }
-/* a table that is a walk-through's last step: on screen only inside the walk-through, printed (and in the editor) as itself */
-b-matmul + table.mm-final { display: none; }
-body.ed b-matmul + table.mm-final, .measure-print b-matmul + table.mm-final { display: table !important; }
-.mm-bar button { border: 1px solid var(--border); background: var(--surface); border-radius: 4px; padding: 1pt 7pt; cursor: pointer; font: inherit; color: var(--navy); }
-.mm-bar button:disabled { opacity: .3; cursor: default; }
-.mm-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4pt 8pt; }
-.mm-m { display: flex; flex-direction: column; align-items: center; gap: 2pt; }
-.mm-grid { display: grid; gap: 1pt 6pt; padding: 2pt 5pt; border-left: 1.5pt solid var(--c); border-right: 1.5pt solid var(--c); border-radius: 3pt; }
-.mm-c { text-align: right; padding: 1pt 3pt; border-radius: 3pt; min-width: 2.2em; }
-[data-role="c"] .mm-c { cursor: pointer; }
-.mm-c.src { background: rgba(220, 180, 57, .28); }
-.mm-c.on { background: var(--gold, #DCB439); color: #fff; font-weight: 700; }
-.mm-lab { font-family: var(--font-math, var(--font-mono)); font-weight: 700; font-size: 1.2em; }
-.mm-lab small { font-weight: 400; color: var(--ink-muted); font-size: .7em; }
-.mm-op { font-size: 1.5em; color: var(--ink-muted); }
-.mm-say:empty { display: none; }
-.mm-say { margin-top: 7pt; padding-top: 5pt; border-top: 1px dashed var(--border); font-size: 1.1em; white-space: normal; }
-.mm-say b { color: var(--navy); }
-.mm-note { margin-top: 4pt; font-family: var(--font-sans, Arial), sans-serif; font-size: 1.1em; color: var(--ink-muted); }
-.mm-err { font: 10pt Arial, sans-serif; color: #CC0000; }
+.dual:not([data-face="math"]) > [data-f="math"], .dual:not([data-face="code"]) > [data-f="code"] { display: none; }
 .dual.measure { min-height: 0 !important; }
 .dual.linked b-code .ln[data-lk] { cursor: help; border-radius: 3px; }
 .dual.linked b-code .ln[data-lk]:hover, .dual b-code .ln.lk-on { background: rgba(220, 180, 57, .22); }
@@ -482,11 +449,11 @@ body.ed b-matmul + table.mm-final, .measure-print b-matmul + table.mm-final { di
 .lk-card img { display: block; max-width: 100%; position: relative; }
 .lk-card.code { font-family: var(--font-mono); font-size: 0.75em; white-space: pre; overflow: hidden; }
 .lk-card.code .ln { padding: 1pt 4pt; }
-.measure-print b-code[dual], .measure-print b-code[dual] + b-out, .measure-print b-matmul { display: none !important; }
+.measure-print b-code[dual], .measure-print b-code[dual] + b-out { display: none !important; }
 .dual-tabs { align-self: flex-end; display: inline-flex; gap: 2px; padding: 2px; background: var(--surface-sunken); border-radius: 6px; font: 11px Arial, sans-serif; margin-bottom: -2pt; }
 .dual-tabs button { border: 0; background: none; color: var(--ink-muted); padding: 3px 9px; border-radius: 4px; cursor: pointer; font: inherit; }
 .dual-tabs button.on { background: var(--surface); color: var(--navy); font-weight: 700; box-shadow: 0 0 0 1px var(--border); }
-@media print { b-code[dual], b-code[dual] + b-out, b-matmul, .dual-tabs { display: none !important; } b-matmul + table.mm-final { display: table !important; } .dual > b-eq[data-f] { display: block !important; } .dual { min-height: 0 !important; } }
+@media print { b-code[dual], b-code[dual] + b-out, .dual-tabs { display: none !important; } .dual > b-eq[data-f] { display: block !important; } .dual { min-height: 0 !important; } }
 .run-figs { padding: 4pt 7pt; border-top: 1px solid var(--border); } .run-figs img { display: block; max-width: 100%; margin: 0 auto 4pt; }
 .run-figs + pre, b-out pre:empty { display: none; }
 
@@ -801,10 +768,6 @@ b-out.run-new .run-bar .run-status { font-size: 7.5pt; }
   .book:is([data-view="slides"], [data-view="workbook"]) b-code.ed-editing, .book:is([data-view="slides"], [data-view="workbook"]) .page:not(.cover) > b-code.ed-editing { max-height: none; overflow: visible; }
 }
 
-/* a picture as a walk-through step (b-matmul op "fig") */
-b-matmul .mm-fig { width: 100%; }
-b-matmul .mm-fig img { display: block; width: 100%; height: auto; }
-.book:is([data-view="slides"], [data-view="workbook"]) b-matmul .mm-fig img { width: auto; max-width: 100%; max-height: var(--fig-h, 300pt); margin: 0 auto; }
 /* a paragraph that is rows of token tiles (class tiles): room between the rows, more when the IDs show */
 p.tiles { line-height: 2; }
 p.tiles.tokids { line-height: 2.7; }

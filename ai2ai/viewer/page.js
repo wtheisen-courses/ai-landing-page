@@ -169,134 +169,26 @@ function eaiLiveFig(fig) {
 // pd.read_csv("nd_football.csv") just works. Output replaces the printed output (the <b-out> right after the block).
 // The PDF and the editor never see any of this: the bar is web-only and only the published page and the viewer start it.
 // Self-contained on purpose: Book.snapshot() copies this function's source into the published page.
-// Matrices: <b-matmul spec='{"vars":{"X":[[1,2],…]},"steps":[{"op":"mul","a":"X","b":"w","out":"ŷ"}],"colors":{"X":"blue"}}'>
-// walks through the matrix arithmetic behind an equation, one step at a time. Steps: T (transpose), mul, add, inv (2×2),
-// calc ({"op":"calc","lines":[["h₁","σ(10·50 − …)","σ(−15)","0"], …]}: one worked line per row, the cells joined by =,
-// HTML allowed, the first cell is the name) and table (shows the table right after the block, which carries class
-// mm-final: on screen that table only appears as this last step, printed it stands in for the walk-through; Eric 2026-10-28)
-// and fig ({"op":"fig","src":"fig/forward-step-1.svg","alt":"…"}: a picture as the step, e.g. one forward pass drawn on
-// the network diagram; Eric 2026-10-29). Book.snapshot inlines the pictures into the spec so published pages carry them.
-// Tapping (or hovering) a cell of a product lights the row and column it comes from and writes the sum out in full.
-// In a Math | Code pair it becomes a third face, "Matrices" (see eaiDual). Not printed.
-function eaiMatmul() {
-  var HEX = { blue: '#002B5B', gold: '#B8920F', purple: '#674EA7', green: '#38761D', red: '#CC0000', navy: '#002B5B' };
-  function fmt(v) { if (Math.abs(v - Math.round(v)) < 1e-9) v = Math.round(v); else v = +v.toFixed(3); return (v < 0 ? '−' : '') + Math.abs(v); }
-  function paren(v) { return v < 0 ? '(' + fmt(v) + ')' : fmt(v); }
-  function T(m) { return m[0].map(function (_, j) { return m.map(function (r) { return r[j]; }); }); }
-  function mul(a, b) { return a.map(function (r) { return b[0].map(function (_, j) { return r.reduce(function (s, x, k) { return s + x * b[k][j]; }, 0); }); }); }
-  function add(a, b) { return a.map(function (r, i) { return r.map(function (x, j) { return x + b[i][j]; }); }); }
-  function figSrc(s) { s = String(s || ''); return /^(data:|https?:|\/)/.test(s) ? s : ((window.Book && window.Book.base) || '') + s; }
-  function inv(m) { var d = m[0][0] * m[1][1] - m[0][1] * m[1][0]; return [[m[1][1] / d, -m[0][1] / d], [-m[1][0] / d, m[0][0] / d]]; }
-  function one(el) {
-    var spec; try { spec = JSON.parse(el.getAttribute('spec') || '{}'); } catch (e) { el.innerHTML = '<div class="mm-err">Matrices: the spec isn\'t valid JSON (' + e.message + ')</div>'; return; }
-    var V = {}, steps = spec.steps || [], colors = spec.colors || {}, err = '';
-    Object.keys(spec.vars || {}).forEach(function (k) { V[k] = spec.vars[k]; });
-    steps.forEach(function (st) {
-      try {
-        if (st.op === 'T') V[st.out] = T(V[st.a]);
-        else if (st.op === 'mul') { if (V[st.a][0].length !== V[st.b].length) throw new Error(st.a + ' is ' + V[st.a].length + '×' + V[st.a][0].length + ' and ' + st.b + ' is ' + V[st.b].length + '×' + V[st.b][0].length); V[st.out] = mul(V[st.a], V[st.b]); }
-        else if (st.op === 'add') V[st.out] = add(V[st.a], V[st.b]);
-        else if (st.op === 'inv') V[st.out] = inv(V[st.a]);
-      } catch (e) { err = err || ('step "' + (st.out || '?') + '": ' + (e.message || 'unknown matrix')); }
-    });
-    if (err) { el.innerHTML = '<div class="mm-err">Matrices: ' + err + '</div>'; return; }
-    var col = function (name) { var c = colors[name] || colors[String(name).replace(/[ᵀ⁻¹()\s]/g, '')] || colors[String(name)[0]]; return HEX[c] || HEX.navy; };
-    function mat(name, role) {
-      var m = V[name], h = '<div class="mm-m" data-role="' + role + '"><div class="mm-grid" style="--c:' + col(name) + ';grid-template-columns:repeat(' + m[0].length + ',auto)">';
-      m.forEach(function (r, i) { r.forEach(function (x, j) { h += '<span class="mm-c" data-i="' + i + '" data-j="' + j + '">' + fmt(x) + '</span>'; }); });
-      return h + '</div><div class="mm-lab" style="color:' + col(name) + '">' + name + ' <small>' + m.length + '×' + m[0].length + '</small></div></div>';
-    }
-    var at = 0;
-    function draw() {
-      // ◀ ▶ together on the left, the title after them, the step counter on the right (Eric, 2026-10-28)
-      var st = steps[at], h = '<div class="mm-bar"><span class="mm-n">Step ' + (at + 1) + ' of ' + steps.length + '</span><span class="mm-t">' + (st.title || '') + '</span><button type="button" data-g="-1"' + (at ? '' : ' disabled') + '>◀</button><button type="button" data-g="1"' + (at < steps.length - 1 ? '' : ' disabled') + '>▶</button></div><div class="mm-row">';
-      if (st.op === 'T') h += mat(st.a, 'a') + '<span class="mm-op">→</span>' + mat(st.out, 'c');
-      else if (st.op === 'mul') h += mat(st.a, 'a') + '<span class="mm-op">·</span>' + mat(st.b, 'b') + '<span class="mm-op">=</span>' + mat(st.out, 'c');
-      else if (st.op === 'add') h += mat(st.a, 'a') + '<span class="mm-op">+</span>' + mat(st.b, 'b') + '<span class="mm-op">=</span>' + mat(st.out, 'c');
-      else if (st.op === 'inv') h += mat(st.a, 'a') + '<span class="mm-op">→</span>' + mat(st.out, 'c');
-      else if (st.op === 'calc') h += '<div class="mm-calc">' + (st.lines || []).map(function (l) { return '<div class="mm-line"><span class="mm-out">' + l[0] + '</span> = ' + l.slice(1).join(' = ') + '</div>'; }).join('') + '</div>';
-      else if (st.op === 'fig') h += '<div class="mm-fig"><img src="' + figSrc(st.src) + '" alt="' + String(st.alt || '').replace(/"/g, '&quot;') + '"></div>';
-      else if (st.op === 'table') { var t = el.nextElementSibling; h += t && t.tagName === 'TABLE' ? '<div class="mm-tbl"></div>' : '<div class="mm-err">Matrices: a table step needs the table right after this block</div>'; }
-      h += '</div><div class="mm-say"></div>' + (st.note ? '<div class="mm-note">' + st.note + '</div>' : '');
-      el.innerHTML = h;
-      var box = el.querySelector('.mm-tbl');
-      if (box) { var c = el.nextElementSibling.cloneNode(true); c.removeAttribute('data-b'); c.classList.remove('mm-final'); box.appendChild(c); }
-      pick(0, 0);
-    }
-    function pick(i, j) {
-      if (steps[at].op === 'calc' || steps[at].op === 'table' || steps[at].op === 'fig') return;
-      var st = steps[at], A = V[st.a], B = V[st.b], C = V[st.out], say = el.querySelector('.mm-say');
-      [].forEach.call(el.querySelectorAll('.mm-c'), function (c) { c.classList.remove('on', 'src'); });
-      var cell = function (role, r, c) { return el.querySelector('[data-role="' + role + '"] .mm-c[data-i="' + r + '"][data-j="' + c + '"]'); };
-      var mark = function (role, r, c) { var x = cell(role, r, c); if (x) x.classList.add('src'); };
-      var on = cell('c', i, j); if (on) on.classList.add('on');
-      var row = ' row ' + (i + 1) + ', column ' + (j + 1);
-      if (st.op === 'mul') {
-        var terms = [], k;
-        for (k = 0; k < A[0].length; k++) { mark('a', i, k); mark('b', k, j); terms.push(paren(A[i][k]) + '·' + paren(B[k][j])); }
-        say.innerHTML = '<b>' + st.out + '</b>' + row + ' = row ' + (i + 1) + ' of <b>' + st.a + '</b> · column ' + (j + 1) + ' of <b>' + st.b + '</b> = ' + terms.join(' + ') + ' = <b>' + fmt(C[i][j]) + '</b>';
-      } else if (st.op === 'add') { mark('a', i, j); mark('b', i, j); say.innerHTML = '<b>' + st.out + '</b>' + row + ' = ' + paren(A[i][j]) + ' + ' + paren(B[i][j]) + ' = <b>' + fmt(C[i][j]) + '</b>'; }
-      else if (st.op === 'T') { mark('a', j, i); say.innerHTML = '<b>' + st.out + '</b>' + row + ' is <b>' + st.a + '</b> row ' + (j + 1) + ', column ' + (i + 1) + ': rows become columns'; }
-      else if (st.op === 'inv') {
-        var a = A[0][0], b = A[0][1], c = A[1][0], d = A[1][1], det = a * d - b * c;
-        [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (p) { mark('a', p[0], p[1]); });
-        say.innerHTML = 'For a 2×2, swap the diagonal, negate the other two and divide by the determinant: ' + paren(a) + '·' + paren(d) + ' − ' + paren(b) + '·' + paren(c) + ' = <b>' + fmt(det) + '</b>. So <b>' + st.out + '</b> = 1/' + fmt(det) + ' · [' + fmt(d) + ', ' + fmt(-b) + '; ' + fmt(-c) + ', ' + fmt(a) + ']' + row.replace(' row', ', and its row') + ' is <b>' + fmt(C[i][j]) + '</b>';
-      }
-    }
-    el.onclick = function (e) {
-      var g = e.target.getAttribute && e.target.getAttribute('data-g'); if (g) { at = Math.max(0, Math.min(steps.length - 1, at + +g)); draw(); return; }
-      var c = e.target.closest && e.target.closest('[data-role="c"] .mm-c'); if (c) pick(+c.getAttribute('data-i'), +c.getAttribute('data-j'));
-    };
-    el.onpointerover = function (e) { var c = e.target.closest && e.target.closest('[data-role="c"] .mm-c'); if (c && e.pointerType === 'mouse') pick(+c.getAttribute('data-i'), +c.getAttribute('data-j')); };
-    // the tallest it gets: every step, and in each step every cell of the result picked (the sum written out under the
-    // matrices wraps to more lines for some cells than others)
-    el._tallest = function () {
-      var keep = at, h = 0; el.style.minHeight = ''; el.style.removeProperty('--mm-h');
-      for (at = 0; at < steps.length; at++) {
-        draw(); var C = V[steps[at].out] || [[0]];
-        for (var i = 0; i < C.length; i++) for (var j = 0; j < C[0].length; j++) { pick(i, j); h = Math.max(h, el.offsetHeight); }
-      }
-      at = keep; draw(); return h;
-    };
-    // a block on its own keeps that height, so stepping through it (or hovering its cells) never moves the page under it
-    // (Eric, 2026-10-28); inside a Math | Code pair eaiDual does the same for the whole pair. --mm-h is never saved.
-    el._lockH = function (tries) {
-      var p = el.parentElement; if (p && p.classList.contains('dual') && p.querySelector(':scope > b-eq')) return;   // a Math | Code pair: eaiDual locks it
-      if (!el.offsetParent) { if ((tries || 0) < 20) setTimeout(function () { el._lockH((tries || 0) + 1); }, 500); return; }   // not laid out yet
-      var h = el._tallest(); if (h) el.style.setProperty('--mm-h', h + 'px');
-    };
-    // pictures: lock the height again once they have all loaded (their size isn't known before)
-    var figs = steps.filter(function (s) { return s.op === 'fig'; }), left = figs.length;
-    figs.forEach(function (s) { var im = new Image(); im.onload = im.onerror = function () { if (--left === 0) el._lockH(); }; im.src = figSrc(s.src); });
-    if (steps.length) { draw(); requestAnimationFrame(function () { el._lockH(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { el._lockH(); }); }
-    else el.innerHTML = '<div class="mm-err">Matrices: no steps yet</div>';
-  }
-  window.eaiMatmulOne = one;
-  var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { [].forEach.call(document.querySelectorAll('b-matmul'), function (el) { if (el._lockH) el._lockH(); }); }, 250); });
-  [].forEach.call(document.querySelectorAll('b-matmul'), function (el) { if (!el._mm) { el._mm = 1; one(el); } });
-}
 // Math / Code: an equation followed by <b-code dual> (its code version) becomes one block with a Math | Code switch.
 // The pair keeps the taller of its two heights so switching never moves anything else on the page (ink stays put).
 // A navbar button flips every pair at once and is remembered in this browser. Print shows the equation only.
 function eaiDual() {
   var KEY = 'eai-dual', pairs = [];
-  if (typeof eaiMatmul === 'function') eaiMatmul();
   var get = function () { try { return localStorage.getItem(KEY) || 'math'; } catch (e) { return 'math'; } };
   var put = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
-  // an equation and the faces after it: a code version (b-code[dual], plus its output) and/or a matrix walk-through
+  // an equation and the face after it: a code version (b-code[dual], plus its output)
   [].forEach.call(document.querySelectorAll('b-eq'), function (eq) {
-    var faces = [['math', [eq]]], n = eq.nextElementSibling, code = null, mat = null;
+    var faces = [['math', [eq]]], n = eq.nextElementSibling, code = null;
     while (n) {
       if (n.tagName === 'B-CODE' && n.hasAttribute('dual') && !code) { code = [n]; if (n.nextElementSibling && n.nextElementSibling.tagName === 'B-OUT') { n = n.nextElementSibling; code.push(n); } }
-      else if (n.tagName === 'B-MATMUL' && n.hasAttribute('dual') && !mat) mat = [n];
       else break;
       n = n.nextElementSibling;
     }
-    if (mat) faces.push(['mat', mat]); if (code) faces.push(['code', code]);
+    if (code) faces.push(['code', code]);
     if (faces.length < 2) return;
     var box = document.createElement('div'); box.className = 'dual'; box._faces = faces.map(function (f) { return f[0]; });
     var tabs = document.createElement('div'); tabs.className = 'dual-tabs'; tabs.setAttribute('role', 'tablist');
-    tabs.innerHTML = faces.map(function (f) { return '<button type="button" data-m="' + f[0] + '" role="tab">' + { math: 'Math', mat: 'Matrices', code: 'Code' }[f[0]] + '</button>'; }).join('');
+    tabs.innerHTML = faces.map(function (f) { return '<button type="button" data-m="' + f[0] + '" role="tab">' + { math: 'Math', code: 'Code' }[f[0]] + '</button>'; }).join('');
     eq.before(box); box.appendChild(tabs);
     faces.forEach(function (f) { f[1].forEach(function (el) { el.setAttribute('data-f', f[0]); box.appendChild(el); }); });
     tabs.addEventListener('click', function (e) { var m = e.target.getAttribute && e.target.getAttribute('data-m'); if (m) show(box, m); });
@@ -308,11 +200,11 @@ function eaiDual() {
     box.setAttribute('data-face', m); box.classList.toggle('show-code', m === 'code');
     [].forEach.call(box.querySelectorAll('.dual-tabs button'), function (b) { var on = b.getAttribute('data-m') === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   }
-  function fit() {   // reserve the tallest face (and the tallest step of a matrix walk-through)
+  function fit() {   // reserve the tallest face
     pairs.forEach(function (box) {
       var cur = box.getAttribute('data-face') || 'math', h = 0; box.style.minHeight = '';
       box.classList.add('measure');
-      box._faces.forEach(function (f) { show(box, f); var mm = f === 'mat' && box.querySelector('b-matmul'); if (mm && mm._tallest) mm.style.minHeight = mm._tallest() + 'px'; h = Math.max(h, box.offsetHeight); });
+      box._faces.forEach(function (f) { show(box, f); h = Math.max(h, box.offsetHeight); });
       box.classList.remove('measure'); show(box, cur); box.style.minHeight = h + 'px';
     });
   }
