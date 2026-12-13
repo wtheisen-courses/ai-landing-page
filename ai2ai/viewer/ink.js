@@ -204,7 +204,7 @@ function eaiInk(opts) {
   // drawn where the block is on this page, which the web lays out a little differently: moved with it, and on a figure
   // or drawing scaled with it. One with no anchor, or whose block isn't on the page, is drawn where it was written.
   var anchored = false;
-  // Strokes written together (a word, a line of writing, an equation: bounds within 16 pt across, 3 pt up and down, on
+  // Strokes written together (a word, a line of writing, an equation: bounds within 16 pt across, 8 pt up and down, on
   // the same page with the same tag) are placed as one piece, on one anchor, as the editor does (InkAnchors.words).
   function box(s) {
     var xs = s.pts.map(function (q) { return q[0]; }), ys = s.pts.map(function (q) { return q[1]; });
@@ -216,7 +216,7 @@ function eaiInk(opts) {
     for (var i = 0; i < ss.length; i++) for (var j = i + 1; j < ss.length; j++) {
       var a = bs[i], b = bs[j];
       if (!a || !b || ss[i].p !== ss[j].p || (ss[i].f || '') !== (ss[j].f || '')) continue;
-      if (a[0] - 8 <= b[2] + 8 && b[0] - 8 <= a[2] + 8 && a[1] - 1.5 <= b[3] + 1.5 && b[1] - 1.5 <= a[3] + 1.5) { var ri = root(i), rj = root(j); if (ri !== rj) up[Math.max(ri, rj)] = Math.min(ri, rj); }
+      if (a[0] - 8 <= b[2] + 8 && b[0] - 8 <= a[2] + 8 && a[1] - 4 <= b[3] + 4 && b[1] - 4 <= a[3] + 4) { var ri = root(i), rj = root(j); if (ri !== rj) up[Math.max(ri, rj)] = Math.min(ri, rj); }
     }
     var g = {}; ss.forEach(function (s, i) { (g[root(i)] = g[root(i)] || []).push(s); });
     Object.keys(g).forEach(function (k) {
