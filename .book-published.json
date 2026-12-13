@@ -1,40 +1,40 @@
 {
  "_ink": {
   "agents": [
-   "2026-12-03"
+   "lecture"
   ],
   "attention": [
-   "2026-12-02"
+   "lecture"
   ],
   "backprop": [
-   "2026-12-02"
+   "lecture"
   ],
   "bptt": [
-   "2026-12-02"
+   "lecture"
   ],
   "cnn": [
-   "2026-12-03"
+   "lecture"
   ],
   "eval": [
-   "2026-12-02"
+   "lecture"
   ],
   "ffn": [
-   "2026-12-02"
+   "lecture"
   ],
   "reasoning": [
-   "2026-12-03"
+   "lecture"
   ],
   "review-02-01": [
-   "2026-12-07"
+   "lecture"
   ],
   "rl": [
-   "2026-12-02"
+   "lecture"
   ],
   "rnn": [
-   "2026-12-02"
+   "lecture"
   ],
   "transformer": [
-   "2026-12-02"
+   "lecture"
   ]
  },
  "_last": {
