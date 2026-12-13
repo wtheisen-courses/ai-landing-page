@@ -227,7 +227,7 @@ function eaiInk(opts) {
         if (a.length >= 5 && cx >= a[1] && cx <= a[1] + a[3] && cy >= a[2] && cy <= a[2] + a[4] && (!pick || a[3] * a[4] < pick[3] * pick[4])) pick = a;
         var key = JSON.stringify(a); pts[key] = (pts[key] || 0) + s.pts.length; });
       if (!pick) { var best = -1; w.forEach(function (s) { var n = pts[JSON.stringify(s.a)]; if (n > best) { best = n; pick = s.a; } }); }
-      w.forEach(function (s) { Object.defineProperty(s, '_w', { value: { a: pick, c: [cx, cy] }, configurable: true, writable: true }); });   // (not saved)
+      w.forEach(function (s) { Object.defineProperty(s, '_w', { value: { a: pick, c: [cx, cy], t: bb[1] }, configurable: true, writable: true }); });   // (not saved)
     });
   }
   function placedPts(s) {
@@ -238,10 +238,13 @@ function eaiInk(opts) {
     var x = (r.left - pr.left) * k, y = (r.top - pr.top) * k, w = r.width * k, h = r.height * k;
     var pic = a.length >= 5 && a[3] > 0.5 && a[4] > 0.5 && (el.matches('b-fig, svg.draw, figure, img') || !!el.querySelector(':scope > svg.draw, :scope > img'));
     var bb = box(s), cx = s._w ? s._w.c[0] : (bb[0] + bb[2]) / 2, cy = s._w ? s._w.c[1] : (bb[1] + bb[3]) / 2;
+    // written in the space under its block (Eric, 2026-12-13): kept as far below the block's bottom as it was (InkAnchors)
+    var top = s._w ? s._w.t : bb[1], under = !pic && a.length >= 5 && top >= a[2] + a[4] - 1;
     var on = pic && cx >= a[1] - 4 && cx <= a[1] + a[3] + 4 && cy >= a[2] - 4 && cy <= a[2] + a[4] + 4;
     return s.pts.map(function (q) {
       var o = q.slice();
       if (on) { o[0] = r1(x + (q[0] - a[1]) * w / a[3]); o[1] = r1(y + (q[1] - a[2]) * h / a[4]); }
+      else if (under) { o[0] = r1(q[0] + x - a[1]); o[1] = r1(q[1] + y + h - a[2] - a[4]); }   // (under its block: as far below its bottom)
       else { o[0] = r1(q[0] + x - a[1]); o[1] = r1(q[1] + y - a[2]); }
       return o;
     });
