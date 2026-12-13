@@ -199,9 +199,31 @@ function eaiInk(opts) {
   }
   function pgW(pg) { return window.Book && Book.pageW ? Book.pageW(pg) : (parseFloat(getComputedStyle(pg).width) > 700 ? 720 : 432); }   // the page's width in pt (Lecture pages are 720)
   function toPt(pg, e) { var r = rectOf(pg), k = pgW(pg) / r.width; return [r1((e.clientX - r.left) * k), r1((e.clientY - r.top) * k), Math.round((e.pressure > 0 ? e.pressure : 0.5) * 100) / 100]; }
+  // Every stroke on its block (Bill's Editor, 2026-12-13; docs/ink.md "Every stroke on its block"): a stroke with an
+  // anchor ("a": [block, x, y, w, h], that block's frame in page pt when it was written, in the editor's layout) is
+  // drawn where the block is on this page, which the web lays out a little differently: moved with it, and on a figure
+  // or drawing scaled with it. One with no anchor, or whose block isn't on the page, is drawn where it was written.
+  var anchored = false;
+  function placedPts(s) {
+    var a = s.a; if (!a || !s.pts || !s.pts.length) return s.pts;
+    anchored = true;
+    var pg = document.getElementById(s.p), el = pg && pg.querySelector('[data-b="' + a[0] + '"]'); if (!el) return s.pts;
+    var pr = rectOf(pg), k = pgW(pg) / (pr.width || 1), r = rectOf(el);
+    var x = (r.left - pr.left) * k, y = (r.top - pr.top) * k, w = r.width * k, h = r.height * k;
+    var pic = a.length >= 5 && a[3] > 0.5 && a[4] > 0.5 && (el.matches('b-fig, svg.draw, figure, img') || !!el.querySelector(':scope > svg.draw, :scope > img'));
+    var xs = s.pts.map(function (q) { return q[0]; }), ys = s.pts.map(function (q) { return q[1]; });
+    var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+    var on = pic && cx >= a[1] - 4 && cx <= a[1] + a[3] + 4 && cy >= a[2] - 4 && cy <= a[2] + a[4] + 4;
+    return s.pts.map(function (q) {
+      var o = q.slice();
+      if (on) { o[0] = r1(x + (q[0] - a[1]) * w / a[3]); o[1] = r1(y + (q[1] - a[2]) * h / a[4]); }
+      else { o[0] = r1(q[0] + x - a[1]); o[1] = r1(q[1] + y - a[2]); }
+      return o;
+    });
+  }
   function drawStroke(s) {
     var pg = document.getElementById(s.p); if (!pg) return null;
-    var el = document.createElementNS(NS, 'path'); paint(el, s);
+    var el = document.createElementNS(NS, 'path'); paint(el, s.a ? Object.assign({}, s, { pts: placedPts(s) }) : s);
     if (s.o && s.o < 1) el.setAttribute('opacity', s.o);
     if (s.n) el.setAttribute('class', 'ink-note');
     el._s = s; overlay(pg).appendChild(el); return el;
@@ -221,6 +243,8 @@ function eaiInk(opts) {
     pages().forEach(overlay);
     applyCode();
   }
+  // (anchored strokes are placed by the page's layout: again once the fonts are in, which can move the blocks)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (anchored) render(); });
   addEventListener('resize', function () { pages().forEach(function (p) { if (p.querySelector(':scope > svg.ink')) overlay(p); }); });
 
   // ---------------------------------------------------------------- navbar: Notes picker and Pen button
@@ -662,7 +686,7 @@ function eaiInk(opts) {
             var page = at[st.p], el = document.getElementById(st.p); if (!page || !el || !st.pts || !st.pts.length) return;
             if (joined.indexOf(page) < 0) { page.pushOperators(PDFLib.setLineJoin(PDFLib.LineJoinStyle.Round)); joined.push(page); }
             var size = page.getSize(), k = size.width / pgW(el);
-            page.drawSvgPath(pathD(tidy(st.pts)), { x: 0, y: size.height, scale: k, borderColor: hexRGB(st.c), borderWidth: (st.o ? st.w : r1(st.w * 1.6)) * k,
+            page.drawSvgPath(pathD(tidy(placedPts(st))), { x: 0, y: size.height, scale: k, borderColor: hexRGB(st.c), borderWidth: (st.o ? st.w : r1(st.w * 1.6)) * k,
               borderOpacity: st.o || 1, borderLineCap: PDFLib.LineCapStyle.Round });
           });
         });
