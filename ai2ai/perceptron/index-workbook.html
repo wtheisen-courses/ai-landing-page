@@ -251,7 +251,7 @@
   <h2 data-b="m2f38">Linear Transformations (a note)</h2>
   <p data-b="a864x">If we wanted to <b class="take">predict the output of a new point</b>, we can perform the <b class="def">dot product</b>:</p>
   <div class="fillbox" style="height: 82.8pt;"></div>
-  <p data-b="j21j4">The <b-m tex="x_0 = 1"><span class="c blue sym" data-at="0,3" data-k="x">x<sub>0</sub></span> = 1</b-m> in front of the square footage is what lets <b-m tex="ω_0"><span class="c purple sym" data-at="0,3" data-k="ω">ω<sub>0</sub></span></b-m>, the intercept, join the dot product.</p>
+  <p data-b="j21j4">The <b-m tex="x_0 = 1"><span class="c red sym" data-at="0,3" data-k="x">x<sub>0</sub></span> = 1</b-m> in front of the square footage is what lets <b-m tex="ω_0"><span class="c blue sym" data-at="0,3" data-k="ω">ω<sub>0</sub></span></b-m>, the intercept, join the dot product.</p>
   
 <div class="foot" data-rt=""><span>Perceptrons · Section 1: Linear classifiers</span><span>03</span></div></section>
 
@@ -809,7 +809,7 @@ z
   <p data-b="dyutz"><b class="def">Activation Function</b>: a function applied to a neuron's weighted sum that determines the neuron's output.</p>
   <b-eq data-b="s74wb" class="">
     <eq-row note="linear transformation">z = \omega_1 x_1 + \omega_2 x_2 + \dots + b</eq-row>
-  <div class="eq-ml" data-rt=""><div class="eqml flush" role="math"><div class="eqml-n"></div><div class="eqml-e"><div class="eqml-note">linear transformation</div><math display="block" displaystyle="true" style="display:inline-block"><mrow><mi mathvariant="normal">z</mi><mo>=</mo><mrow class="sym sym-674EA7 sa-4-12"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#674EA7;"><mi mathvariant="normal">𝛚</mi><mn>𝟏</mn></msub></mrow></mrow><mrow class="sym sym-1155CC sa-13-16"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝐱</mi><mn>𝟏</mn></msub></mrow></mrow><mo>+</mo><mrow class="sym sym-674EA7 sa-19-27"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#674EA7;"><mi mathvariant="normal">𝛚</mi><mn>𝟐</mn></msub></mrow></mrow><mrow class="sym sym-1155CC sa-28-31"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝐱</mi><mn>𝟐</mn></msub></mrow></mrow><mo>+</mo><mi mathvariant="normal">⋯</mi><mo>+</mo><mi mathvariant="normal">b</mi></mrow></math></div></div></div></b-eq>
+  <div class="eq-ml" data-rt=""><div class="eqml flush" role="math"><div class="eqml-n"></div><div class="eqml-e"><div class="eqml-note">linear transformation</div><math display="block" displaystyle="true" style="display:inline-block"><mrow><mi mathvariant="normal">z</mi><mo>=</mo><mrow class="sym sym-1155CC sa-4-12"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝛚</mi><mn>𝟏</mn></msub></mrow></mrow><mrow class="sym sym-CC0000 sa-13-16"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#CC0000;"><mi mathvariant="normal">𝐱</mi><mn>𝟏</mn></msub></mrow></mrow><mo>+</mo><mrow class="sym sym-1155CC sa-19-27"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝛚</mi><mn>𝟐</mn></msub></mrow></mrow><mrow class="sym sym-CC0000 sa-28-31"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#CC0000;"><mi mathvariant="normal">𝐱</mi><mn>𝟐</mn></msub></mrow></mrow><mo>+</mo><mi mathvariant="normal">⋯</mi><mo>+</mo><mi mathvariant="normal">b</mi></mrow></math></div></div></div></b-eq>
   
 <div class="foot" data-rt=""><span>Perceptrons · Section 1: Linear classifiers</span><span>07</span></div></section>
 
@@ -1141,9 +1141,9 @@ z
 
 <section class="page" id="lec-exam" data-view="slides workbook" data-topic="learning-rule" style="--gap: 22pt;">
   <h2 data-b="vyrge">Perceptron Math (Old Exam Question)</h2>
-  <aside class="qc exam" data-qsrc="wb01-perceptron-math" data-b="dypmb"><b>33.</b> Given below is a Perceptron. Using the Step function between <span class="num">−1</span> and <span class="num">1</span> as the activation function, classify the three points given below. Then update the Perceptron weights for each misclassified sample and record the new weights.<br><b-m tex="ω = (1.2, 0.7, 0.2, 0.5)"><span class="c purple sym" data-at="0,1" data-k="ω">ω</span> = (1.2, 0.7, 0.2, 0.5)</b-m>, <b-m tex="η = 0.2"><span class="c red sym" data-at="0,1" data-k="η">η</span> = 0.2</b-m><table class="tbl small num">
+  <aside class="qc exam" data-qsrc="wb01-perceptron-math" data-b="dypmb"><b>33.</b> Given below is a Perceptron. Using the Step function between <span class="num">−1</span> and <span class="num">1</span> as the activation function, classify the three points given below. Then update the Perceptron weights for each misclassified sample and record the new weights.<br><b-m tex="ω = (1.2, 0.7, 0.2, 0.5)"><span class="c blue sym" data-at="0,1" data-k="ω">ω</span> = (1.2, 0.7, 0.2, 0.5)</b-m>, <b-m tex="η = 0.2"><span class="c red sym" data-at="0,1" data-k="η">η</span> = 0.2</b-m><table class="tbl small num">
   <thead>
-    <tr><th>Samples</th><th><b-m tex="X_1">X<sub>1</sub></b-m></th><th><b-m tex="X_2">X<sub>2</sub></b-m></th><th><b-m tex="X_3">X<sub>3</sub></b-m></th><th><b-m tex="Y">Y</b-m></th></tr>
+    <tr><th>Samples</th><th><b-m tex="X_1"><span class="c red sym" data-at="0,3" data-k="X">X<sub>1</sub></span></b-m></th><th><b-m tex="X_2"><span class="c red sym" data-at="0,3" data-k="X">X<sub>2</sub></span></b-m></th><th><b-m tex="X_3"><span class="c red sym" data-at="0,3" data-k="X">X<sub>3</sub></span></b-m></th><th><b-m tex="Y">Y</b-m></th></tr>
   </thead>
   <tbody>
     <tr><td><b-m tex="S_1">S<sub>1</sub></b-m></td><td>2</td><td>3</td><td>−1</td><td>1</td></tr>
@@ -3024,7 +3024,7 @@ z
 
 
 <div class="card-defs" aria-hidden="true"><div class="card-def" data-card="expected-value"><h2 data-b="y6i4v">Expected value</h2>
-  <p data-b="t9vre"><b class="def">Expected value</b>: <b-m tex="𝔼[X]">𝔼[X]</b-m>, the average of a random number <b-m tex="X">X</b-m> over infinitely many tries.</p>
+  <p data-b="t9vre"><b class="def">Expected value</b>: <b-m tex="𝔼[X]">𝔼[<span class="c red sym" data-at="3,4" data-k="X">X</span>]</b-m>, the average of a random number <b-m tex="X"><span class="c red sym" data-at="0,1" data-k="X">X</span></b-m> over infinitely many tries.</p>
   <p data-b="kpzes">Our best <b class="ex">FrozenLake</b> policy's return has <b-m tex="𝔼[G]">𝔼[G]</b-m> = <span class="num">0.744</span>, its chance of reaching the goal.</p></div><div class="card-def" data-card="model"><h2 data-b="pu93p">Model</h2>
   <p data-b="k98bu"><b class="def">Model</b>: the agent's own guess at what the environment will do next, which state follows and what reward comes with it.</p>
   <p data-b="h6hnd">With a model the agent can <b class="take">plan</b> before it acts (<b class="def">model-based</b>). Without one it learns only from what happens (<b class="def">model-free</b>).</p></div><div class="card-def" data-card="pd-read-csv"><h2 data-b="udail">pd.read_csv</h2>
@@ -3043,7 +3043,7 @@ z
 <section class="page glossary" id="glossary" data-view="workbook" style="--gap: 22pt;">
 <h2>Glossary</h2>
 <div class="gl-card"><h3 data-b="y6i4v">Expected value</h3>
-  <p data-b="t9vre"><b class="def">Expected value</b>: <b-m tex="𝔼[X]">𝔼[X]</b-m>, the average of a random number <b-m tex="X">X</b-m> over infinitely many tries.</p>
+  <p data-b="t9vre"><b class="def">Expected value</b>: <b-m tex="𝔼[X]">𝔼[<span class="c red sym" data-at="3,4" data-k="X">X</span>]</b-m>, the average of a random number <b-m tex="X"><span class="c red sym" data-at="0,1" data-k="X">X</span></b-m> over infinitely many tries.</p>
   <p data-b="kpzes">Our best <b class="ex">FrozenLake</b> policy's return has <b-m tex="𝔼[G]">𝔼[G]</b-m> = <span class="num">0.744</span>, its chance of reaching the goal.</p></div>
 <div class="gl-card"><h3 data-b="pu93p">Model</h3>
   <p data-b="k98bu"><b class="def">Model</b>: the agent's own guess at what the environment will do next, which state follows and what reward comes with it.</p>

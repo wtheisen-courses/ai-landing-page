@@ -1440,7 +1440,7 @@ L 63.24 61.766
   <p data-b="yd132">The two "dame"s get exactly the same input, so the only way to tell them apart is what the cell remembers. In this unit <b class="take">the cell state is <span class="num">−0.38</span> at the first "dame" and <span class="num">−6.33</span> at the second</b>, and the hidden state passes that on as <span class="num">−0.36</span> and <span class="num">−1.00</span>. Notice the forget gate, <span class="num">0.97</span> on the second "old" and "notre", keeping almost all of the old cell state each word.</p>
 <div class="foot" data-rt=""><span>Backpropagation Through Time · Section 3: LSTMs and GRUs</span><span>16</span></div></section>
 
-<section class="page" id="cell-memory" data-view="reading" data-topic="lstm vanishing" style="--gap: 19.4pt;">
+<section class="page" id="cell-memory" data-view="reading" data-topic="lstm vanishing" style="--gap: 19.5pt;">
   <h2 data-b="zmqco">Memory in the Cell State</h2>
   <p data-b="ha4xy">Pictured below is the same unit across the whole chorus. The cell state wanders well outside <span class="num">−1</span> to <span class="num">1</span>, while the hidden state, squashed by its tanh, never does:</p>
   <b-fig src="fig/lstm-memory.svg" alt="One unit of the trained LSTM across the 50 words: its cell state (navy) climbs to about 2.7 by word 12 and sinks steadily to about -8 at word 35, its hidden state (gold) stays between -1 and 1. The two dames are marked." data-pool="lstm-memory" data-b="mgka3" style="--ar: 2.560;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 384 150" xmlns="http://www.w3.org/2000/svg" version="1.1">

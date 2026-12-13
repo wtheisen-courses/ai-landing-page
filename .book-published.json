@@ -38,42 +38,23 @@
   ]
  },
  "_last": {
-  "at": "2026-12-12T01:25:04Z",
+  "at": "2026-12-12T23:58:55Z",
   "event": "schedule",
   "failed": [],
   "ok": [
    "agents",
    "attention",
    "backprop",
-   "ballm-attention",
-   "ballm-attnvar",
-   "ballm-blocks",
-   "ballm-bpe",
-   "ballm-embeddings",
-   "ballm-evals",
-   "ballm-hdd",
-   "ballm-irishqwen",
-   "ballm-loss",
-   "ballm-mha",
-   "ballm-moe",
-   "ballm-optim",
-   "ballm-rag-lora",
-   "ballm-reasoning",
-   "ballm-rnn",
-   "ballm-tokenization",
    "bptt",
    "cnn",
    "eval",
    "ffn",
    "linreg",
    "optreg",
-   "pca",
    "perceptron",
    "reasoning",
-   "review-02-01",
    "rl",
    "rnn",
-   "search",
    "svm",
    "transformer"
   ],
@@ -83,19 +64,6 @@
    ],
    "backprop": [
     "chain",
-    "glossary"
-   ],
-   "ballm-blocks": [
-    "glossary-2"
-   ],
-   "ballm-hdd": [
-    "normalization"
-   ],
-   "ballm-loss": [
-    "r-vectors"
-   ],
-   "ballm-optim": [
-    "multilayer-backprop",
     "glossary"
    ],
    "bptt": [
@@ -109,6 +77,9 @@
     "p-td0si",
     "glossary"
    ],
+   "linreg": [
+    "issue"
+   ],
    "rnn": [
     "glossary-2"
    ],
@@ -117,21 +88,21 @@
     "glossary-2"
    ]
   },
-  "run": "48912554829"
+  "run": "49043015195"
  },
  "agents": {
-  "at": "2026-12-12T01:25:18Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:07Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/agents"
  },
  "attention": {
-  "at": "2026-12-12T01:25:23Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:13Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/attention"
  },
  "backprop": {
-  "at": "2026-12-12T01:25:30Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:20Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/backprop"
  },
  "ballm-attention": {
@@ -215,33 +186,33 @@
   "web": "ballm/tokenization"
  },
  "bptt": {
-  "at": "2026-12-12T01:27:11Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:27Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/bptt"
  },
  "cnn": {
-  "at": "2026-12-12T01:27:24Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:41Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/cnn"
  },
  "eval": {
-  "at": "2026-12-12T01:27:30Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:50Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/eval"
  },
  "ffn": {
-  "at": "2026-12-12T01:27:37Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-12T23:59:59Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/ffn"
  },
  "linreg": {
-  "at": "2026-12-12T01:27:43Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:05Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/linreg"
  },
  "optreg": {
-  "at": "2026-12-12T01:27:49Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:12Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/optreg"
  },
  "pca": {
@@ -250,13 +221,13 @@
   "web": "ai2ai/pca"
  },
  "perceptron": {
-  "at": "2026-12-12T01:28:00Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:18Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/perceptron"
  },
  "reasoning": {
-  "at": "2026-12-12T01:28:05Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:24Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/reasoning"
  },
  "review-02-01": {
@@ -265,13 +236,13 @@
   "web": "ai2ai/review-02-01"
  },
  "rl": {
-  "at": "2026-12-12T01:28:17Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:32Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/rl"
  },
  "rnn": {
-  "at": "2026-12-12T01:28:24Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:40Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/rnn"
  },
  "search": {
@@ -280,13 +251,13 @@
   "web": "ai2ai/search"
  },
  "svm": {
-  "at": "2026-12-12T01:28:35Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:47Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/svm"
  },
  "transformer": {
-  "at": "2026-12-12T01:28:41Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T00:00:54Z",
+  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
   "web": "ai2ai/transformer"
  }
 }
