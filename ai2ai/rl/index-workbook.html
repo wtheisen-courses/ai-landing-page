@@ -996,7 +996,7 @@ L 330.24 161.5
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 2: Exploration vs. Exploitation</span><span>11</span></div></section>
 
 <section class="page" id="p-2ck51" data-view="workbook" data-topic="explore-exploit epsilon-greedy ucb" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r22" data-b="zswr5"><b>Q1.</b> Explain the exploration vs. exploitation trade-off. How do ε-greedy and UCB1 each handle it?</aside>
+  <aside class="qc" data-qsrc="wb02-r22" data-b="zswr5"><b>Q1.</b> Explain the exploration vs. exploitation trade-off. How do ε-greedy and UCB1 each handle it?<div class="ans-bill" hidden="">Exploit best known arm vs. explore others to learn more<br>ε-greedy: random action with prob. ε, else best<br>UCB1: bonus <b-m tex="2\sqrt{\ln N / n_i}">2√{\ln N / n<sub>i</sub>}</b-m> for rarely tried arms, explores on purpose</div></aside>
   <div class="wbox" style="height: 90pt" data-b="ln2ea"></div>
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 2: Exploration vs. Exploitation</span><span>12</span></div></section>
 
@@ -5121,7 +5121,7 @@ L 380.16 139.5
 
 <section class="page" id="lec-exam-qtable" data-view="slides workbook" data-topic="dqn q-learning" style="--gap: 22pt;">
   <h2 data-b="uichb">Q-Lookup Tables (Old Exam Question)</h2>
-  <aside class="qc exam" data-qsrc="ex02-13" data-b="o31el"><b>Old exam question:</b> What is a <b class="def">Q-lookup table</b>? What did we replace these with in deep <b class="def">reinforcement learning</b>?</aside>
+  <aside class="qc exam" data-qsrc="ex02-13" data-b="o31el"><b>Old exam question:</b> What is a <b class="def">Q-lookup table</b>? What did we replace these with in deep <b class="def">reinforcement learning</b>?<div class="ans-bill" hidden="">Dictionary of state:value pairs<br>Use a neural network</div></aside>
   
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 4: Games</span><span>25</span></div></section>
 
@@ -5247,7 +5247,7 @@ L 380.16 139.5
     <tr><td><u class="fill blank" style="width: 52.8pt;">&nbsp;</u></td><td><b>DQN</b></td><td><b>I.</b> Feedback the agent gets after an action</td></tr>
     <tr><td><u class="fill blank" style="width: 51.6pt;">&nbsp;</u></td><td><b>MCTS</b></td><td><b>J.</b> Learns the value of each state-action pair</td></tr>
   </tbody>
-</table></aside>
+</table><div class="ans-bill" hidden="">C, F, I, A, H, E, J, B, G, D</div></aside>
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 4: Games</span><span>30</span></div></section>
 
 <section class="page" id="lec-alphazero" data-view="slides workbook" data-topic="self-play mcts" style="--gap: 22pt;">
@@ -5259,7 +5259,7 @@ L 380.16 139.5
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 4: Games</span><span>31</span></div></section>
 
 <section class="page" id="p-uf4qy" data-view="workbook" data-topic="self-play mcts" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r23" data-b="kfhpz"><b>Q3.</b> How did AlphaZero surpass AlphaGo Zero without learning from human games? What role does self-play play?</aside>
+  <aside class="qc" data-qsrc="wb02-r23" data-b="kfhpz"><b>Q3.</b> How did AlphaZero surpass AlphaGo Zero without learning from human games? What role does self-play play?<div class="ans-bill" hidden="">Self-play only, MCTS guided by its network → games become training data → stronger network. Always an opponent at its own level</div></aside>
   <div class="wbox" style="height: 90pt" data-b="pndzy"></div>
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 4: Games</span><span>32</span></div></section>
 
@@ -5321,7 +5321,7 @@ L 380.16 139.5
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 5: Policy-Based RL</span><span>35</span></div></section>
 
 <section class="page" id="p-tpqef" data-view="workbook" data-topic="rl-types actor-critic policy" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r24" data-b="spopt"><b>Q4.</b> What is the difference between value-based and policy-based reinforcement learning? Where do actor-critic methods fit?</aside>
+  <aside class="qc" data-qsrc="wb02-r24" data-b="spopt"><b>Q4.</b> What is the difference between value-based and policy-based reinforcement learning? Where do actor-critic methods fit?<div class="ans-bill" hidden="">Value-based: learn state/action values, act greedily (Q-table, DQN)<br>Policy-based: learn the policy directly (policy gradients, PPO)<br>Actor-critic: both, actor picks, critic scores it</div></aside>
   <div class="wbox" style="height: 90pt" data-b="z87w9"></div>
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 5: Policy-Based RL</span><span>36</span></div></section>
 
@@ -5390,7 +5390,9 @@ L 380.16 139.5
 
 <div class="card-defs" aria-hidden="true"><div class="card-def" data-card="action"><h2 data-b="u3kyf">Action</h2>
   <p data-b="olemj"><b class="def">Action</b>: one of the moves the agent can make in a <b class="def">state</b>.</p>
-  <p data-b="lc5kt">On <b class="ex">FrozenLake</b> there are <span class="num">4</span>: left, down, right and up. The ice decides where we actually end up.</p></div><div class="card-def" data-card="agent"><h2 data-b="h53cc">Agent</h2>
+  <p data-b="lc5kt">On <b class="ex">FrozenLake</b> there are <span class="num">4</span>: left, down, right and up. The ice decides where we actually end up.</p></div><div class="card-def" data-card="action-value"><h2 data-b="fvyfm">Action value</h2>
+  <p data-b="u7u7d"><b class="def">Action value</b>: <b-m tex="q_*(a)">q<sub>*</sub>(a)</b-m>, the reward we expect from action <b-m tex="a">a</b-m>. We never see it, so we estimate it with <b-m tex="Q_t(a)"><span class="c gold sym" data-at="0,3" data-k="Q">Q<sub>t</sub></span>(a)</b-m>.</p>
+  <p data-b="vt10t">Arm <b class="ex">9</b> of our bandit has <b-m tex="q_*">q<sub>*</sub></b-m> = <span class="num">2.83</span>.</p></div><div class="card-def" data-card="agent"><h2 data-b="h53cc">Agent</h2>
   <p data-b="hxp44"><b class="def">Agent</b>: a model using <b class="def">tools</b> in a loop (Anthropic, <span class="num">2024</span>).</p>
   <svg class="draw" viewBox="0 0 560 180" role="img" aria-label="" data-b="stj1r">
     <path d="M380 90L380 146C380 153.73 373.73 160 366 160L34 160C26.27 160 20 153.73 20 146L20 34C20 26.27 26.27 20 34 20L366 20C373.73 20 380 26.27 380 34Z" fill="#FFFFFF" stroke="#002B5B" stroke-width="1.6" stroke-dasharray="4.8 3.2"></path>
@@ -5666,6 +5668,9 @@ torch.float32</pre></b-out>
 <div class="gl-card"><h3 data-b="u3kyf">Action</h3>
   <p data-b="olemj"><b class="def">Action</b>: one of the moves the agent can make in a <b class="def">state</b>.</p>
   <p data-b="lc5kt">On <b class="ex">FrozenLake</b> there are <span class="num">4</span>: left, down, right and up. The ice decides where we actually end up.</p></div>
+<div class="gl-card"><h3 data-b="fvyfm">Action value</h3>
+  <p data-b="u7u7d"><b class="def">Action value</b>: <b-m tex="q_*(a)">q<sub>*</sub>(a)</b-m>, the reward we expect from action <b-m tex="a">a</b-m>. We never see it, so we estimate it with <b-m tex="Q_t(a)"><span class="c gold sym" data-at="0,3" data-k="Q">Q<sub>t</sub></span>(a)</b-m>.</p>
+  <p data-b="vt10t">Arm <b class="ex">9</b> of our bandit has <b-m tex="q_*">q<sub>*</sub></b-m> = <span class="num">2.83</span>.</p></div>
 <div class="gl-card"><h3 data-b="h53cc">Agent</h3>
   <p data-b="hxp44"><b class="def">Agent</b>: a model using <b class="def">tools</b> in a loop (Anthropic, <span class="num">2024</span>).</p>
   <svg class="draw" viewBox="0 0 560 180" role="img" aria-label="" data-b="stj1r">
@@ -5690,13 +5695,13 @@ torch.float32</pre></b-out>
     <path d="M457.06 145.22L459.12 139.86L459.89 139.86L462.09 145.22L461.28 145.22L460.65 143.6L458.41 143.6L457.82 145.22ZM458.61 143.02L460.43 143.02L459.87 141.53Q459.61 140.86 459.49 140.42Q459.39 140.94 459.2 141.45ZM462.57 145.22L462.57 141.34L463.16 141.34L463.16 141.89Q463.59 141.25 464.4 141.25Q464.75 141.25 465.05 141.37Q465.34 141.5 465.49 141.71Q465.63 141.91 465.69 142.19Q465.73 142.38 465.73 142.83L465.73 145.22L465.07 145.22L465.07 142.86Q465.07 142.46 464.99 142.26Q464.92 142.06 464.72 141.94Q464.52 141.82 464.26 141.82Q463.84 141.82 463.53 142.09Q463.23 142.35 463.23 143.1L463.23 145.22ZM466.71 146.72L466.64 146.1Q466.85 146.16 467.01 146.16Q467.23 146.16 467.37 146.09Q467.5 146.02 467.58 145.88Q467.64 145.79 467.78 145.39Q467.8 145.34 467.84 145.23L466.37 141.34L467.08 141.34L467.89 143.59Q468.04 144.02 468.17 144.49Q468.28 144.03 468.44 143.6L469.27 141.34L469.93 141.34L468.45 145.29Q468.21 145.93 468.08 146.17Q467.9 146.5 467.68 146.65Q467.45 146.8 467.14 146.8Q466.95 146.8 466.71 146.72ZM470.23 144.06L470.88 143.96Q470.93 144.35 471.18 144.56Q471.43 144.77 471.89 144.77Q472.34 144.77 472.56 144.59Q472.78 144.4 472.78 144.15Q472.78 143.93 472.58 143.8Q472.45 143.71 471.91 143.58Q471.19 143.39 470.91 143.26Q470.63 143.13 470.48 142.89Q470.34 142.65 470.34 142.37Q470.34 142.11 470.46 141.89Q470.57 141.67 470.78 141.52Q470.93 141.41 471.2 141.33Q471.46 141.25 471.77 141.25Q472.23 141.25 472.57 141.38Q472.92 141.51 473.08 141.74Q473.25 141.96 473.31 142.34L472.67 142.43Q472.62 142.13 472.41 141.96Q472.2 141.79 471.82 141.79Q471.36 141.79 471.17 141.94Q470.97 142.09 470.97 142.29Q470.97 142.42 471.05 142.52Q471.13 142.63 471.31 142.7Q471.41 142.73 471.89 142.87Q472.59 143.05 472.86 143.17Q473.14 143.29 473.3 143.52Q473.46 143.75 473.46 144.08Q473.46 144.41 473.26 144.7Q473.07 144.99 472.71 145.15Q472.35 145.31 471.89 145.31Q471.13 145.31 470.73 145Q470.34 144.68 470.23 144.06ZM474.24 146.72L474.24 141.34L474.84 141.34L474.84 141.84Q475.05 141.54 475.32 141.4Q475.59 141.25 475.97 141.25Q476.47 141.25 476.85 141.5Q477.23 141.76 477.42 142.23Q477.62 142.69 477.62 143.25Q477.62 143.85 477.4 144.33Q477.19 144.8 476.78 145.06Q476.37 145.31 475.92 145.31Q475.59 145.31 475.33 145.17Q475.07 145.03 474.9 144.82L474.9 146.72ZM474.84 143.3Q474.84 144.05 475.14 144.41Q475.44 144.77 475.88 144.77Q476.32 144.77 476.63 144.4Q476.94 144.03 476.94 143.25Q476.94 142.5 476.64 142.13Q476.33 141.76 475.91 141.76Q475.49 141.76 475.16 142.16Q474.84 142.55 474.84 143.3ZM478.41 145.22L478.41 139.86L479.07 139.86L479.07 141.78Q479.53 141.25 480.23 141.25Q480.67 141.25 480.99 141.42Q481.3 141.59 481.44 141.89Q481.58 142.19 481.58 142.76L481.58 145.22L480.92 145.22L480.92 142.76Q480.92 142.27 480.71 142.04Q480.49 141.82 480.1 141.82Q479.81 141.82 479.55 141.97Q479.29 142.12 479.18 142.38Q479.07 142.64 479.07 143.1L479.07 145.22ZM485.24 143.97L485.93 144.06Q485.76 144.65 485.33 144.98Q484.89 145.31 484.22 145.31Q483.36 145.31 482.86 144.79Q482.36 144.26 482.36 143.31Q482.36 142.33 482.87 141.79Q483.37 141.25 484.18 141.25Q484.96 141.25 485.45 141.78Q485.95 142.31 485.95 143.27Q485.95 143.33 485.94 143.45L483.04 143.45Q483.08 144.09 483.41 144.43Q483.73 144.77 484.22 144.77Q484.58 144.77 484.84 144.58Q485.09 144.39 485.24 143.97ZM483.08 142.91L485.25 142.91Q485.21 142.42 485 142.17Q484.69 141.79 484.19 141.79Q483.73 141.79 483.42 142.09Q483.11 142.4 483.08 142.91ZM486.75 145.22L486.75 141.34L487.34 141.34L487.34 141.93Q487.57 141.51 487.76 141.38Q487.95 141.25 488.18 141.25Q488.52 141.25 488.86 141.46L488.63 142.07Q488.39 141.93 488.15 141.93Q487.93 141.93 487.76 142.06Q487.59 142.19 487.52 142.42Q487.41 142.77 487.41 143.19L487.41 145.22ZM491.91 143.97L492.59 144.06Q492.43 144.65 492 144.98Q491.56 145.31 490.88 145.31Q490.03 145.31 489.53 144.79Q489.03 144.26 489.03 143.31Q489.03 142.33 489.54 141.79Q490.04 141.25 490.85 141.25Q491.63 141.25 492.12 141.78Q492.62 142.31 492.62 143.27Q492.62 143.33 492.61 143.45L489.71 143.45Q489.75 144.09 490.08 144.43Q490.4 144.77 490.89 144.77Q491.25 144.77 491.51 144.58Q491.76 144.39 491.91 143.97ZM489.75 142.91L491.92 142.91Q491.88 142.42 491.67 142.17Q491.36 141.79 490.86 141.79Q490.4 141.79 490.09 142.09Q489.78 142.4 489.75 142.91Z" fill="#333333"></path>
   </svg>
   <p data-b="0bv9u"><b class="name">Claude Code</b>, <b class="name">Codex</b> and <b class="name">Cursor</b> are all this picture, with a frontier model in the middle and a lot more <b class="def">harness</b> around it.</p></div>
-<div class="gl-card"><h3 data-b="hgayz">Baseline</h3>
-  <p data-b="hjad8"><b class="def">Baseline</b>: a number subtracted from the reward before an update, so we learn from whether a reward was better or worse than usual.</p>
-  <p data-b="dog6q">The <b class="def">gradient bandit</b> picked the best arm <span class="num">84.8%</span> of the time with the average reward as its baseline, <span class="num">49.8%</span> without.</p></div>
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 6: RL for LLMs</span><span>39</span></div></section>
 
 <section class="page glossary" id="glossary-2" data-view="workbook" style="--gap: 22pt;">
 <h2>Glossary (continued)</h2>
+<div class="gl-card"><h3 data-b="hgayz">Baseline</h3>
+  <p data-b="hjad8"><b class="def">Baseline</b>: a number subtracted from the reward before an update, so we learn from whether a reward was better or worse than usual.</p>
+  <p data-b="dog6q">The <b class="def">gradient bandit</b> picked the best arm <span class="num">84.8%</span> of the time with the average reward as its baseline, <span class="num">49.8%</span> without.</p></div>
 <div class="gl-card"><h3 data-b="bf7wz">Environment</h3>
   <p data-b="dshil"><b class="def">Environment</b>: the world a <b class="def">policy</b> acts in while it trains, with a <b class="def">reward</b> at the end.</p>
   <svg class="draw" viewBox="0 0 560 160" role="img" aria-label="A harness, tools plus loop plus checks, plus a reward, right or wrong, makes an environment: where RL practises." data-b="3iayh">
@@ -5716,18 +5721,18 @@ torch.float32</pre></b-out>
 <div class="gl-card"><h3 data-b="n7v16">Episode</h3>
   <p data-b="si4uc"><b class="def">Episode</b>: one run from a start state to the end, here a hole, the goal or a time limit.</p>
   <p data-b="shjdt">Our <b class="ex">random policy</b> lasts <span class="num">7.6</span> steps on average before an episode ends.</p></div>
-<div class="gl-card"><h3 data-b="wdqnd">Exploration</h3>
-  <p data-b="lm2cz"><b class="def">Exploring</b> tries an action to learn more about it. <b class="def">Exploiting</b> picks the action that looks best so far.</p>
-  <p data-b="kwet7">Every step we do one or the other, never both. Greedy on our <b class="ex">10-armed bandit</b> stuck on arm <span class="num">2</span> for <span class="num">997</span> pulls.</p></div>
 <div class="foot" data-rt=""><span>Reinforcement Learning · Section 6: RL for LLMs</span><span>40</span></div></section>
 
-<section class="page glossary" id="glossary-3" data-view="workbook" style="--gap: 22pt;">
+<section class="page glossary" id="glossary-3" data-view="workbook" style="--gap: 14.3pt;">
 <h2>Glossary (continued)</h2>
 
 
 
 
-<div class="gl-card"><h3 data-b="hi7nz">Greedy action</h3>
+
+<div class="gl-card"><h3 data-b="wdqnd">Exploration</h3>
+  <p data-b="lm2cz"><b class="def">Exploring</b> tries an action to learn more about it. <b class="def">Exploiting</b> picks the action that looks best so far.</p>
+  <p data-b="kwet7">Every step we do one or the other, never both. Greedy on our <b class="ex">10-armed bandit</b> stuck on arm <span class="num">2</span> for <span class="num">997</span> pulls.</p></div><div class="gl-card"><h3 data-b="hi7nz">Greedy action</h3>
   <p data-b="ylljd"><b class="def">Greedy action</b>: the action with the largest estimate <b-m tex="Q_t(a)"><span class="c gold sym" data-at="0,3" data-k="Q">Q<sub>t</sub></span>(a)</b-m> right now.</p>
   <p data-b="en483">Always taking it never <b class="def">explores</b>: our greedy agent averaged <span class="num">0.66</span> a pull when arm <b class="ex">9</b> paid <span class="num">2.83</span>.</p></div><div class="gl-card"><h3 data-b="wd4g5">Markov decision process</h3>
   <p data-b="yoesu"><b class="def">Markov decision process</b> (MDP): states, actions, rewards and the probabilities of where each action leads, with the next state depending only on the current one.</p>
@@ -5997,6 +6002,6 @@ var EAI_WEB = "ai2ai/rl";
 <script src="/ai2ai/viewer/live.js"></script>
 <script src="/ai2ai/viewer/page.js"></script>
 <script src="/ai2ai/viewer/ink.js"></script>
-<script>eaiPage({"view":"workbook","w":1133.3333333333333,"dir":"ai2ai/rl","defs":{},"others":{},"cards":{"imports":{"np":"numpy","torch":"torch"},"cards":[{"id":"action","title":"Action","terms":["action"],"calls":[]},{"id":"agent","title":"Agent","terms":["agent"],"calls":[]},{"id":"baseline","title":"Baseline","terms":["baseline"],"calls":[]},{"id":"environment","title":"Environment","terms":["environment"],"calls":[]},{"id":"episode","title":"Episode","terms":["episode"],"calls":[]},{"id":"exploration","title":"Exploration","terms":["exploration","exploring","exploitation","exploiting","exploration–exploitation dilemma"],"calls":[]},{"id":"greedy-action","title":"Greedy action","terms":["greedy action","greedy"],"calls":[]},{"id":"markov-decision-process","title":"Markov decision process","terms":["Markov decision process","MDP"],"calls":[]},{"id":"model","title":"Model","terms":["model","model-based","model-free"],"calls":[]},{"id":"multi-armed-bandit","title":"Multi-armed bandit","terms":["multi-armed bandit","k-armed bandit","bandit"],"calls":[]},{"id":"np-random-default-rng","title":"np.random.default_rng","terms":[],"calls":["numpy.random.default_rng"]},{"id":"policy","title":"Policy","terms":["policy"],"calls":[]},{"id":"ppo","title":"PPO","terms":["PPO","Proximal Policy Optimization"],"calls":[]},{"id":"reinforcement-learning","title":"Reinforcement learning","terms":["reinforcement learning"],"calls":[]},{"id":"return","title":"Return","terms":["return"],"calls":[]},{"id":"reward","title":"Reward","terms":["reward"],"calls":[]},{"id":"softmax","title":"Softmax","terms":[],"calls":["torch.softmax","torch.nn.functional.softmax"]},{"id":"state","title":"State","terms":["state"],"calls":[]},{"id":"torch-tensor","title":"torch.tensor","terms":[],"calls":["torch.tensor"]},{"id":"torch-zeros","title":"torch.zeros","terms":[],"calls":["torch.zeros"]},{"id":"upper-confidence-bound","title":"Upper confidence bound","terms":["upper confidence bound","UCB"],"calls":[]},{"id":"value","title":"Value","terms":["value","state value"],"calls":[]},{"id":"greedy","title":"ε-greedy","terms":["ε-greedy","epsilon-greedy"],"calls":[]}]}});</script>
+<script>eaiPage({"view":"workbook","w":1133.3333333333333,"dir":"ai2ai/rl","defs":{},"others":{},"cards":{"imports":{"np":"numpy","torch":"torch"},"cards":[{"id":"action","title":"Action","terms":["action"],"calls":[]},{"id":"action-value","title":"Action value","terms":["action value"],"calls":[]},{"id":"agent","title":"Agent","terms":["agent"],"calls":[]},{"id":"baseline","title":"Baseline","terms":["baseline"],"calls":[]},{"id":"environment","title":"Environment","terms":["environment"],"calls":[]},{"id":"episode","title":"Episode","terms":["episode"],"calls":[]},{"id":"exploration","title":"Exploration","terms":["exploration","exploring","exploitation","exploiting","exploration–exploitation dilemma"],"calls":[]},{"id":"greedy-action","title":"Greedy action","terms":["greedy action","greedy"],"calls":[]},{"id":"markov-decision-process","title":"Markov decision process","terms":["Markov decision process","MDP"],"calls":[]},{"id":"model","title":"Model","terms":["model","model-based","model-free"],"calls":[]},{"id":"multi-armed-bandit","title":"Multi-armed bandit","terms":["multi-armed bandit","k-armed bandit","bandit"],"calls":[]},{"id":"np-random-default-rng","title":"np.random.default_rng","terms":[],"calls":["numpy.random.default_rng"]},{"id":"policy","title":"Policy","terms":["policy"],"calls":[]},{"id":"ppo","title":"PPO","terms":["PPO","Proximal Policy Optimization"],"calls":[]},{"id":"reinforcement-learning","title":"Reinforcement learning","terms":["reinforcement learning"],"calls":[]},{"id":"return","title":"Return","terms":["return"],"calls":[]},{"id":"reward","title":"Reward","terms":["reward"],"calls":[]},{"id":"softmax","title":"Softmax","terms":[],"calls":["torch.softmax","torch.nn.functional.softmax"]},{"id":"state","title":"State","terms":["state"],"calls":[]},{"id":"torch-tensor","title":"torch.tensor","terms":[],"calls":["torch.tensor"]},{"id":"torch-zeros","title":"torch.zeros","terms":[],"calls":["torch.zeros"]},{"id":"upper-confidence-bound","title":"Upper confidence bound","terms":["upper confidence bound","UCB"],"calls":[]},{"id":"value","title":"Value","terms":["value","state value"],"calls":[]},{"id":"greedy","title":"ε-greedy","terms":["ε-greedy","epsilon-greedy"],"calls":[]}]}});</script>
 </body>
 </html>

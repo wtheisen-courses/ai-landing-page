@@ -38,21 +38,26 @@
   ]
  },
  "_last": {
-  "at": "2026-12-12T23:58:55Z",
+  "at": "2026-12-13T23:43:06Z",
   "event": "schedule",
   "failed": [],
   "ok": [
    "agents",
    "attention",
    "backprop",
+   "ballm-evals",
+   "ballm-rag-lora",
+   "ballm-reasoning",
    "bptt",
    "cnn",
    "eval",
    "ffn",
    "linreg",
    "optreg",
+   "pca",
    "perceptron",
    "reasoning",
+   "review-02-01",
    "rl",
    "rnn",
    "svm",
@@ -88,21 +93,21 @@
     "glossary-2"
    ]
   },
-  "run": "49043015195"
+  "run": "49180321020"
  },
  "agents": {
-  "at": "2026-12-12T23:59:07Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:43:18Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/agents"
  },
  "attention": {
-  "at": "2026-12-12T23:59:13Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:43:24Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/attention"
  },
  "backprop": {
-  "at": "2026-12-12T23:59:20Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:43:31Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/backprop"
  },
  "ballm-attention": {
@@ -131,8 +136,8 @@
   "web": "ballm/embeddings"
  },
  "ballm-evals": {
-  "at": "2026-12-12T01:26:06Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T23:43:38Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ballm/evals"
  },
  "ballm-hdd": {
@@ -166,13 +171,13 @@
   "web": "ballm/optim"
  },
  "ballm-rag-lora": {
-  "at": "2026-12-12T01:26:47Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T23:43:45Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ballm/rag-lora"
  },
  "ballm-reasoning": {
-  "at": "2026-12-12T01:26:54Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T23:43:52Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ballm/reasoning"
  },
  "ballm-rnn": {
@@ -186,63 +191,63 @@
   "web": "ballm/tokenization"
  },
  "bptt": {
-  "at": "2026-12-12T23:59:27Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:43:59Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/bptt"
  },
  "cnn": {
-  "at": "2026-12-12T23:59:41Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:13Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/cnn"
  },
  "eval": {
-  "at": "2026-12-12T23:59:50Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:20Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/eval"
  },
  "ffn": {
-  "at": "2026-12-12T23:59:59Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:27Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/ffn"
  },
  "linreg": {
-  "at": "2026-12-13T00:00:05Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:34Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/linreg"
  },
  "optreg": {
-  "at": "2026-12-13T00:00:12Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:40Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/optreg"
  },
  "pca": {
-  "at": "2026-12-12T01:27:55Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T23:44:46Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/pca"
  },
  "perceptron": {
-  "at": "2026-12-13T00:00:18Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:52Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/perceptron"
  },
  "reasoning": {
-  "at": "2026-12-13T00:00:24Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:44:59Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/reasoning"
  },
  "review-02-01": {
-  "at": "2026-12-12T01:28:11Z",
-  "commit": "1721cb0479a635db354f57b95adf9bc2667c53ab",
+  "at": "2026-12-13T23:45:06Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/review-02-01"
  },
  "rl": {
-  "at": "2026-12-13T00:00:32Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:45:12Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/rl"
  },
  "rnn": {
-  "at": "2026-12-13T00:00:40Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:45:20Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/rnn"
  },
  "search": {
@@ -251,13 +256,13 @@
   "web": "ai2ai/search"
  },
  "svm": {
-  "at": "2026-12-13T00:00:47Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:45:27Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/svm"
  },
  "transformer": {
-  "at": "2026-12-13T00:00:54Z",
-  "commit": "daef6cac879539e6c2d906d836162c955f80400c",
+  "at": "2026-12-13T23:45:34Z",
+  "commit": "e78dcfe418f13fbca334f95171709bf6eb6147b2",
   "web": "ai2ai/transformer"
  }
 }

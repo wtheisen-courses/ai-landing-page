@@ -342,7 +342,7 @@ z
 <div class="foot" data-rt=""><span>Model Evaluation · Section 1: Grid Search</span><span>03</span></div></section>
 
 <section class="page" id="p-thwvt" data-view="workbook" data-topic="grid-search" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-1" data-b="ogbun"><b>Q1.</b> What is grid search and what do we use it for?</aside>
+  <aside class="qc" data-qsrc="pp03old-1" data-b="ogbun"><b>Q1.</b> What is grid search and what do we use it for?<div class="ans-bill" hidden="">Try every combination of hyperparameters to find the best set</div></aside>
   <div class="wbox" style="height: 90pt" data-b="jkwz1"></div>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 1: Grid Search</span><span>04</span></div></section>
 
@@ -497,7 +497,7 @@ z
 <div class="foot" data-rt=""><span>Model Evaluation · Section 3: Confusion Matrices</span><span>09</span></div></section>
 
 <section class="page" id="p-ug77n" data-view="workbook" data-topic="type-errors confusion-matrix" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp01old-27" data-b="hf2b8"><b>Q2.</b> What are Type 1 and Type 2 errors?</aside>
+  <aside class="qc" data-qsrc="pp01old-27" data-b="hf2b8"><b>Q2.</b> What are Type 1 and Type 2 errors?<div class="ans-bill" hidden="">Type 1: false positive<br>Type 2: false negative</div></aside>
   <div class="wbox" style="height: 90pt" data-b="i4ao9"></div>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 3: Confusion Matrices</span><span>10</span></div></section>
 
@@ -513,7 +513,7 @@ z
     <tr><td>There’s a fire in the building but the alarm doesn’t go off</td><td>▢</td><td>▢</td></tr>
     <tr><td>You reject the null hypothesis when it’s actually true</td><td>▢</td><td>▢</td></tr>
   </tbody>
-</table></aside>
+</table><div class="ans-bill" hidden="">Type 1: Your twin is allowed through TSA with your ID; You are diagnosed with a rare disease but you don't have it. Type 2: A rescue victim is declared dead but is actually alive; There's a fire in the building but the alarm doesn't go off; You reject the null hypothesis when it's actually true. [arrow pointing at the rescue-victim row:] Little unclear what target class is</div></aside>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 3: Confusion Matrices</span><span>11</span></div></section>
 
 <section class="page" id="lec-accuracy" data-view="slides workbook" data-topic="accuracy" style="--gap: 22pt;">
@@ -1826,25 +1826,25 @@ weighted avg      <span class="nu nn">0.829</span>     <span class="nu nn">0.837
     <tr><td><b>C.</b> (TP + TN) / (TP + TN + FP + FN)</td><td><b>3.</b> The harmonic mean of precision and recall</td></tr>
     <tr><td><b>D.</b> TP / (TP + FP)</td><td><b>4.</b> How close measurements are to each other</td></tr>
   </tbody>
-</table></aside>
+</table><div class="ans-bill" hidden="">Accuracy: C, 2<br>Precision: D, 4<br>Recall: A, 1<br>F1: B, 3</div></aside>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>21</span></div></section>
 
 <section class="page" id="p-xsp7x" data-view="workbook" data-topic="precision recall f1" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-17" data-b="mcu7s"><b>Q5.</b> Explain the difference between Precision, Recall, and the F1 score. Why might we prefer one to any of the others?</aside>
+  <aside class="qc" data-qsrc="pp03old-17" data-b="mcu7s"><b>Q5.</b> Explain the difference between Precision, Recall, and the F1 score. Why might we prefer one to any of the others?<div class="ans-bill" hidden="">Precision - focuses on accuracy of positive predictions, good when false positives are costly<br>Recall - focuses on all positive cases, useful when false negatives are costly<br>F1 - balance between precision and recall, used when both are important and for unbalanced datasets</div></aside>
   <div class="wbox" style="height: 90pt" data-b="bu9bd"></div>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>22</span></div></section>
 
 <section class="page" id="p-wir19" data-view="workbook" data-topic="accuracy imbalance precision" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r1" data-b="e0rfx"><b>Q6.</b> A classifier scores <span class="num">98%</span> accuracy on a dataset where only <span class="num">2%</span> of the samples are positive. Is it a good model? Which metrics would you check instead, and why?</aside>
+  <aside class="qc" data-qsrc="wb02-r1" data-b="e0rfx"><b>Q6.</b> A classifier scores <span class="num">98%</span> accuracy on a dataset where only <span class="num">2%</span> of the samples are positive. Is it a good model? Which metrics would you check instead, and why?<div class="ans-bill" hidden="">No! Always saying "negative" also gets 98%. Accuracy is dominated by the majority class → check recall, precision, F1 (confusion matrix, AUC)</div></aside>
   <div class="wbox" style="height: 90pt" data-b="vip7b"></div>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>23</span></div></section>
 
 <section class="page" id="p-f18og" data-view="workbook" data-topic="f1 imbalance">
-  <aside class="qc" data-qsrc="pp01old-28a" data-b="p4qq5"><b>Q7.</b> Given the following experiments, which of the metrics do you think would be most useful for measuring task performance? Select only one.<p>An imbalanced multiclass classification task</p>▢ Precision<p>▢ Recall</p>▢ F1 Score<p>▢ MSE</p></aside>
+  <aside class="qc" data-qsrc="pp01old-28a" data-b="p4qq5"><b>Q7.</b> Given the following experiments, which of the metrics do you think would be most useful for measuring task performance? Select only one.<p>An imbalanced multiclass classification task</p>▢ Precision<p>▢ Recall</p>▢ F1 Score<p>▢ MSE</p><div class="ans-bill" hidden="">F1 Score [circled]</div></aside>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>24</span></div></section>
 
 <section class="page" id="p-prlns" data-view="workbook" data-topic="precision">
-  <aside class="qc" data-qsrc="pp01old-28b" data-b="bcyxj"><b>Q8.</b> Given the following experiments, which of the metrics do you think would be most useful for measuring task performance? Select only one.<p>Deciding whether to give someone a loan</p>▢ Precision<p>▢ MSE</p>▢ Accuracy<p>▢ Silhouette Score</p></aside>
+  <aside class="qc" data-qsrc="pp01old-28b" data-b="bcyxj"><b>Q8.</b> Given the following experiments, which of the metrics do you think would be most useful for measuring task performance? Select only one.<p>Deciding whether to give someone a loan</p>▢ Precision<p>▢ MSE</p>▢ Accuracy<p>▢ Silhouette Score</p><div class="ans-bill" hidden="">Precision [circled]. False positives are bad! give loan to someone who can't repay it</div></aside>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>25</span></div></section>
 
 <section class="page" id="p-xxr3f" data-view="slides workbook" data-topic="roc-auc" style="--gap: 22pt;">
@@ -2619,7 +2619,7 @@ L 207.315644 87.812031
 
 
 <section class="page" id="p-7g6pm" data-view="workbook" data-topic="roc-auc" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp01old-26" data-b="jlksn"><b>Q9.</b> What's an example of a task where a ROC curve is used? When would we prefer AUC?</aside>
+  <aside class="qc" data-qsrc="pp01old-26" data-b="jlksn"><b>Q9.</b> What's an example of a task where a ROC curve is used? When would we prefer AUC?<div class="ans-bill" hidden="">They are both used for classification tasks. ROC is used for visualization while AUC gives us an actual number to use to compare things</div></aside>
   <div class="wbox" style="height: 90pt" data-b="r7q3o"></div>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>27</span></div></section>
 
@@ -2637,7 +2637,7 @@ L 207.315644 87.812031
     <tr><td><u class="fill blank" style="width: 58.8pt;">&nbsp;</u></td><td><b>k-fold CV</b></td><td><b>I.</b> Harmonic mean of precision and recall</td></tr>
     <tr><td><u class="fill blank" style="width: 51.6pt;">&nbsp;</u></td><td><b>SMOTE</b></td><td><b>J.</b> Rotates which fold is held out so every sample is tested once</td></tr>
   </tbody>
-</table></aside>
+</table><div class="ans-bill" hidden="">Confusion matrix C, Type 1 H, Type 2 B, Precision F, Recall A, F1 I, ROC G, AUC E, k-fold CV J, SMOTE D</div></aside>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 4: Grid Search</span><span>28</span></div></section>
 
 <section class="page" id="lec-reg-tasks" data-view="slides workbook" data-topic="regression-metrics" data-part="Assessing Regression" style="--gap: 22pt;">
@@ -3654,7 +3654,7 @@ L 380.16 148.75
 
 
 <section class="page" id="p-of6c4" data-view="workbook" data-topic="regression-metrics">
-  <aside class="qc" data-qsrc="pp01old-28c" data-b="jo2uv"><b>Q11.</b> Given the following experiments, which of the metrics do you think would be most useful for measuring task performance? Select only one.<p>A regression task</p>▢ Precision<p>▢ F1 Score</p>▢ MSE<p>▢ Laplacian Difference</p></aside>
+  <aside class="qc" data-qsrc="pp01old-28c" data-b="jo2uv"><b>Q11.</b> Given the following experiments, which of the metrics do you think would be most useful for measuring task performance? Select only one.<p>A regression task</p>▢ Precision<p>▢ F1 Score</p>▢ MSE<p>▢ Laplacian Difference</p><div class="ans-bill" hidden="">MSE [circled]</div></aside>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 5: Assessing Regression</span><span>33</span></div></section>
 
 <section class="page" id="lec-learning-ml" data-view="slides workbook" data-topic="learning-curves" data-part="Assessing General Learning Methods" style="--gap: 22pt;">
@@ -4439,7 +4439,7 @@ L 266.66875 25.482031
 
 
 <section class="page" id="p-8p9gt" data-view="workbook" data-topic="cross-validation learning-curves" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r2" data-b="viu3b"><b>Q12.</b> Why do we use k-fold cross validation instead of a single train/test split? What does a large gap between training and validation curves on a learning curve tell you?</aside>
+  <aside class="qc" data-qsrc="wb02-r2" data-b="viu3b"><b>Q12.</b> Why do we use k-fold cross validation instead of a single train/test split? What does a large gap between training and validation curves on a learning curve tell you?<div class="ans-bill" hidden="">One split depends on which samples land in test. k-fold tests every sample once, average the k scores → more reliable<br>Big gap: overfitting (high variance)</div></aside>
   <div class="wbox" style="height: 90pt" data-b="jw6em"></div>
 <div class="foot" data-rt=""><span>Model Evaluation · Section 6: Assessing General Learning Methods</span><span>35</span></div></section>
 

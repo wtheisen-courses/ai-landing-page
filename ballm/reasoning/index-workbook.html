@@ -278,7 +278,7 @@
 <div class="foot" data-rt=""><span>Reasoning Models · Section 1: One Pass per Token</span><span>08</span></div></section>
 
 <section class="page" id="lec-p-11fzw" data-view="workbook" data-topic="one-pass" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-1" data-b="pzswj"><b>Q1.</b> What is “chain-of-thought” (CoT) prompting? Why does it improve performance on certain problems?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-1" data-b="pzswj"><b>Q1.</b> What is “chain-of-thought” (CoT) prompting? Why does it improve performance on certain problems?<div class="ans-bill" hidden="">Prompting the model to write out its steps before answering ("Let's think step by step"). Each step conditions the next → more compute, smaller easier predictions</div></aside>
   <div class="wbox" style="height: 90pt" data-b="el5nb"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 1: One Pass per Token</span><span>09</span></div></section>
 
@@ -1093,17 +1093,17 @@ L 380.16 152
 <div class="foot" data-rt=""><span>Reasoning Models · Section 3: Training a Reasoner</span><span>21</span></div></section>
 
 <section class="page" id="lec-p-lvegk" data-view="workbook" data-topic="prompting r1" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-2" data-b="y020o"><b>Q2.</b> What is the difference between CoT as a prompting technique and CoT as a training technique (as in <b class="name">o1</b> / o3 style <b class="def">reasoning models</b>)?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-2" data-b="y020o"><b>Q2.</b> What is the difference between CoT as a prompting technique and CoT as a training technique (as in <b class="name">o1</b> / o3 style <b class="def">reasoning models</b>)?<div class="ans-bill" hidden="">Prompting: ask the model to show its work and hope<br>Training: RL (verifiable rewards) on long reasoning chains, so it thinks by default &amp; spends more compute</div></aside>
   <div class="wbox" style="height: 90pt" data-b="kuezi"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 3: Training a Reasoner</span><span>22</span></div></section>
 
 <section class="page" id="lec-p-oy31f" data-view="workbook" data-topic="r1" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-9" data-b="nfiu0"><b>Q3.</b> <b class="def">Reasoning models</b> like <b class="name">o1</b> and <b class="name">DeepSeek-R1</b> are trained with “<b class="def">verifiable rewards</b>.” What does “verifiable” mean, and why is it central to the recipe?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-9" data-b="nfiu0"><b>Q3.</b> <b class="def">Reasoning models</b> like <b class="name">o1</b> and <b class="name">DeepSeek-R1</b> are trained with “<b class="def">verifiable rewards</b>.” What does “verifiable” mean, and why is it central to the recipe?<div class="ans-bill" hidden="">A program can check it, no human: math answer right? code passes tests? Cheap, reliable reward with no reward model → RL at scale</div></aside>
   <div class="wbox" style="height: 90pt" data-b="l4ek9"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 3: Training a Reasoner</span><span>23</span></div></section>
 
 <section class="page" id="lec-p-hqabw" data-view="workbook" data-topic="r1" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-10" data-b="ntg9z"><b>Q4.</b> What’s the difference between a “process reward model” (PRM) and an “outcome reward model” (ORM)?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-10" data-b="ntg9z"><b>Q4.</b> What’s the difference between a “process reward model” (PRM) and an “outcome reward model” (ORM)?<div class="ans-bill" hidden="">ORM: scores only the final answer<br>PRM: scores each reasoning step, denser signal but needs step labels</div></aside>
   <div class="wbox" style="height: 90pt" data-b="qxd7m"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 3: Training a Reasoner</span><span>24</span></div></section>
 
@@ -1267,12 +1267,12 @@ L 380.16 152
 <div class="foot" data-rt=""><span>Reasoning Models · Section 4: Thinking in irishQwen</span><span>27</span></div></section>
 
 <section class="page" id="lec-p-0dw9v" data-view="workbook" data-topic="irishqwen" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-3" data-b="sggx1"><b>Q5.</b> In a thinking/<b class="def">reasoning model</b>, what are “<b class="def">thinking tokens</b>” and where do they appear in the generated output?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-3" data-b="sggx1"><b>Q5.</b> In a thinking/<b class="def">reasoning model</b>, what are “<b class="def">thinking tokens</b>” and where do they appear in the generated output?<div class="ans-bill" hidden="">Reasoning tokens the model writes between \&lt;think\&gt;...\&lt;/think\&gt;, before the final answer. Often hidden in the UI</div></aside>
   <div class="wbox" style="height: 90pt" data-b="zfi57"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 4: Thinking in irishQwen</span><span>28</span></div></section>
 
 <section class="page" id="lec-p-ap604" data-view="workbook" data-topic="irishqwen" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-6" data-b="hpzih"><b>Q6.</b> With thinking on, <b class="name">Qwen3</b> writes tokens between &lt;think&gt; and &lt;/think&gt; before its answer. What happens to those tokens when the response is shown to the user? What does <span class="mono">enable_thinking=False</span> in <b class="name">irishQwen</b>'s <span class="mono">chat_prompt</span> actually do?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-6" data-b="hpzih"><b>Q6.</b> With thinking on, <b class="name">Qwen3</b> writes tokens between &lt;think&gt; and &lt;/think&gt; before its answer. What happens to those tokens when the response is shown to the user? What does <span class="mono">enable_thinking=False</span> in <b class="name">irishQwen</b>'s <span class="mono">chat_prompt</span> actually do?<div class="ans-bill" hidden="">Stripped or collapsed, user only sees the answer<br>enable_thinking=False: template pre-fills an empty think block, so the first token is the answer. Model unchanged</div></aside>
   <div class="wbox" style="height: 90pt" data-b="w4i7p"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 4: Thinking in irishQwen</span><span>29</span></div></section>
 
@@ -2012,12 +2012,12 @@ L 239.8275 162.616406
 <div class="foot" data-rt=""><span>Reasoning Models · Section 4: Thinking in irishQwen</span><span>32</span></div></section>
 
 <section class="page" id="lec-p-keljt" data-view="workbook" data-topic="scaling" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-4" data-b="etpq7"><b>Q7.</b> “<b class="def">Test-time compute</b>” or “more tokens at inference” can improve performance on hard problems. Explain why in 2 sentences.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-4" data-b="etpq7"><b>Q7.</b> “<b class="def">Test-time compute</b>” or “more tokens at inference” can improve performance on hard problems. Explain why in 2 sentences.<div class="ans-bill" hidden="">Each token is another forward pass, so tokens act as scratch space to break the problem up. More tokens = more compute per question, no retraining</div></aside>
   <div class="wbox" style="height: 90pt" data-b="m78q0"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 4: Thinking in irishQwen</span><span>33</span></div></section>
 
 <section class="page" id="lec-p-9hmfc" data-view="workbook" data-topic="prompting scaling" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-8" data-b="exisu"><b>Q8.</b> What is “<b class="def">self-consistency</b>” (majority voting) in the context of <b class="def">reasoning models</b>?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-8" data-b="exisu"><b>Q8.</b> What is “<b class="def">self-consistency</b>” (majority voting) in the context of <b class="def">reasoning models</b>?<div class="ans-bill" hidden="">Sample several reasoning chains, take the majority answer. Right answers are reached by many paths, wrong ones scatter</div></aside>
   <div class="wbox" style="height: 90pt" data-b="ghkw2"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 4: Thinking in irishQwen</span><span>34</span></div></section>
 
@@ -2896,12 +2896,12 @@ z
 <div class="foot" data-rt=""><span>Reasoning Models · Section 5: What It Costs</span><span>38</span></div></section>
 
 <section class="page" id="lec-p-tvd50" data-view="workbook" data-topic="costs one-pass" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-5" data-b="s71md"><b>Q9.</b> Give one type of problem where CoT helps a lot and one type where it does not. Justify briefly.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-5" data-b="s71md"><b>Q9.</b> Give one type of problem where CoT helps a lot and one type where it does not. Justify briefly.<div class="ans-bill" hidden="">Helps: multi-step arithmetic/planning, each step is easy<br>Doesn't: simple fact recall (capital of France), nothing to reason about</div></aside>
   <div class="wbox" style="height: 90pt" data-b="l7lud"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 5: What It Costs</span><span>39</span></div></section>
 
 <section class="page" id="lec-p-ckqq0" data-view="workbook" data-topic="costs" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-think-7" data-b="qgnwk"><b>Q10.</b> True or false: <b class="def">reasoning models</b> always perform better than non-reasoning models. Explain.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-think-7" data-b="qgnwk"><b>Q10.</b> True or false: <b class="def">reasoning models</b> always perform better than non-reasoning models. Explain.<div class="ans-bill" hidden="">False. Slower &amp; costlier, little/no gain on easy tasks, can over-think. Better on hard multi-step verifiable problems</div></aside>
   <div class="wbox" style="height: 90pt" data-b="upxge"></div>
 <div class="foot" data-rt=""><span>Reasoning Models · Section 5: What It Costs</span><span>40</span></div></section>
 

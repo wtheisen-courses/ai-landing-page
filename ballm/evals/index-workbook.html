@@ -409,7 +409,7 @@ L 376.32 132.8
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 3: Benchmarks</span><span>05</span></div></section>
 
 <section class="page" id="lec-p-rrnlk" data-view="workbook" data-topic="benchmarks" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-1" data-b="o4r88"><b>Q1.</b> Why are traditional benchmarks (accuracy on a fixed test set) insufficient for evaluating chat models? Give one concrete limitation.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-1" data-b="o4r88"><b>Q1.</b> Why are traditional benchmarks (accuracy on a fixed test set) insufficient for evaluating chat models? Give one concrete limitation.<div class="ans-bill" hidden="">Chat is about helpfulness, tone, multi-turn, not one right answer. e.g. aces MMLU but terrible to talk to</div></aside>
   <div class="wbox" style="height: 90pt" data-b="lgie7"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 3: Benchmarks</span><span>06</span></div></section>
 
@@ -2647,7 +2647,7 @@ L 282.24 43.126147
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>16</span></div></section>
 
 <section class="page" id="lec-p-k8fc0" data-view="workbook" data-topic="error-bars" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-10" data-b="vrkma"><b>Q2.</b> When comparing two chat models via LLM-as-judge, why is it important to report some measure of uncertainty (confidence interval, standard error) and not just a single win rate?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-10" data-b="vrkma"><b>Q2.</b> When comparing two chat models via LLM-as-judge, why is it important to report some measure of uncertainty (confidence interval, standard error) and not just a single win rate?<div class="ans-bill" hidden="">Judges are noisy. 52% vs 48% over 100 prompts is just noise, need the CI to know if the gap is real</div></aside>
   <div class="wbox" style="height: 90pt" data-b="b984e"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>17</span></div></section>
 
@@ -3043,7 +3043,7 @@ z
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>19</span></div></section>
 
 <section class="page" id="lec-p-unlu1" data-view="workbook" data-topic="contamination" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-9" data-b="qht8c"><b>Q3.</b> What is “benchmark contamination,” and why is it a growing problem for LLM evaluation?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-9" data-b="qht8c"><b>Q3.</b> What is “benchmark contamination,” and why is it a growing problem for LLM evaluation?<div class="ans-bill" hidden="">Test questions/answers end up in the pretraining data → model memorizes instead of solves. Web-scale scrapes make it unavoidable</div></aside>
   <div class="wbox" style="height: 90pt" data-b="h956v"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>20</span></div></section>
 
@@ -3146,12 +3146,12 @@ z
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>22</span></div></section>
 
 <section class="page" id="lec-p-eds09" data-view="workbook" data-topic="graders" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-4" data-b="awqxf"><b>Q4.</b> What is “LLM-as-a-judge”? Give one pitfall of using an LLM to grade another LLM’s output.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-4" data-b="awqxf"><b>Q4.</b> What is “LLM-as-a-judge”? Give one pitfall of using an LLM to grade another LLM’s output.<div class="ans-bill" hidden="">Using a strong LLM to grade or compare responses. Pitfall: judge's own biases, e.g. prefers longer answers or the first one shown</div></aside>
   <div class="wbox" style="height: 90pt" data-b="j9cw1"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>23</span></div></section>
 
 <section class="page" id="lec-p-7e9vp" data-view="workbook" data-topic="graders" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-5" data-b="y56v4"><b>Q5.</b> Name two human biases and two LLM-judge biases that commonly affect chatbot evaluation.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-5" data-b="y56v4"><b>Q5.</b> Name two human biases and two LLM-judge biases that commonly affect chatbot evaluation.<div class="ans-bill" hidden="">Human: prefer longer / confident answers, cultural bias<br>LLM-judge: position bias, self-bias (likes its own style)</div></aside>
   <div class="wbox" style="height: 90pt" data-b="sz9xw"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>24</span></div></section>
 
@@ -3445,22 +3445,22 @@ z
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>26</span></div></section>
 
 <section class="page" id="lec-p-mprqn" data-view="workbook" data-topic="arena" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-2" data-b="nxg66"><b>Q6.</b> What is the Chatbot Arena, and what score does it report?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-2" data-b="nxg66"><b>Q6.</b> What is the Chatbot Arena, and what score does it report?<div class="ans-bill" hidden="">Crowdsourced blind side-by-side chats, users vote for the better one. Reports an Elo-style rating (Bradley-Terry fit)</div></aside>
   <div class="wbox" style="height: 90pt" data-b="j8zf8"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>27</span></div></section>
 
 <section class="page" id="lec-p-6rrgf" data-view="workbook" data-topic="arena" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-3" data-b="ou3nl"><b>Q7.</b> Briefly describe how the Elo ranking system works. What does a 100-point Elo gap mean?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-3" data-b="ou3nl"><b>Q7.</b> Briefly describe how the Elo ranking system works. What does a 100-point Elo gap mean?<div class="ans-bill" hidden="">Each player has a rating, updated after each match by how surprising the result was (upsets move it more).<br>100 pts → higher one wins ~64%</div></aside>
   <div class="wbox" style="height: 90pt" data-b="b3awe"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>28</span></div></section>
 
 <section class="page" id="lec-p-u4ruw" data-view="workbook" data-topic="arena" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-6" data-b="fj5ug"><b>Q8.</b> Given two chat models A and B, describe one protocol you could use to determine which humans prefer.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-6" data-b="fj5ug"><b>Q8.</b> Given two chat models A and B, describe one protocol you could use to determine which humans prefer.<div class="ans-bill" hidden="">Blind pairwise: many prompts, answer from A &amp; B in shuffled order, humans pick one → win rate or Elo</div></aside>
   <div class="wbox" style="height: 90pt" data-b="qv5k4"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>29</span></div></section>
 
 <section class="page" id="lec-p-xg3of" data-view="workbook" data-topic="arena" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-7" data-b="l7g4q"><b>Q9.</b> On Arena, model A is rated 100 points above model B. What share of head-to-head votes should A win, and roughly how many votes does it take to tell the two apart? What does that say about judging two chat models from a handful of your own chats?</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-7" data-b="l7g4q"><b>Q9.</b> On Arena, model A is rated 100 points above model B. What share of head-to-head votes should A win, and roughly how many votes does it take to tell the two apart? What does that say about judging two chat models from a handful of your own chats?<div class="ans-bill" hidden=""><b-m tex="P = 1/(1 + 10^{-100/400}) = 0.64">P = 1/(1 + 10<sup>−100/400</sup>) = 0.64</b-m><br>~49 votes to tell apart<br>A handful of chats can easily point the wrong way</div></aside>
   <div class="wbox" style="height: 90pt" data-b="wvw34"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 8: Trusting a Score</span><span>30</span></div></section>
 
@@ -4401,7 +4401,7 @@ z
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 9: Agents</span><span>34</span></div></section>
 
 <section class="page" id="lec-p-0qx71" data-view="workbook" data-topic="mmlu which-eval" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="b10124pp02-eval-8" data-b="qmodl"><b>Q10.</b> True or false: a model with higher MMLU accuracy is always a better chatbot. Explain.</aside>
+  <aside class="qc" data-qsrc="b10124pp02-eval-8" data-b="qmodl"><b>Q10.</b> True or false: a model with higher MMLU accuracy is always a better chatbot. Explain.<div class="ans-bill" hidden="">False. MMLU = multiple-choice knowledge, says nothing about helpful, safe, following instructions</div></aside>
   <div class="wbox" style="height: 90pt" data-b="hyhbd"></div>
 <div class="foot" data-rt=""><span>Evaluating LLMs · Section 9: Agents</span><span>35</span></div></section>
 

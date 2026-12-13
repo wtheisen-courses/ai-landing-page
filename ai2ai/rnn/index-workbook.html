@@ -1017,7 +1017,7 @@ z
 <div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 2: Tokenization</span><span>08</span></div></section>
 
 <section class="page" id="p-ym4g1" data-view="workbook" data-topic="tokenization-levels tokenization" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-tok-ex" data-b="f6iq0"><b>Q1.</b> Play around with the openai tokenizer and see if you can figure out whether it's word-level, subword-level, or byte-level.</aside>
+  <aside class="qc" data-qsrc="wb02-tok-ex" data-b="f6iq0"><b>Q1.</b> Play around with the openai tokenizer and see if you can figure out whether it's word-level, subword-level, or byte-level.<div class="ans-bill" hidden="">Subword. Common words = 1 token, rare words split into pieces (byte-level BPE underneath)</div></aside>
   <div class="wbox" style="height: 90pt" data-b="farbh"></div>
 <div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 2: Tokenization</span><span>09</span></div></section>
 
@@ -1900,7 +1900,7 @@ z
 
 
 <section class="page" id="p-ta7hz" data-view="workbook" data-topic="tokenization embeddings" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="ex02-9" data-b="rr8yq"><b>Q2.</b> What are tokenization and embedding in the context of NLP?</aside>
+  <aside class="qc" data-qsrc="ex02-9" data-b="rr8yq"><b>Q2.</b> What are tokenization and embedding in the context of NLP?<div class="ans-bill" hidden="">Tokenization: split text into tokens, each gets an integer id<br>Embedding: id → learned vector, similar usage → close together</div></aside>
   <div class="wbox" style="height: 90pt" data-b="om4x5"></div>
 <div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 3: Word Embeddings</span><span>14</span></div></section>
 
@@ -2230,7 +2230,7 @@ L 143.584865 2.1
 <div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 3: Word Embeddings</span><span>15</span></div></section>
 
 <section class="page" id="p-w0vxo" data-view="workbook" data-topic="tokenization embeddings" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r10" data-b="v3ios"><b>Q3.</b> Why do we have to tokenize and embed text before a network can use it? What does it mean that embedding similarity is "only based on co-occurrence"?</aside>
+  <aside class="qc" data-qsrc="wb02-r10" data-b="v3ios"><b>Q3.</b> Why do we have to tokenize and embed text before a network can use it? What does it mean that embedding similarity is "only based on co-occurrence"?<div class="ans-bill" hidden="">Networks only work with numbers.<br>"Only co-occurrence" → words are close if used in similar contexts, not if they mean the same (hot ≈ cold), picks up biases too</div></aside>
   <div class="wbox" style="height: 90pt" data-b="g2g1c"></div>
 <div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 3: Word Embeddings</span><span>16</span></div></section>
 
@@ -2593,16 +2593,6 @@ L 143.584865 2.1
   <p data-b="s0d2l">We need a model that reads<u class="fill blank" style="width: 100.8pt;">&nbsp;</u> at a time but also maintains the <u class="fill blank" style="width: 69.6pt;">&nbsp;</u> of what we've seen so far over <b class="gray"><span class="mono">time</span></b></p>
 <div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>18</span></div></section>
 
-<section class="page" id="p-snwe5" data-view="workbook" data-topic="sequence-data" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="exp01-21" data-b="tkch4"><b>Q4.</b> Explain the difference between a first-order Markov model and a higher-order Markov model. Give an example of a scenario where a higher-order model would be more appropriate.</aside>
-  <div class="wbox" style="height: 90pt" data-b="jenqa"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>19</span></div></section>
-
-<section class="page" id="p-47n52" data-view="workbook" data-topic="sequence-data tokenization" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="oldex01b-7" data-b="h10t4"><b>Q5.</b> Given a corpus of text, how would you construct a Markov Babbler for it?</aside>
-  <div class="wbox" style="height: 90pt" data-b="htyf1"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>20</span></div></section>
-
 <section class="page" id="lec-rnn" data-view="slides workbook" data-topic="rnn" style="--gap: 22pt;">
   <h2 data-b="o7nqa">Sequence Networks - RNNs (1986)</h2>
   <p data-b="l1860">We can begin to solve the problem of <b class="def">context</b> by using a new model, called a <u class="fill blank" style="width: 249.6pt;">&nbsp;</u> <b class="name">(RNN)</b></p>
@@ -2864,12 +2854,12 @@ L 143.584865 2.1
   
   
   
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>21</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>19</span></div></section>
 
 <section class="page" id="p-ct4ym" data-view="workbook" data-topic="sequence-data" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-3" data-b="erqq9"><b>Q6.</b> What type of data are RNNs used for?</aside>
+  <aside class="qc" data-qsrc="pp03old-3" data-b="erqq9"><b>Q4.</b> What type of data are RNNs used for?<div class="ans-bill" hidden="">Sequential data e.g. text</div></aside>
   <div class="wbox" style="height: 90pt" data-b="fx0hx"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>22</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>20</span></div></section>
 
 <section class="page" id="lec-equations-2" data-view="slides workbook" data-topic="rnn-equations" style="--gap: 22pt;">
   <h2 data-b="v3ni8">Exploring the RNN</h2>
@@ -3039,14 +3029,14 @@ L 143.584865 2.1
     </g>
   </svg>
   
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>23</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>21</span></div></section>
 
 <section class="page" id="lec-exam-fc" data-view="slides workbook" data-topic="rnn rnn-equations" style="--gap: 22pt;">
   <h2 data-b="qs2nd">Fully Connected Layers vs. RNNs (Old Exam Question)</h2>
-  <aside class="qc exam" data-qsrc="pp03-rnn-eq" data-b="cddas"><b>Old exam question:</b> Write the "equations" for a fully connected layer and an <b class="name">RNN</b>. Explain the reasoning behind the difference between the two.</aside>
+  <aside class="qc exam" data-qsrc="pp03-rnn-eq" data-b="cddas"><b>Old exam question:</b> Write the "equations" for a fully connected layer and an <b class="name">RNN</b>. Explain the reasoning behind the difference between the two.<div class="ans-bill" hidden=""><b-m tex="w^T x + b">w<sup>T</sup> <span class="c red sym" data-at="4,5" data-k="x">x</span> + <span class="c gray sym" data-at="8,9" data-k="b">b</span></b-m><br><b-m tex="w^T x + w^T h + b">w<sup>T</sup> <span class="c red sym" data-at="4,5" data-k="x">x</span> + w<sup>T</sup> h + <span class="c gray sym" data-at="16,17" data-k="b">b</span></b-m><br>[arrow to <b-m tex="w^T h">w<sup>T</sup> h</b-m>] Context matrix for sequences</div></aside>
   
   <div class="wbox" style="height: 360pt" data-b="wibl5"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>24</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>22</span></div></section>
 
 <section class="page" id="lec-tanh" data-view="slides workbook" data-topic="tanh" style="--gap: 22pt;">
   <h2 data-b="ov1jd">Activation Functions - <b class="def">tanh</b></h2>
@@ -3525,7 +3515,7 @@ L 380.16 124.5
 </b-fig>
   
   <p data-b="x0nx9">Why we use the <b class="def">tanh function</b> will become clear when we starting training <b class="name">RNNs</b> next lecture</p>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>25</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>23</span></div></section>
 
 <section class="page star" id="lec-unrolled" data-view="slides workbook" data-topic="unrolling" style="--gap: 22pt;">
   <h2 data-b="g758b">Time After Time</h2>
@@ -3686,10 +3676,10 @@ L 380.16 124.5
   
   
   <p data-align="center" data-b="fxa8h">Unlike an <b class="ex">FFN</b>, this isn't four different layers: <br>every <b class="name">RNN</b> cell and <b class="name">output layer</b> shares<b class="take"> <u class="fill blank" style="width: 180pt;">&nbsp;</u></b>.</p>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>26</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>24</span></div></section>
 
 <section class="page" id="p-tofz3" data-view="workbook" data-topic="tokenization embeddings unrolling">
-  <aside class="qc" data-qsrc="wb02-match-rnn" data-b="hihxx"><b>Q7.</b> Write the letter of the matching definition next to each term.<table class="tbl small" data-b="a9gj5">
+  <aside class="qc" data-qsrc="wb02-match-rnn" data-b="hihxx"><b>Q5.</b> Write the letter of the matching definition next to each term.<table class="tbl small" data-b="a9gj5">
   <tbody>
     <tr><td><u class="fill blank" style="width: 51.6pt;">&nbsp;</u></td><td><b>Token</b></td><td><b>A.</b> Data where order and context matter</td></tr>
     <tr><td><u class="fill blank" style="width: 52.8pt;">&nbsp;</u></td><td><b>Tokenization</b></td><td><b>B.</b> Drawing an RNN once per time step</td></tr>
@@ -3699,22 +3689,22 @@ L 380.16 124.5
     <tr><td><u class="fill blank" style="width: 50.4pt;">&nbsp;</u></td><td><b>Unrolling</b></td><td><b>F.</b> What an RNN carries forward from step to step</td></tr>
     <tr><td><u class="fill blank" style="width: 51.6pt;">&nbsp;</u></td><td><b>Tanh</b></td><td><b>G.</b> Splitting text into its component tokens</td></tr>
   </tbody>
-</table></aside>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>27</span></div></section>
+</table><div class="ans-bill" hidden="">C, G, E, A, F, B, D</div></aside>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>25</span></div></section>
 
 <section class="page" id="lec-exam-graph" data-view="slides workbook" data-topic="unrolling rnn-equations" style="--gap: 22pt;">
   <h2 data-b="qublq">RNNs (Old Exam Questions)</h2>
-  <aside class="qc exam" data-qsrc="pp03-rnn-graph" data-b="dllqf"><b>Old exam question:</b> Draw the computation graph for an <b class="name">RNN</b>, for the sentence "Good Luck", with a word level <b class="def">tokenizer</b>. Only output for the final <b class="def">token</b>.</aside>
+  <aside class="qc exam" data-qsrc="pp03-rnn-graph" data-b="dllqf"><b>Old exam question:</b> Draw the computation graph for an <b class="name">RNN</b>, for the sentence "Good Luck", with a word level <b class="def">tokenizer</b>. Only output for the final <b class="def">token</b>.<div class="ans-bill" hidden=""><b-m tex="z_1 = W_x x_1 + h_0 W_h + b_h">z<sub>1</sub> = W<sub><span class="c red sym" data-at="0,1" data-k="x">x</span></sub> <span class="c red sym" data-at="10,13" data-k="x">x<sub>1</sub></span> + h<sub>0</sub> W<sub>h</sub> + <span class="c gray sym" data-at="26,29" data-k="b_h">b<sub>h</sub></span></b-m><br><b-m tex="h_1 = \tanh(z_1)">h<sub>1</sub> = \tanh(z<sub>1</sub>)</b-m><br><b-m tex="z_2 = W_x x_2 + h_1 W_h + b_h">z<sub>2</sub> = W<sub><span class="c red sym" data-at="0,1" data-k="x">x</span></sub> <span class="c red sym" data-at="10,13" data-k="x">x<sub>2</sub></span> + h<sub>1</sub> W<sub>h</sub> + <span class="c gray sym" data-at="26,29" data-k="b_h">b<sub>h</sub></span></b-m><br><b-m tex="h_2 = \tanh(z_2)">h<sub>2</sub> = \tanh(z<sub>2</sub>)</b-m><br><b-m tex="A^L = W_y h_2 + b_y">A<sup><span class="c red sym" data-at="0,1" data-k="L">L</span></sup> = W<sub><span class="c green sym" data-at="0,1" data-k="y">y</span></sub> h<sub>2</sub> + <span class="c gray sym" data-at="16,19" data-k="b_y">b<sub>y</sub></span></b-m><br><b-m tex="\hat y^t = \text{softmax}(A^L)">\hat <span class="c green sym" data-at="5,8" data-k="y">y<sup>t</sup></span> = \te<span class="c red sym" data-at="14,15" data-k="x">x</span>t{softmax}(A<sup><span class="c red sym" data-at="0,1" data-k="L">L</span></sup>)</b-m></div></aside>
   <div class="wbox" style="height: 358pt" data-b="u40pu"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>28</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>26</span></div></section>
 
 
 
 <section class="page" id="lec-exam-recurrent" data-view="slides workbook" data-topic="rnn unrolling" style="--gap: 22pt;">
   <h2 data-b="xryow">What Makes Them "Recurrent"? (Old Exam Question)</h2>
-  <aside class="qc exam" data-qsrc="pp03-rnn-recurrent" data-b="xy6gk"><b>Old exam question:</b> Why do we call them recurrent neural networks? What makes them "recurrent"?</aside>
+  <aside class="qc exam" data-qsrc="pp03-rnn-recurrent" data-b="xy6gk"><b>Old exam question:</b> Why do we call them recurrent neural networks? What makes them "recurrent"?<div class="ans-bill" hidden="">Because they have a "loop" and reuse information over time</div></aside>
   <div class="wbox" style="height: 340pt" data-b="qlksb"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>29</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>27</span></div></section>
 
 
 
@@ -3727,7 +3717,7 @@ L 380.16 124.5
 [<span class="otk" data-f="blue"><span class="oq">'</span>thunder<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>from<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>] <span class="ow">tensor</span>([<span class="nu nn">-0.9770</span>,  <span class="nu nn">0.2170</span>])</pre></b-out>
   
   <p data-align="center" data-b="nnjbn">The three <b-tok v="march" t="the" data-f="yellow" title="Victory March words: &quot;the&quot; = 7"><span class="tk-t">the</span><span class="tk-id">7</span></b-tok>s have different <b class="ex"><u class="fill blank" style="width: 76.8pt;">&nbsp;</u></b>, so a later <b class="ex"><span class="mono">_step</span></b> can tell them apart</p>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>30</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>28</span></div></section>
 
 <section class="page" id="lec-hidden" data-view="slides workbook" data-topic="rnn-equations rnn" style="--gap: 22pt;">
   <h2 data-b="g33k1">Context of a Token</h2>
@@ -4488,12 +4478,12 @@ L 113.892344 12.290191
 </svg>
 </b-fig>
   <p data-align="center" data-b="hwt2h"><span class="note"><b class="gray">NOTE:</b> The <b class="def">context</b> of what we've seen so far is often called the <b class="def">hidden state</b></span></p>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>31</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>29</span></div></section>
 
 <section class="page" id="p-3n4io" data-view="workbook" data-topic="sequence-data rnn" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03-rnn-context" data-b="edjps"><b>Q8.</b> What's an example of sequential data and how do RNNs capture the context?</aside>
+  <aside class="qc" data-qsrc="pp03-rnn-context" data-b="edjps"><b>Q6.</b> What's an example of sequential data and how do RNNs capture the context?<div class="ans-bill" hidden="">a string "I like cats"<br>they use a hidden "context" matrix that they pass over timesteps</div></aside>
   <div class="wbox" style="height: 90pt" data-b="rpyau"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>32</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>30</span></div></section>
 
 <section class="page s-tight" id="lec-pytorch" data-view="slides workbook" data-topic="rnn-pytorch" style="--gap: 22pt;">
   <h2 data-b="a2i4a">RNNs in PyTorch</h2>
@@ -4503,7 +4493,7 @@ L 113.892344 12.290191
 <span class="ow">tensor</span>([<span class="nu nn">-0.9790</span>, <span class="nu nn">-0.3550</span>])
 <span class="ow">tensor</span>(<span class="nu nn">0.0900</span>)</pre></b-out>
   
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>33</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>31</span></div></section>
 
 <section class="page" id="lec-outputs" data-view="slides workbook" data-topic="rnn-equations">
   <h2 data-b="vsl81">Output from an RNN</h2>
@@ -5201,12 +5191,12 @@ L 380.16 86.4
 </b-fig>
   <p data-align="center" data-b="n5u20">After <b-tok v="march" t="wake" data-f="purple" title="Victory March words: &quot;wake&quot; = 5"><span class="tk-t">wake</span><span class="tk-id">5</span></b-tok> <b-tok v="march" t="up" data-f="green" title="Victory March words: &quot;up&quot; = 6"><span class="tk-t">up</span><span class="tk-id">6</span></b-tok> <b-tok v="march" t="the" data-f="yellow" title="Victory March words: &quot;the&quot; = 7"><span class="tk-t">the</span><span class="tk-id">7</span></b-tok>: <b-tok v="march" t="echoes" data-f="red" title="Victory March words: &quot;echoes&quot; = 8"><span class="tk-t">echoes</span><span class="tk-id">8</span></b-tok> gets <span class="num">0.090</span></p>
   <div class="pushgap" data-rt="" aria-hidden="true" style="height: 532.9pt;"></div><p data-align="center" data-push="" data-b="ci5lq">This is identical to how an <b class="ex"><span class="mono">LLM</span></b> like <b class="name">ChatGPT</b> or <b class="name">Claude</b> creates output too!</p>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>34</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>32</span></div></section>
 
 <section class="page" id="p-7a732" data-view="workbook" data-topic="embeddings tokenization" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="ex02-19e" data-b="zz9ti"><b>Q9.</b> ŷ is our output symbol but is actually a vector of numbers. How many elements are in this vector (generally speaking)? What do they correspond to (generally speaking)? How do we convert this vector into an actual output (generally speaking)?</aside>
+  <aside class="qc" data-qsrc="ex02-19e" data-b="zz9ti"><b>Q7.</b> ŷ is our output symbol but is actually a vector of numbers. How many elements are in this vector (generally speaking)? What do they correspond to (generally speaking)? How do we convert this vector into an actual output (generally speaking)?<div class="ans-bill" hidden="">A.) One per token in the vocab<br>B.) Pseudo-probability that token comes next<br>C.) Softmax, then argmax (or sample) &amp; look up the token</div></aside>
   <div class="wbox" style="height: 90pt" data-b="dc7b8"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>35</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>33</span></div></section>
 
 <section class="page" id="p-4sqa8" data-view="slides workbook" data-topic="rnn-equations" style="--gap: 22pt;">
   <h2 data-b="lg16q">Output from an RNN</h2>
@@ -6264,10 +6254,10 @@ z
 </svg>
 </b-fig>
   
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>36</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>34</span></div></section>
 
 <section class="page" id="p-334h5" data-view="workbook" data-topic="rnn-equations" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="ex03-18b" data-b="mxvpx"><b>Q10.</b> Given the following two tokens as input to an RNN, answer the questions: "Merry Christmas"<p>b.) Write the nested set of equations used to calculate the loss. (2 pts.)</p><svg class="draw" viewBox="0 0 384 270" role="img" aria-label="One step of the RNN: x_t, Ω_x, c_t−1, Ω_c and b_c feed c_t = tanh(x_t Ω_xᵀ + c_t−1 Ω_cᵀ + b_c); c_t goes on to the next step and, with Ω_y and b_y, into ŷ_t = softmax(c_t Ω_yᵀ + b_y)" style="width: 70%" data-b="rnq10">
+  <aside class="qc" data-qsrc="ex03-18b" data-b="mxvpx"><b>Q8.</b> Given the following two tokens as input to an RNN, answer the questions: "Merry Christmas"<p>b.) Write the nested set of equations used to calculate the loss. (2 pts.)</p><svg class="draw" viewBox="0 0 384 270" role="img" aria-label="One step of the RNN: x_t, Ω_x, c_t−1, Ω_c and b_c feed c_t = tanh(x_t Ω_xᵀ + c_t−1 Ω_cᵀ + b_c); c_t goes on to the next step and, with Ω_y and b_y, into ŷ_t = softmax(c_t Ω_yᵀ + b_y)" style="width: 70%" data-b="rnq10">
     <g transform="matrix(1 0 0 1 46.5 0.5)">
       <g transform="matrix(1 0 0 1 -46.5 -0.5)">
         <path d="M73.6 19.95L73.6 30.6C73.6 33.25 71.45 35.4 68.8 35.4L55.3 35.4C52.65 35.4 50.5 33.25 50.5 30.6L50.5 9.3C50.5 6.65 52.65 4.5 55.3 4.5L68.8 4.5C71.45 4.5 73.6 6.65 73.6 9.3Z" fill="#F4CCCC" stroke="#E06666" stroke-width="1.2"></path>
@@ -6431,9 +6421,9 @@ z
     <g transform="matrix(-0.0023 0.5 -0.5 -0.0023 194.5196 230.2616)">
       <path d="M0 0L10 5L0 10Z" fill="#DCB439"></path>
     </g>
-</svg></aside>
+</svg><div class="ans-bill" hidden=""><b-m tex="\mathcal{L} = CE(softmax(tanh(x_2 w_x^T + tanh(x_1 w_x^T + c_0 w_c^T + b_c) w_c^T + b_c) w_y^T + b_y), y)">\math<span class="c gold sym" data-at="5,6" data-k="c">c</span>al{<span class="c red sym" data-at="9,10" data-k="L">L</span>} = CE(softmax(tanh(<span class="c red sym" data-at="30,33" data-k="x">x<sub>2</sub></span> w<sub><span class="c red sym" data-at="0,1" data-k="x">x</span></sub><sup>T</sup> + tanh(<span class="c red sym" data-at="47,50" data-k="x">x<sub>1</sub></span> w<sub><span class="c red sym" data-at="0,1" data-k="x">x</span></sub><sup>T</sup> + <span class="c gold sym" data-at="59,62" data-k="c">c<sub>0</sub></span> w<sub><span class="c gold sym" data-at="0,1" data-k="c">c</span></sub><sup>T</sup> + <span class="c gray sym" data-at="71,74" data-k="b_c">b<sub>c</sub></span>) w<sub><span class="c gold sym" data-at="0,1" data-k="c">c</span></sub><sup>T</sup> + <span class="c gray sym" data-at="84,87" data-k="b_c">b<sub>c</sub></span>) w<sub><span class="c green sym" data-at="0,1" data-k="y">y</span></sub><sup>T</sup> + <span class="c gray sym" data-at="97,100" data-k="b_y">b<sub>y</sub></span>), <span class="c green sym" data-at="103,104" data-k="y">y</span>)</b-m></div></aside>
   <div class="wbox" style="height: 90pt" data-b="zxnam"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>37</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>35</span></div></section>
 
 
 
@@ -6444,17 +6434,17 @@ z
   <p data-b="s172u">Predict the next <b class="def">token</b>, then <u class="fill blank" style="width: 272.8pt;">&nbsp;</u>. We call this process <b class="def">autoregressive</b> text generation</p>
   <b-code lang="python" out="below" chain="" data-b="mka8d"><div class="gutter" aria-hidden="true"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div></div><div class="src"><div class="ln"><span class="kw">import</span> re</div><div class="ln"><span class="kw">import</span> torch</div><div class="ln"></div><div class="ln">song = <span class="st">"""Cheer, cheer for old Notre Dame,</span></div><div class="ln"><span class="st">Wake up the echoes cheering her name,</span></div><div class="ln"><span class="st">Send a volley cheer on high,</span></div><div class="ln"><span class="st">Shake down the"""</span></div><div class="ln"></div><div class="ln">split_song = re.sub(<span class="st">r"[^a-z ]"</span>, <span class="st">" "</span>, text.lower()).split() <span class="cm"># split song into tokens</span></div><div class="ln">num_new_tokens = <span class="nu nn">10</span> <span class="cm"># generate 3 new tokens</span></div><div class="ln"></div><div class="ln"><span class="ctl">for</span> t <span class="kw">in</span> <span class="bi">range</span>(num_new_tokens):</div><div class="ln">    <span class="cm"># get the token IDs for each token in our song</span></div><div class="ln">    X = torch.tensor([[vocab.index(token) <span class="ctl">for</span> token <span class="kw">in</span> split_song]])</div><div class="ln">    logits = model.forward(X) <span class="cm"># run our RNN on the token IDs to produce prediction logits</span></div><div class="ln">    split_song.append(vocab[logits[<span class="nu nn">0</span>, -<span class="nu nn">1</span>].argmax()]) <span class="cm"># append the most likely next token to the song</span></div><div class="ln"></div><div class="ln"><span class="bi">print</span>(split_song)  <span class="cm"># print original song with the 5 new predicted tokens on the end</span></div></div></b-code>
   <b-out wrap="" data-b="h7a5g"><div class="label">Output</div><pre>[<span class="otk" data-f="purple"><span class="oq">'</span>cheer<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>cheer<span class="oq">'</span></span>, <span class="otk" data-f="green"><span class="oq">'</span>for<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>old<span class="oq">'</span></span>, <span class="otk" data-f="red"><span class="oq">'</span>notre<span class="oq">'</span></span>, <span class="otk" data-f="blue"><span class="oq">'</span>dame<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>wake<span class="oq">'</span></span>, <span class="otk" data-f="green"><span class="oq">'</span>up<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="red"><span class="oq">'</span>echoes<span class="oq">'</span></span>, <span class="otk" data-f="blue"><span class="oq">'</span>cheering<span class="oq">'</span></span>, <span class="otk" data-f="green"><span class="oq">'</span>her<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>name<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>send<span class="oq">'</span></span>, <span class="otk" data-f="red"><span class="oq">'</span>a<span class="oq">'</span></span>, <span class="otk" data-f="blue"><span class="oq">'</span>volley<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>cheer<span class="oq">'</span></span>, <span class="otk" data-f="green"><span class="oq">'</span>on<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>high<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>shake<span class="oq">'</span></span>, <span class="otk" data-f="red"><span class="oq">'</span>down<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="blue"><span class="oq">'</span>thunder<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>from<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="green"><span class="oq">'</span>sky<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>name<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>name<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>name<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>name<span class="oq">'</span></span>, <span class="otk" data-f="yellow"><span class="oq">'</span>the<span class="oq">'</span></span>, <span class="otk" data-f="purple"><span class="oq">'</span>name<span class="oq">'</span></span>]</pre></b-out>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>38</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>36</span></div></section>
 
 <section class="page" id="p-9h9xe" data-view="workbook" data-topic="sequence-data" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-42" data-b="cehd8"><b>Q11.</b> On homework05, did it really make sense to use a sequence model like an RNN or transformer for a ROT13 cipher? Why or why not?<p>Note: ROT13 is a simple letter substitution cipher that replaces a letter with the 13th letter after it in the Latin alphabet.</p><b-fig src="fig/q-pp03old-42.png" alt="" style="width: 70%; --ar: 1.725;"><img alt="" src="fig/q-pp03old-42.png"></b-fig></aside>
+  <aside class="qc" data-qsrc="pp03old-42" data-b="cehd8"><b>Q9.</b> On homework05, did it really make sense to use a sequence model like an RNN or transformer for a ROT13 cipher? Why or why not?<p>Note: ROT13 is a simple letter substitution cipher that replaces a letter with the 13th letter after it in the Latin alphabet.</p><b-fig src="fig/q-pp03old-42.png" alt="" style="width: 70%; --ar: 1.725;"><img alt="" src="fig/q-pp03old-42.png"></b-fig><div class="ans-bill" hidden="">Not really. Each letter's encoding doesn't depend on the letters around it, no "context" needed</div></aside>
   <div class="wbox" style="height: 90pt" data-b="q2gyz"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>39</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>37</span></div></section>
 
 <section class="page" id="p-yue6h" data-view="workbook" data-topic="nlp" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-45" data-b="izci3"><b>Q12.</b> On homework05, our bag-of-words (BoW) comparison had 0% for everything, why is this?</aside>
+  <aside class="qc" data-qsrc="pp03old-45" data-b="izci3"><b>Q10.</b> On homework05, our bag-of-words (BoW) comparison had 0% for everything, why is this?<div class="ans-bill" hidden="">Because the corpuses we were comparing had no shared words between them</div></aside>
   <div class="wbox" style="height: 90pt" data-b="lxizo"></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>40</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>38</span></div></section>
 
 
 
@@ -6662,7 +6652,7 @@ torch.float32</pre></b-out>
 <div class="gl-card"><h3 data-b="wdqnd">Exploration</h3>
   <p data-b="lm2cz"><b class="def">Exploring</b> tries an action to learn more about it. <b class="def">Exploiting</b> picks the action that looks best so far.</p>
   <p data-b="kwet7">Every step we do one or the other, never both. Greedy on our <b class="ex">10-armed bandit</b> stuck on arm <span class="num">2</span> for <span class="num">997</span> pulls.</p></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>41</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>39</span></div></section>
 
 <section class="page glossary over" id="glossary-2" data-view="workbook">
 <h2>Glossary (continued)</h2>
@@ -6700,7 +6690,7 @@ torch.float32</pre></b-out>
 <div class="gl-card"><h3 data-b="pu93p">Model</h3>
   <p data-b="k98bu"><b class="def">Model</b>: the agent's own guess at what the environment will do next, which state follows and what reward comes with it.</p>
   <p data-b="h6hnd">With a model the agent can <b class="take">plan</b> before it acts (<b class="def">model-based</b>). Without one it learns only from what happens (<b class="def">model-free</b>).</p></div>
-<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>42</span></div></section>
+<div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>40</span></div></section>
 
 <section class="page glossary" id="glossary-3" data-view="workbook" style="--gap: 22pt;">
 <h2>Glossary (continued)</h2>
@@ -6720,7 +6710,7 @@ torch.Size([<span class="nu nn">5</span>, <span class="nu nn">2</span>])</pre></
  [ <span class="nu nn">0.1</span>  <span class="nu nn">-0.54</span>  <span class="nu nn">0.36</span>]]
 [<span class="nu nn">5</span> <span class="nu nn">6</span> <span class="nu nn">9</span> <span class="nu nn">7</span> <span class="nu nn">6</span>]
 paper</pre></b-out>
-  <p data-b="zgjie"><span class="mono">rng.normal</span> is the standard normal, <span class="mono">rng.integers(low, high)</span> leaves out <span class="mono">high</span>, and <span class="mono">rng.choice</span> picks from a list.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>43</span></div></section>
+  <p data-b="zgjie"><span class="mono">rng.normal</span> is the standard normal, <span class="mono">rng.integers(low, high)</span> leaves out <span class="mono">high</span>, and <span class="mono">rng.choice</span> picks from a list.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>41</span></div></section>
 
 
 
@@ -6743,7 +6733,7 @@ paper</pre></b-out>
   <b-code lang="python" data-b="5f60n"><div class="gutter" aria-hidden="true"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div><div class="src"><div class="ln"><span class="kw">import</span> torch</div><div class="ln"></div><div class="ln">torch.manual_seed(<span class="nu nn">0</span>)</div><div class="ln"><span class="bi">print</span>(torch.randn(<span class="nu nn">3</span>))</div><div class="ln">torch.manual_seed(<span class="nu nn">0</span>)</div><div class="ln"><span class="bi">print</span>(torch.randn(<span class="nu nn">3</span>))  <span class="cm"># the same numbers again</span></div></div></b-code>
   <b-out data-b="hn348"><div class="label">Output</div><pre><span class="ow">tensor</span>([ <span class="nu nn">1.5410</span>, <span class="nu nn">-0.2934</span>, <span class="nu nn">-2.1788</span>])
 <span class="ow">tensor</span>([ <span class="nu nn">1.5410</span>, <span class="nu nn">-0.2934</span>, <span class="nu nn">-2.1788</span>])</pre></b-out>
-  <p data-b="6xjpb">Call it once at the top. Same seed, same starting weights, results you can compare. It doesn't seed NumPy: that's <span class="mono">np.random.default_rng</span>.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>44</span></div></section>
+  <p data-b="6xjpb">Call it once at the top. Same seed, same starting weights, results you can compare. It doesn't seed NumPy: that's <span class="mono">np.random.default_rng</span>.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>42</span></div></section>
 
 
 
@@ -6762,7 +6752,7 @@ paper</pre></b-out>
         [<span class="nu nn">-1.0845</span>, <span class="nu nn">-1.3986</span>,  <span class="nu nn">0.4033</span>,  <span class="nu nn">0.8380</span>],
         [<span class="nu nn">-0.7193</span>, <span class="nu nn">-0.4033</span>, <span class="nu nn">-0.5966</span>,  <span class="nu nn">0.1820</span>]])
 <span class="nu nn">-0.005</span> <span class="nu nn">0.999</span></pre></b-out>
-  <p data-b="c28k2">The arguments are the shape: <span class="mono">torch.randn(3, 4)</span> is a <span class="num">3 × 4</span> matrix. Call <span class="mono">torch.manual_seed</span> first to get <b class="take">the same numbers every run</b>.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>45</span></div></section>
+  <p data-b="c28k2">The arguments are the shape: <span class="mono">torch.randn(3, 4)</span> is a <span class="num">3 × 4</span> matrix. Call <span class="mono">torch.manual_seed</span> first to get <b class="take">the same numbers every run</b>.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>43</span></div></section>
 
 
 
@@ -6782,7 +6772,7 @@ torch.float32</pre></b-out>
 <span class="ow">tensor</span>([<span class="nu nn">5.</span>, <span class="nu nn">7.</span>, <span class="nu nn">9.</span>])</pre></b-out>
   <p data-b="7pilk"><span class="mono">torch.ones</span> and <span class="mono">torch.full(shape, value)</span> work the same way, and <span class="mono">torch.zeros_like(x)</span> copies <span class="mono">x</span>'s shape.</p></div><div class="gl-card" data-wb-from="glossary-10"><h3 data-b="q5zuw">Value</h3>
   <p data-b="fw3kn"><b class="def">Value</b>: <b-m tex="v_π(s)"><span class="c gold sym" data-at="0,3" data-k="v_π">v<sub>π</sub></span>(s)</b-m>, the return we expect from state <b-m tex="s">s</b-m> if we follow policy <b-m tex="π">π</b-m> from there.</p>
-  <p data-b="sqj8m">The best <b class="ex">FrozenLake</b> policy has a value of <span class="num">0.744</span> at the start. Our <b class="ex">random policy</b> reaches the goal <span class="num">1.2%</span> of the time.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>46</span></div></section>
+  <p data-b="sqj8m">The best <b class="ex">FrozenLake</b> policy has a value of <span class="num">0.744</span> at the start. Our <b class="ex">random policy</b> reaches the goal <span class="num">1.2%</span> of the time.</p></div><div class="foot" data-rt=""><span>Recurrent Neural Networks · Section 5: RNNs</span><span>44</span></div></section>
 
 
 

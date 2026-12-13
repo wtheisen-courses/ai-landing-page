@@ -599,7 +599,7 @@ z
  </defs>
 </svg>
 </b-fig>
-<aside class="qc" data-qsrc="wb01-perceptron-clfreg" data-b="ld5xd" data-wb-from="lec-exercise-2"><b>Exercise:</b> how could you modify a linear regression to perform a binary classification?</aside><div class="foot" data-rt=""><span>Perceptrons · Section 1: Linear classifiers</span><span>05</span></div></section>
+<aside class="qc" data-qsrc="wb01-perceptron-clfreg" data-b="ld5xd" data-wb-from="lec-exercise-2"><b>Exercise:</b> how could you modify a linear regression to perform a binary classification?<div class="ans-bill" hidden=""><b-m tex="\hat y = X w^T">\hat <span class="c green sym" data-at="5,6" data-k="y">y</span> = <span class="c red sym" data-at="9,10" data-k="X">X</span> w<sup>T</sup></b-m><br>switch(<b-m tex="\hat y">\hat <span class="c green sym" data-at="5,6" data-k="y">y</span></b-m>) → 0 or 1</div></aside><div class="foot" data-rt=""><span>Perceptrons · Section 1: Linear classifiers</span><span>05</span></div></section>
 
 
 
@@ -969,7 +969,7 @@ z
       <path d="M0 0L10 5L0 10Z" fill="#002B5B"></path>
     </g>
   </svg>
-  <aside class="qc" data-qsrc="lq-perceptron-1" data-b="tkft8"><b>Exercise:</b> how could you quantify the error of a perceptron?</aside>
+  <aside class="qc" data-qsrc="lq-perceptron-1" data-b="tkft8"><b>Exercise:</b> how could you quantify the error of a perceptron?<div class="ans-bill" hidden="">Count the misclassified points (or the fraction). Output is only 0/1 so each point is right or wrong</div></aside>
   
 <div class="foot" data-rt=""><span>Perceptrons · Section 2: The perceptron</span><span>13</span></div></section>
 
@@ -1125,7 +1125,7 @@ z
     <path d="M358.09 105.53L357.44 105.53L357.44 101.32Q357.2 101.55 356.81 101.78Q356.42 102.01 356.12 102.12L356.12 101.48Q356.67 101.22 357.08 100.85Q357.5 100.48 357.67 100.13L358.09 100.13ZM361.8 103.58Q361.8 102.5 362.4 101.98Q362.91 101.55 363.63 101.55Q364.43 101.55 364.94 102.07Q365.45 102.6 365.45 103.53Q365.45 104.28 365.22 104.71Q365 105.14 364.57 105.37Q364.14 105.61 363.63 105.61Q362.81 105.61 362.31 105.09Q361.8 104.57 361.8 103.58ZM362.48 103.58Q362.48 104.33 362.81 104.7Q363.13 105.07 363.63 105.07Q364.12 105.07 364.44 104.7Q364.77 104.32 364.77 103.56Q364.77 102.84 364.44 102.47Q364.11 102.09 363.63 102.09Q363.13 102.09 362.81 102.46Q362.48 102.83 362.48 103.58ZM366.21 105.53L366.21 101.64L366.81 101.64L366.81 102.23Q367.03 101.81 367.23 101.68Q367.42 101.55 367.65 101.55Q367.98 101.55 368.33 101.76L368.1 102.37Q367.86 102.23 367.62 102.23Q367.4 102.23 367.23 102.36Q367.06 102.49 366.98 102.72Q366.87 103.07 366.87 103.49L366.87 105.53ZM370.62 102.88Q370.62 101.93 370.81 101.34Q371.01 100.76 371.4 100.45Q371.78 100.13 372.37 100.13Q372.8 100.13 373.13 100.31Q373.45 100.48 373.67 100.81Q373.88 101.14 374 101.61Q374.12 102.08 374.12 102.88Q374.12 103.82 373.93 104.4Q373.73 104.98 373.35 105.3Q372.96 105.62 372.37 105.62Q371.59 105.62 371.15 105.06Q370.62 104.39 370.62 102.88ZM371.3 102.88Q371.3 104.2 371.61 104.64Q371.91 105.07 372.37 105.07Q372.82 105.07 373.13 104.64Q373.44 104.2 373.44 102.88Q373.44 101.55 373.13 101.12Q372.82 100.68 372.36 100.68Q371.91 100.68 371.64 101.06Q371.3 101.56 371.3 102.88Z" fill="#666666"></path>
   </svg>
   <div class="fillbox" style="height: 63.1pt;"></div>
-  <aside class="qc" data-qsrc="pp01-2" data-b="nug8h"><b>Practice:</b> what are some of the perceptron learning rules? Give a brief "english" label for each component (I.E. "old/previous weight").</aside>
+  <aside class="qc" data-qsrc="pp01-2" data-b="nug8h"><b>Practice:</b> what are some of the perceptron learning rules? Give a brief "english" label for each component (I.E. "old/previous weight").<div class="ans-bill" hidden=""><b-m tex="w_j \leftarrow w_j + \eta (y - \hat y) x_j">w<sub>j</sub> \leftarrow w<sub>j</sub> + <span class="c red sym" data-at="21,22" data-k="η">η</span> (<span class="c green sym" data-at="24,25" data-k="y">y</span> − \hat <span class="c green sym" data-at="33,34" data-k="y">y</span>) <span class="c red sym" data-at="36,39" data-k="x_j">x<sub>j</sub></span></b-m><br><b-m tex="w_j">w<sub>j</sub></b-m> (left): new weight<br><b-m tex="w_j">w<sub>j</sub></b-m> (right): old/previous weight<br><b-m tex="\eta"><span class="c red sym" data-at="0,1" data-k="η">η</span></b-m>: learning rate<br><b-m tex="y"><span class="c green sym" data-at="0,1" data-k="y">y</span></b-m>: true label, <b-m tex="\hat y">\hat <span class="c green sym" data-at="5,6" data-k="y">y</span></b-m>: prediction<br><b-m tex="y - \hat y"><span class="c green sym" data-at="0,1" data-k="y">y</span> − \hat <span class="c green sym" data-at="9,10" data-k="y">y</span></b-m>: error (0 if right)<br><b-m tex="x_j"><span class="c red sym" data-at="0,3" data-k="x_j">x<sub>j</sub></span></b-m>: input for that weight</div></aside>
   
 <div class="foot" data-rt=""><span>Perceptrons · Section 3: Learning</span><span>16</span></div></section>
 
@@ -1150,7 +1150,7 @@ z
     <tr><td><b-m tex="S_2">S<sub>2</sub></b-m></td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
     <tr><td><b-m tex="S_3">S<sub>3</sub></b-m></td><td>−2</td><td>−4</td><td>3</td><td>−1</td></tr>
   </tbody>
-</table></aside>
+</table><div class="ans-bill" hidden="">y-pred: <b-m tex="S_1">S<sub>1</sub></b-m>: 1 ✓, <b-m tex="S_2">S<sub>2</sub></b-m>: 1 ✓, <b-m tex="S_3">S<sub>3</sub></b-m>: 1 ✗. Classify: <b-m tex="S_1">S<sub>1</sub></b-m>: <b-m tex="1.2(1) + 0.7(2) + 0.2(3) + 0.5(-1) = 2.7 \to 1">1.2(1) + 0.7(2) + 0.2(3) + 0.5(−1) = 2.7 → 1</b-m>; <b-m tex="S_2">S<sub>2</sub></b-m>: <b-m tex="1.2(1) + 0.7(1) + 0.2(1) + 0.5(1) = 2.6 \to 1">1.2(1) + 0.7(1) + 0.2(1) + 0.5(1) = 2.6 → 1</b-m>; <b-m tex="S_3">S<sub>3</sub></b-m>: <b-m tex="1.2(1) + 0.7(-2) + 0.2(-4) + 0.5(3) = 0.5 \to 1">1.2(1) + 0.7(−2) + 0.2(−4) + 0.5(3) = 0.5 → 1</b-m>. Weight Updates: <b-m tex="S_3">S<sub>3</sub></b-m>: <b-m tex="w_0' = 1.2 + (0.2)(1)(-1) = 1.0">w<sub>0</sub>' = 1.2 + (0.2)(1)(−1) = 1.0</b-m>, <b-m tex="w_1' = 0.7 + (0.2)(-2)(-1) = 1.1">w<sub>1</sub>' = 0.7 + (0.2)(−2)(−1) = 1.1</b-m>, <b-m tex="w_2' = 0.2 + (0.2)(-4)(-1) = 1.0">w<sub>2</sub>' = 0.2 + (0.2)(−4)(−1) = 1.0</b-m>, <b-m tex="w_3' = 0.5 + (0.2)(3)(-1) = -0.1">w<sub>3</sub>' = 0.5 + (0.2)(3)(−1) = −0.1</b-m>. Final Weights: <b-m tex="w = (w_0: 1.0, w_1: 1.1, w_2: 1.0, w_3: -0.1)">w = (w<sub>0</sub>: 1.0, w<sub>1</sub>: 1.1, w<sub>2</sub>: 1.0, w<sub>3</sub>: −0.1)</b-m></div></aside>
   
 <div class="foot" data-rt=""><span>Perceptrons · Section 3: Learning</span><span>18</span></div></section>
 
@@ -2982,7 +2982,7 @@ z
     </g>
   </svg>
   <p data-b="rhf93">How would you <b class="take">fix the step function issue</b> (non-differentiable) and <b class="warn">prevent AI winter</b>?</p>
-  <aside class="qc" data-qsrc="lq-perceptron-2" data-b="nus48"><b>Exercise:</b> how would you fix the step function issue and prevent AI winter?</aside>
+  <aside class="qc" data-qsrc="lq-perceptron-2" data-b="nus48"><b>Exercise:</b> how would you fix the step function issue and prevent AI winter?<div class="ans-bill" hidden=""><b-m tex="\phi = \frac{1}{1+e^{-z}}">φ = <span class="fr"><span>1</span><span>1+e<sup>−z</sup></span></span></b-m></div></aside>
   
 <div class="foot" data-rt=""><span>Perceptrons · Section 4: Limits</span><span>23</span></div></section>
 

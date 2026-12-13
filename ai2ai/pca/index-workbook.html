@@ -1293,7 +1293,7 @@ z
   <div class="fillbox" style="height: 80pt;"></div>
   <p data-b="xohm6">We then shift the data so it is <b class="take">centered and scaled around the origin</b> by subtracting the average and dividing by the <b class="def">standard deviation</b>.</p>
   <div class="fillbox" style="height: 83.3pt;"></div>
-  <aside class="qc" data-qsrc="pp01-25" data-b="gmvi5"><b>Q25.</b> What does it mean to standardize your data? Why do you need to standardize your data before performing PCA?</aside>
+  <aside class="qc" data-qsrc="pp01-25" data-b="gmvi5"><b>Q25.</b> What does it mean to standardize your data? Why do you need to standardize your data before performing PCA?<div class="ans-bill" hidden="">Subtract the mean, divide by STD → mean 0, variance 1<br>PCA chases variance, so big-unit features would take over PC1</div></aside>
   
 <div class="foot" data-rt=""><span>Principal Component Analysis · Section 2: PCA</span><span>13</span></div></section>
 
@@ -2266,9 +2266,9 @@ z
 
 <section class="page s-tight" id="lec-practice-1b" data-view="slides workbook" data-topic="pca orthogonality eigen" style="--gap: 22pt;">
   <h2 data-b="jyaej">Practice Problems, Continued</h2>
-  <aside class="qc" data-qsrc="pp01-21" data-b="y2rqc"><b>Q21.</b> Why are the principal components always orthogonal to each other? What do we do with the covariance matrix to ensure this happens?</aside>
-  <aside class="qc" data-qsrc="pp01-22" data-b="yus7m"><b>Q22.</b> What is dimensionality reduction, and when may we use it?</aside>
-<aside class="qc" data-qsrc="pp01-23" data-b="ea14s" data-wb-from="lec-practice-2"><b>Q23.</b> What are the roles of eigenvalues and eigenvectors in PCA?</aside><aside class="qc" data-qsrc="pp01-24" data-b="irasy" data-wb-from="lec-practice-2"><b>Q24.</b> If I have a dataset with 5 input features and then transform the 5 features into 5 principal components, did I lose any information in my dataset? Why or why not? If I only select and use the top 2 principal components did I lose any information?</aside><aside class="qc exam" data-qsrc="oldex01-8" data-b="m0jx4" data-wb-from="lec-practice-3"><b>Q48.</b> When we use PCA, we often get more principal components back than we'd realistically use. Given the scree plot below, indicate how many principal components you'd choose to use. Why don't we use every component?<b-fig src="fig/scree-q.svg" class="s-xs" alt="A scree plot dropping from about 5.5 at component 1 to about 1.6 at component 2, then levelling off" style="--ar: 2.743;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 384 140" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <aside class="qc" data-qsrc="pp01-21" data-b="y2rqc"><b>Q21.</b> Why are the principal components always orthogonal to each other? What do we do with the covariance matrix to ensure this happens?<div class="ans-bill" hidden="">If they weren't then we'd have covariance/info overlap.<br>We solve the equation to be equal to 0 or use the identity matrix</div></aside>
+  <aside class="qc" data-qsrc="pp01-22" data-b="yus7m"><b>Q22.</b> What is dimensionality reduction, and when may we use it?<div class="ans-bill" hidden="">Projecting data into fewer dimensions while keeping as much info as possible<br>Many redundant features, faster training, curse of dimensionality, plotting in 2D/3D</div></aside>
+<aside class="qc" data-qsrc="pp01-23" data-b="ea14s" data-wb-from="lec-practice-2"><b>Q23.</b> What are the roles of eigenvalues and eigenvectors in PCA?<div class="ans-bill" hidden="">Eigenvectors: directions of the PCs (new axes)<br>Eigenvalues: variance along each → rank them, pick how many to keep</div></aside><aside class="qc" data-qsrc="pp01-24" data-b="irasy" data-wb-from="lec-practice-2"><b>Q24.</b> If I have a dataset with 5 input features and then transform the 5 features into 5 principal components, did I lose any information in my dataset? Why or why not? If I only select and use the top 2 principal components did I lose any information?<div class="ans-bill" hidden="">All 5: no, just a rotation<br>Top 2: yes, the variance on the other 3</div></aside><aside class="qc exam" data-qsrc="oldex01-8" data-b="m0jx4" data-wb-from="lec-practice-3"><b>Q48.</b> When we use PCA, we often get more principal components back than we'd realistically use. Given the scree plot below, indicate how many principal components you'd choose to use. Why don't we use every component?<b-fig src="fig/scree-q.svg" class="s-xs" alt="A scree plot dropping from about 5.5 at component 1 to about 1.6 at component 2, then levelling off" style="--ar: 2.743;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 384 140" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:rdf xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:work>
@@ -2525,7 +2525,7 @@ L 380.16 114.8
   </clipPath>
  </defs>
 </svg>
-</b-fig></aside><aside class="qc exam" data-qsrc="oldex01-16" data-b="x9wky" data-wb-from="lec-practice-3-2"><b>Q56.</b> In Homework03, why did we use SVD during PCA instead of the covariance matrix?</aside><div class="foot" data-rt=""><span>Principal Component Analysis · Section 4: Review</span><span>32</span></div></section>
+</b-fig><div class="ans-bill" hidden="">1 or 2, at the elbow. Later components are mostly noise &amp; keeping them defeats the point of reducing</div></aside><aside class="qc exam" data-qsrc="oldex01-16" data-b="x9wky" data-wb-from="lec-practice-3-2"><b>Q56.</b> In Homework03, why did we use SVD during PCA instead of the covariance matrix?<div class="ans-bill" hidden="">Numerical Stability</div></aside><div class="foot" data-rt=""><span>Principal Component Analysis · Section 4: Review</span><span>32</span></div></section>
 
 
 

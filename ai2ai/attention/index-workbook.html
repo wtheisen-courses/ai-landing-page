@@ -2069,7 +2069,7 @@ z
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>08</span></div></section>
 
 <section class="page" id="p-abw6e" data-view="workbook" data-topic="sequential self-attention" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r13" data-b="batu1"><b>Q1.</b> What two problems with processing a sequence one token at a time does attention address? Why does computing attention in parallel matter?</aside>
+  <aside class="qc" data-qsrc="wb02-r13" data-b="batu1"><b>Q1.</b> What two problems with processing a sequence one token at a time does attention address? Why does computing attention in parallel matter?<div class="ans-bill" hidden="">Loses "context" over long sequences / Slow, one step at a time<br>Parallel → whole sequence at once on a GPU, train on huge text</div></aside>
   <div class="wbox" style="height: 90pt" data-b="gn7os"></div>
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>09</span></div></section>
 
@@ -2099,7 +2099,7 @@ z
 
 <section class="page" id="lec-sa-exam" data-view="slides workbook" data-topic="qkv" style="--gap: 22pt;">
   <h2 data-b="ksfyg">Self-Attention <span class="note"><b class="warn">(old exam question)</b></span></h2>
-  <aside class="qc exam" data-qsrc="ex03-11" data-b="tveui"><b>Old exam question:</b> What are <b class="def">Q</b>, <b class="def">K</b>, and <b class="def">V</b> in relation to <b class="def">self-attention</b> (not just what they're short for, provide a one line description of their intuitive function)? (3 pts.)</aside>
+  <aside class="qc exam" data-qsrc="ex03-11" data-b="tveui"><b>Old exam question:</b> What are <b class="def">Q</b>, <b class="def">K</b>, and <b class="def">V</b> in relation to <b class="def">self-attention</b> (not just what they're short for, provide a one line description of their intuitive function)? (3 pts.)<div class="ans-bill" hidden="">Q: Query, what a token is looking for<br>K: Key, what a token offers to be matched on<br>V: Value, the info it passes along</div></aside>
   <div class="wbox" style="height: 300pt" data-b="im6j9"></div>
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>12</span></div></section>
 
@@ -2166,17 +2166,17 @@ z
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>13</span></div></section>
 
 <section class="page" id="p-urbnn" data-view="workbook" data-topic="qkv self-attention" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-23" data-b="eyqci"><b>Q2.</b> Explain what Q, K, and V are in relation to self-attention. What makes the self-attention mechanism better than RNNs?</aside>
+  <aside class="qc" data-qsrc="pp03old-23" data-b="eyqci"><b>Q2.</b> Explain what Q, K, and V are in relation to self-attention. What makes the self-attention mechanism better than RNNs?<div class="ans-bill" hidden="">A.) see quiz 10<br>B.) we can compute this all at once in parallel unlike RNNs which need to be done sequentially</div></aside>
   <div class="wbox" style="height: 90pt" data-b="rivss"></div>
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>14</span></div></section>
 
 <section class="page" id="p-evmfx" data-view="workbook" data-topic="qkv equation" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r14" data-b="aujgz"><b>Q3.</b> In your own words, what roles do the query, key, and value play? Why do we apply a softmax to Q·K?</aside>
+  <aside class="qc" data-qsrc="wb02-r14" data-b="aujgz"><b>Q3.</b> In your own words, what roles do the query, key, and value play? Why do we apply a softmax to Q·K?<div class="ans-bill" hidden="">Q: what a token looks for, K: what it offers to match, V: info it passes along<br>Softmax turns scores into weights that sum to 1 → weighted average of the values</div></aside>
   <div class="wbox" style="height: 90pt" data-b="ilc2h"></div>
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>15</span></div></section>
 
 <section class="page" id="p-y3pbb" data-view="workbook" data-topic="qkv equation" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="pp03old-33" data-b="xbkyz"><b>Q4.</b> We say Attention(Q, K, V) is a "dictionary lookup", explain this metaphor.</aside>
+  <aside class="qc" data-qsrc="pp03old-33" data-b="xbkyz"><b>Q4.</b> We say Attention(Q, K, V) is a "dictionary lookup", explain this metaphor.<div class="ans-bill" hidden="">Q: Query, what X looks for<br>K: Key, what X has<br>V: Value, Context X provides<br>QK gives us our attention weights which we (QK) V to the find the context to add to our input</div></aside>
   <div class="wbox" style="height: 90pt" data-b="xsrbq"></div>
 <div class="foot" data-rt=""><span>Self-Attention · Section 1: Attention</span><span>16</span></div></section>
 
@@ -2781,7 +2781,7 @@ z
 <div class="foot" data-rt=""><span>Self-Attention · Section 2: Multi-Head Attention</span><span>19</span></div></section>
 
 <section class="page" id="p-5yapr" data-view="workbook" data-topic="heads multihead" style="--gap: 22pt;">
-  <aside class="qc" data-qsrc="wb02-r15" data-b="aqozl"><b>Q5.</b> Why use multiple attention heads instead of one bigger head? What might two different heads focus on?</aside>
+  <aside class="qc" data-qsrc="wb02-r15" data-b="aqozl"><b>Q5.</b> Why use multiple attention heads instead of one bigger head? What might two different heads focus on?<div class="ans-bill" hidden="">One head = one way of relating tokens. Language has many at once. e.g. adjective → noun it describes / pronoun → the noun it refers to</div></aside>
   <div class="wbox" style="height: 90pt" data-b="f1ohw"></div>
 <div class="foot" data-rt=""><span>Self-Attention · Section 2: Multi-Head Attention</span><span>20</span></div></section>
 
@@ -2805,7 +2805,7 @@ z
     <tr><td><u class="fill blank" style="width: 52.8pt;">&nbsp;</u></td><td><b>Attention head</b></td><td><b>G.</b> One learned way of relating tokens</td></tr>
     <tr><td><u class="fill blank" style="width: 51.6pt;">&nbsp;</u></td><td><b>Multi-head attention</b></td><td><b>H.</b> What a token offers to be matched against</td></tr>
   </tbody>
-</table></aside>
+</table><div class="ans-bill" hidden="">C, F, A, E, H, B, G, D</div></aside>
 <div class="foot" data-rt=""><span>Self-Attention · Section 2: Multi-Head Attention</span><span>22</span></div></section>
 
 <section class="page" id="lec-order" data-view="slides workbook" data-topic="gpt" style="--gap: 22pt;">

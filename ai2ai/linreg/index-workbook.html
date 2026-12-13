@@ -5608,7 +5608,7 @@ L 2.4 2.4
   <h2 data-b="zu98k">Regression Tasks</h2>
   <p data-b="hyp48">Predicting Notre Dame's score is a <b class="take">fundamentally different type of question</b> to ask. Our output will no longer be a discrete label but a continuous value. Notre Dame's score could be any whole number from <span class="num">0</span> up (there are enough of them that we treat the score as continuous). We call a task with a continuous output a <b class="def">Regression Task</b>. Other examples of a regression task could include <b class="ex">predicting the temperature</b>, or the <b class="ex">stock price of a stock on the next day</b>.</p>
   <p data-b="l9dy8">Regression is another form of <b class="def">supervised learning</b>, because every game in our data comes with the ground-truth answer (the final score), so we can always check how far off our prediction was.</p>
-  <aside class="qc" data-qsrc="lq-linreg-1" data-b="yc12v"><b>Quick check (old exam question):</b> is a regression task supervised or unsupervised learning?</aside>
+  <aside class="qc" data-qsrc="lq-linreg-1" data-b="yc12v"><b>Quick check (old exam question):</b> is a regression task supervised or unsupervised learning?<div class="ans-bill" hidden="">Supervised: every sample comes with the true target</div></aside>
   <p data-b="f80pe">A new task calls for a new model, and the first regression model we will consider is called a <b class="def">Linear Regression</b>.</p>
 <div class="foot" data-rt=""><span>Linear Regression · Section 1: Regression</span><span>03</span></div></section>
 
@@ -7010,7 +7010,7 @@ L 380.16 105.6
 
 <section class="page" id="lec-ols-result" data-view="slides workbook" style="--gap: 22pt;">
   <h2 data-b="fk676">What the Line Learned</h2>
-  <aside class="qc" data-qsrc="lq-linreg-2" data-b="bqr6m"><b>Quick check:</b> in <span class="num">2018</span> Notre Dame gained <span class="num">550</span> yards against Stanford. What does this line predict, and what is the residual if Notre Dame scored <span class="num">38</span>?</aside>
+  <aside class="qc" data-qsrc="lq-linreg-2" data-b="bqr6m"><b>Quick check:</b> in <span class="num">2018</span> Notre Dame gained <span class="num">550</span> yards against Stanford. What does this line predict, and what is the residual if Notre Dame scored <span class="num">38</span>?<div class="ans-bill" hidden=""><b-m tex="x_1 = 5.5"><span class="c red sym" data-at="0,3" data-k="x">x<sub>1</sub></span> = 5.5</b-m><br><b-m tex="\hat y = 9.0(5.5) - 6.7 = 42.8">\hat <span class="c green sym" data-at="5,6" data-k="y">y</span> = 9.0(5.5) − 6.7 = 42.8</b-m><br>Residual: <b-m tex="38 - 42.8 = -4.8">38 − 42.8 = −4.8</b-m></div></aside>
   <p data-b="9ndsa">Using a model outside the data it was fit on is called <b class="def">extrapolation</b>, and it's <b class="warn">where lines say silly things</b>.</p>
 <div class="foot" data-rt=""><span>Linear Regression · Section 2: Fitting the line</span><span>18</span></div></section>
 
@@ -7530,7 +7530,7 @@ z
 </svg>
 </b-fig>
   <p data-b="aqj0n"><span class="key">With one feature the model is a line, with two it's a <b class="def"><u class="fill blank" style="width: 56.4pt;">&nbsp;</u></b> and with more than two it's a <b class="def"><u class="fill blank" style="width: 115.2pt;">&nbsp;</u></b>.</span></p>
-  <aside class="qc" data-qsrc="wb01-linreg-3feat" data-b="qzh6c"><b>Quick check (old exam question):</b> what would the equation look like for a multiple linear regression with three features?</aside>
+  <aside class="qc" data-qsrc="wb01-linreg-3feat" data-b="qzh6c"><b>Quick check (old exam question):</b> what would the equation look like for a multiple linear regression with three features?<div class="ans-bill" hidden=""><b-m tex="y = w_1 x_1 + w_2 x_2 + w_3 x_3 + b"><span class="c green sym" data-at="0,1" data-k="y">y</span> = w<sub>1</sub> <span class="c red sym" data-at="8,11" data-k="x">x<sub>1</sub></span> + w<sub>2</sub> <span class="c red sym" data-at="18,21" data-k="x">x<sub>2</sub></span> + w<sub>3</sub> <span class="c red sym" data-at="28,31" data-k="x">x<sub>3</sub></span> + b</b-m></div></aside>
 <div class="foot" data-rt=""><span>Linear Regression · Section 2: Fitting the line</span><span>20</span></div></section>
 
 <section class="page" id="lec-p-ow21o" data-view="slides workbook" style="--gap: 22pt;">
