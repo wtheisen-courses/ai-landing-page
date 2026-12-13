@@ -204,15 +204,40 @@ function eaiInk(opts) {
   // drawn where the block is on this page, which the web lays out a little differently: moved with it, and on a figure
   // or drawing scaled with it. One with no anchor, or whose block isn't on the page, is drawn where it was written.
   var anchored = false;
+  // Strokes written together (a word, a line of writing, an equation: bounds within 16 pt across, 3 pt up and down, on
+  // the same page with the same tag) are placed as one piece, on one anchor, as the editor does (InkAnchors.words).
+  function box(s) {
+    var xs = s.pts.map(function (q) { return q[0]; }), ys = s.pts.map(function (q) { return q[1]; });
+    return [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+  }
+  function words(ss) {
+    var bs = ss.map(function (s) { return s.pts && s.pts.length ? box(s) : null; }), up = ss.map(function (_, i) { return i; });
+    function root(i) { while (up[i] !== i) { up[i] = up[up[i]]; i = up[i]; } return i; }
+    for (var i = 0; i < ss.length; i++) for (var j = i + 1; j < ss.length; j++) {
+      var a = bs[i], b = bs[j];
+      if (!a || !b || ss[i].p !== ss[j].p || (ss[i].f || '') !== (ss[j].f || '')) continue;
+      if (a[0] - 8 <= b[2] + 8 && b[0] - 8 <= a[2] + 8 && a[1] - 1.5 <= b[3] + 1.5 && b[1] - 1.5 <= a[3] + 1.5) { var ri = root(i), rj = root(j); if (ri !== rj) up[Math.max(ri, rj)] = Math.min(ri, rj); }
+    }
+    var g = {}; ss.forEach(function (s, i) { (g[root(i)] = g[root(i)] || []).push(s); });
+    Object.keys(g).forEach(function (k) {
+      var w = g[k].filter(function (s) { return s.a && s.pts && s.pts.length; }); if (w.length < 2) return;
+      var bb = w.map(box).reduce(function (u, b) { return [Math.min(u[0], b[0]), Math.min(u[1], b[1]), Math.max(u[2], b[2]), Math.max(u[3], b[3])]; });
+      var cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2, pick = null, pts = {};
+      w.forEach(function (s) { var a = s.a;   // the smallest block its middle was in, else the one with most of its points
+        if (a.length >= 5 && cx >= a[1] && cx <= a[1] + a[3] && cy >= a[2] && cy <= a[2] + a[4] && (!pick || a[3] * a[4] < pick[3] * pick[4])) pick = a;
+        var key = JSON.stringify(a); pts[key] = (pts[key] || 0) + s.pts.length; });
+      if (!pick) { var best = -1; w.forEach(function (s) { var n = pts[JSON.stringify(s.a)]; if (n > best) { best = n; pick = s.a; } }); }
+      w.forEach(function (s) { Object.defineProperty(s, '_w', { value: { a: pick, c: [cx, cy] }, configurable: true, writable: true }); });   // (not saved)
+    });
+  }
   function placedPts(s) {
-    var a = s.a; if (!a || !s.pts || !s.pts.length) return s.pts;
+    var a = s._w ? s._w.a : s.a; if (!a || !s.pts || !s.pts.length) return s.pts;
     anchored = true;
     var pg = document.getElementById(s.p), el = pg && pg.querySelector('[data-b="' + a[0] + '"]'); if (!el) return s.pts;
     var pr = rectOf(pg), k = pgW(pg) / (pr.width || 1), r = rectOf(el);
     var x = (r.left - pr.left) * k, y = (r.top - pr.top) * k, w = r.width * k, h = r.height * k;
     var pic = a.length >= 5 && a[3] > 0.5 && a[4] > 0.5 && (el.matches('b-fig, svg.draw, figure, img') || !!el.querySelector(':scope > svg.draw, :scope > img'));
-    var xs = s.pts.map(function (q) { return q[0]; }), ys = s.pts.map(function (q) { return q[1]; });
-    var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+    var bb = box(s), cx = s._w ? s._w.c[0] : (bb[0] + bb[2]) / 2, cy = s._w ? s._w.c[1] : (bb[1] + bb[3]) / 2;
     var on = pic && cx >= a[1] - 4 && cx <= a[1] + a[3] + 4 && cy >= a[2] - 4 && cy <= a[2] + a[4] + 4;
     return s.pts.map(function (q) {
       var o = q.slice();
@@ -238,6 +263,7 @@ function eaiInk(opts) {
     [].forEach.call(book.querySelectorAll('svg.ink'), function (s) { s.remove(); });
     [].forEach.call(book.querySelectorAll('section.ink-blank'), function (s) { s.remove(); });
     [pub, mine].forEach(function (l) { if (l) (l.pages || []).forEach(blankPage); });
+    [prep, pub, mine].forEach(function (l) { if (l && l.strokes) words(l.strokes); });
     if (prep) prep.strokes.forEach(drawStroke);   // private notes under the lecture's ink
     [pub, mine].forEach(function (l) { if (l) (l.strokes || []).forEach(drawStroke); });
     pages().forEach(overlay);
