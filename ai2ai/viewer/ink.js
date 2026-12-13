@@ -385,9 +385,14 @@ function eaiInk(opts) {
   addEventListener('pagehide', function () { if (saveSoon.t) save(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && saveSoon.t) save(); });
   // where the pen writes: the instructor into today's lecture notes (a draft on this device until published), anyone else into My notes
+  // a chapter whose notes are its one public layer per view (ink/lecture.json, ink/workbook.json: Eric, 2026-12-13)
+  // is written in Bill's Editor only: here the instructor's pen is My notes too, nothing to publish from the web (a
+  // web-published layer would be a second copy beside the one the editor publishes)
+  function oneLayer() { return layers.some(function (l) { return l.id === 'lecture' || l.id === 'workbook'; }); }
+  function writer() { return teacher() && !oneLayer(); }
   function ensureTarget() {
-    if (target && (target === mine) === !teacher()) return;
-    if (teacher()) {
+    if (target && (target === mine) === !writer()) return;
+    if (writer()) {
       var id = today() + (VIEW === 'slides' ? '' : '-' + VIEW), title = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       target = store(KEY_DRAFT + id) || oldDraft(id) || { id: id, title: title, view: VIEW, pages: [], strokes: [] };
       pub = target; render();
@@ -490,7 +495,7 @@ function eaiInk(opts) {
     if (teacher() && VIEW === 'slides' && /[?&]lecture=1/.test(location.search)) h += '<span class="pres" title="Opened from the Lecture button: the faint answers are hidden, safe to mirror to the projector">Presenting</span>';
     if (NATIVE) h += '<button data-a="home" class="quiet" title="back to the list of chapters">Chapters</button>';
     if (EDITOR_VIEW) h += '<button data-a="report" class="quiet" title="Tell Claude something is wrong on this page: your note plus this device\'s details go in as a comment on the page">Report</button>';
-    h += teacher() ? '<button data-a="publish" class="act" title="publish today\'s notes for students">Publish</button>'
+    h += writer() ? '<button data-a="publish" class="act" title="publish today\'s notes for students">Publish</button>'
                    : '<button data-a="clear" class="quiet" title="erase all of my notes on this view">Clear mine</button>';
     right.innerHTML = h;
     msg(editing ? (target === mine ? 'My notes · this device only' : 'Lecture notes · ' + target.title + ' (draft)') : '');
