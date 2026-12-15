@@ -138,11 +138,12 @@ const R = (r, a) => ({ r, a });
 // backward rules, shared by the networks
 const mmNote = (a, b) => `${st(a)} @ ${st(b)}`;
 const rules = {
-    /** Z = … + In Ωᵀ + …: back to In (× Ω), to Ω ((∂L/∂Z)ᵀ In), to b (sum the rows), or a residual In (straight through). */
+    /** Z = … + In Ωᵀ + …: back to In (@ Ω), to Ω ((∂L/∂Z)ᵀ @ In), to b ((∂L/∂Z)ᵀ @ 1, 1 a vector of ones: the rows added up, <out>, as the weight's rule with an input of ones), or a residual In (straight through). */
     toIn: (W, Z, In) => ({ form: [W.sym], tag: [T('@ '), W.sym], join: '@', go: d => E.mm(d, E.s(W.sym)), note: mmNote(Z.shape, W.shape) }),
     toW: (In, Z, W) => ({ form: [In.sym], tag: [T('ᵀ@ '), In.sym], join: '@', go: d => E.mm(E.T(d), E.s(In.sym)),
         note: `${mmNote([Z.shape[1], Z.shape[0]], In.shape)}: ${Z.shape[0] === 1 ? 'one row' : 'sums over the batch'}` }),
-    toB: () => ({ form: [T('1')], tag: [T('× 1')], go: d => E.pre('Σ_rows', d), note: 'one bias per unit: add up the rows' }),
+    toB: Z => ({ form: [T('1')], tag: [T('ᵀ@ 1')], join: '@', go: d => E.mm(E.T(d), E.s(T('1'))),
+        note: `${mmNote([Z.shape[1], Z.shape[0]], [Z.shape[0]])}: one bias per unit, the rows added up (1: ${Z.shape[0] === 1 ? 'a single one' : `${Z.shape[0]} ones`})` }),
     resid: () => ({ form: [T('1')], tag: [T('+ 1')], go: d => d, note: 'the residual: straight back' }),
     act: (kind, Z, A) => {
         const form = kind === 'relu' ? [T('𝟙['), Z.sym, T(' > 0]')]
@@ -167,7 +168,7 @@ function headOn(g, Z, head, row) {
 /** Z = In Ωᵀ + b in the middle of row `row` (no b when b is null). */
 function linear(g, id, sym, In, W, b, shape, row) {
     const Z = { id, shape };
-    const back = { [In.id]: rules.toIn(W, Z, In), [W.id]: rules.toW(In, Z, W), ...(b ? { [b.id]: rules.toB() } : {}) };
+    const back = { [In.id]: rules.toIn(W, Z, In), [W.id]: rules.toW(In, Z, W), ...(b ? { [b.id]: rules.toB(Z) } : {}) };
     return g.op(id, sym, [R(In.id), ' ', R(W.id, 'ᵀ'), ...(b ? [' + ', R(b.id)] : [])], shape, row, 0, back, { infix: true });
 }
 
@@ -179,7 +180,7 @@ function ffn(sp) {
     let In = g.leaf('X', sy('X', 'red'), shp(B, n[0]), 0, 0), row = 1;
     for (let k = 1; k <= K; k++) {
         const W = g.leaf(`W${k}`, sy(`Ω${sub(k)}`, 'blue'), shp(n[k], n[k - 1]), row, -1, 'param');
-        const b = g.leaf(`b${k}`, sy(`b${sub(k)}`, 'gray'), shp(1, n[k]), row, 1, 'param');
+        const b = g.leaf(`b${k}`, sy(`b${sub(k)}`, 'gray'), shp(n[k]), row, 1, 'param');
         const Z = linear(g, `Z${k}`, sy(`Z${sub(k)}`, 'purple'), In, W, b, shp(B, n[k]), row++);
         if (k === K) { headOn(g, Z, head, row); break; }
         const a = acts[k - 1], A = { id: `A${k}`, sym: sy(`A${sub(k)}`, 'gold') };
@@ -198,17 +199,17 @@ function rnn(sp) {
     let c = g.leaf('c0', sy('c₀', 'gold'), shp(1, h), 0, 0);
     const Wx = g.leaf('Wx', sy('Ω', 'blue', 0, 'x'), shp(h, d), 2, -1, 'param');
     const Wc = g.leaf('Wc', sy('Ω', 'blue', 0, 'c'), shp(h, h), 2, 1, 'param');
-    g.leaf('bc', sy('b', 'gray', 0, 'c'), shp(1, h), 2, 2, 'param');
+    g.leaf('bc', sy('b', 'gray', 0, 'c'), shp(h), 2, 2, 'param');
     for (let t = 1; t <= 2; t++) {
         const row = 2 * t - 1, x = g.leaf(`x${t}`, sy(`x${sub(t)}`, 'red'), shp(1, d), row, -2);
         const Z = { id: `Z${t}`, shape: shp(1, h) };
         const Zt = g.op(Z.id, sy(`Z${sub(t)}`, 'purple'), [R(x.id), ' ', R('Wx', 'ᵀ'), ' + ', R(c.id), ' ', R('Wc', 'ᵀ'), ' + ', R('bc')], Z.shape, row, 0, {
-            [x.id]: rules.toIn(Wx, Z, x), Wx: rules.toW(x, Z, Wx), [c.id]: rules.toIn(Wc, Z, c), Wc: rules.toW(c, Z, Wc), bc: rules.toB(),
+            [x.id]: rules.toIn(Wx, Z, x), Wx: rules.toW(x, Z, Wx), [c.id]: rules.toIn(Wc, Z, c), Wc: rules.toW(c, Z, Wc), bc: rules.toB(Z),
         }, { infix: true });
         const C = { id: `c${t}`, sym: sy(`c${sub(t)}`, 'gold') };
         c = g.op(C.id, C.sym, ['tanh(', R(Zt.id), ')'], Z.shape, row + 1, 0, { [Zt.id]: rules.act('tanh', Zt, C) });
     }
-    const Wy = g.leaf('Wy', sy('Ω', 'blue', 0, 'y'), shp(V, h), 5, -1, 'param'), by = g.leaf('by', sy('b', 'gray', 0, 'y'), shp(1, V), 5, 1, 'param');
+    const Wy = g.leaf('Wy', sy('Ω', 'blue', 0, 'y'), shp(V, h), 5, -1, 'param'), by = g.leaf('by', sy('b', 'gray', 0, 'y'), shp(V), 5, 1, 'param');
     headOn(g, linear(g, 'Zy', sy('Z', 'purple', 0, 'y'), c, Wy, by, shp(1, V), 5), 'ce', 6);
     return g;
 }
@@ -234,7 +235,7 @@ function cnn(sp) {
                 go: d => E.call('reshape', E.mm(E.T(E.call('flat', d)), E.call('im2col', E.s(X0.sym)))),
                 note: `${st([f, rows])} @ ${st([rows, cols])}: sums over the batch and every position, then reshape to ${st(K.shape)}` },
             [b.id]: { form: [T('1')], tag: [T('ᵀ@ 1')], join: '@', go: d => E.mm(E.T(E.call('flat', d)), E.s(T('1'))),
-                note: `${st([f, rows])} @ ${st([rows, 1])}: one bias per filter, the batch and every position added up` },
+                note: `${st([f, rows])} @ ${st([rows])}: one bias per filter, the batch and every position added up` },
         } : {
             [X0.id]: { form: [T('flip('), K.sym, T(')')], tag: [T('⋆ flip('), K.sym, T(')')], join: '⋆', go: d => E.conv(d, E.call('flip', E.s(K.sym))),
                 note: 'a full convolution with the kernel flipped: back to the input’s size' },
@@ -255,7 +256,7 @@ function cnn(sp) {
         [In.id]: { form: [T('reshape')], tag: [T('reshape')], go: d => E.call('unflatten', d), note: 'just a reshape' },
     });
     const k = nb + 1;
-    const W = g.leaf(`W${k}`, sy(`Ω${sub(k)}`, 'blue'), shp(10, flat), row, -1, 'param'), b = g.leaf(`b${k}`, sy(`b${sub(k)}`, 'gray'), shp(1, 10), row, 1, 'param');
+    const W = g.leaf(`W${k}`, sy(`Ω${sub(k)}`, 'blue'), shp(10, flat), row, -1, 'param'), b = g.leaf(`b${k}`, sy(`b${sub(k)}`, 'gray'), shp(10), row, 1, 'param');
     headOn(g, linear(g, `Z${k}`, sy(`Z${sub(k)}`, 'purple'), Fl, W, b, shp('n', 10), row), 'ce', row + 1);
     return g;
 }
@@ -292,19 +293,19 @@ function tf(sp) {
     const res = (id, sym, In, A, W, b, row) => {
         const out = { id, shape: In.shape };
         return g.op(id, sym, [R(In.id), ' + ', R(A.id), ' ', R(W.id, 'ᵀ'), ...(b ? [' + ', R(b.id)] : [])], In.shape, row, 0, {
-            [In.id]: rules.resid(), [A.id]: rules.toIn(W, out, A), [W.id]: rules.toW(A, out, W), ...(b ? { [b.id]: rules.toB() } : {}),
+            [In.id]: rules.resid(), [A.id]: rules.toIn(W, out, A), [W.id]: rules.toW(A, out, W), ...(b ? { [b.id]: rules.toB(out) } : {}),
         }, { infix: true });
     };
     const WO = g.leaf('WO', sy('Ω', 'blue', 0, 'O'), shp(d, d), 6, -1, 'param');
     const X1 = res('X1', sy('X₁', 'red'), X, C, WO, null, 6);
     const N2 = ln('N2', sy('N₂', 'gold'), X1, 7);
-    const W1 = g.leaf('W1', sy('Ω₁', 'blue'), shp(dff, d), 8, -1, 'param'), b1 = g.leaf('b1', sy('b₁', 'gray'), shp(1, dff), 8, 1, 'param');
+    const W1 = g.leaf('W1', sy('Ω₁', 'blue'), shp(dff, d), 8, -1, 'param'), b1 = g.leaf('b1', sy('b₁', 'gray'), shp(dff), 8, 1, 'param');
     const Z1 = linear(g, 'Z1', sy('Z₁', 'purple'), N2, W1, b1, shp(n, dff), 8);
     const A = { id: 'A1', sym: sy('A₁', 'gold') };
     const A1 = g.op('A1', A.sym, ['relu(', R('Z1'), ')'], Z1.shape, 9, 0, { Z1: rules.act('relu', Z1, A) });
-    const W2 = g.leaf('W2', sy('Ω₂', 'blue'), shp(d, dff), 10, -1, 'param'), b2 = g.leaf('b2', sy('b₂', 'gray'), shp(1, d), 10, 1, 'param');
+    const W2 = g.leaf('W2', sy('Ω₂', 'blue'), shp(d, dff), 10, -1, 'param'), b2 = g.leaf('b2', sy('b₂', 'gray'), shp(d), 10, 1, 'param');
     const X2 = res('X2', sy('X₂', 'red'), X1, A1, W2, b2, 10);
-    const Wy = g.leaf('Wy', sy('Ω', 'blue', 0, 'y'), shp(vocab, d), 11, -1, 'param'), by = g.leaf('by', sy('b', 'gray', 0, 'y'), shp(1, vocab), 11, 1, 'param');
+    const Wy = g.leaf('Wy', sy('Ω', 'blue', 0, 'y'), shp(vocab, d), 11, -1, 'param'), by = g.leaf('by', sy('b', 'gray', 0, 'y'), shp(vocab), 11, 1, 'param');
     headOn(g, linear(g, 'Zy', sy('Z', 'purple', 0, 'y'), X2, Wy, by, shp(n, vocab), 11), 'ce', 12);
     return g;
 }

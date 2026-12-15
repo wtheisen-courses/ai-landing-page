@@ -109,7 +109,7 @@ cardImage: static/img/vis_cards/computation-graph.png
                         <li>Going back through <code>Z = A Ωᵀ + b</code> multiplies by <code>Ω</code>: <code>&lt;n, out&gt; @ &lt;out, in&gt;</code> gives <code>&lt;n, in&gt;</code>.</li>
                         <li>An activation acts on each number by itself, so its derivative multiplies elementwise (<code>⊙</code>) and the shape stays.</li>
                         <li>For a weight, turn the result (<code>ᵀ</code>) and multiply by the layer input: <code>&lt;out, n&gt; @ &lt;n, in&gt;</code> gives <code>&lt;out, in&gt;</code>, the weight shape, summed over the batch.</li>
-                        <li>For a bias, add up the rows: one number per unit.</li>
+                        <li>A bias is a weight whose input is all ones: <code>δᵀ @ 1</code>, <code>&lt;out, n&gt; @ &lt;n&gt;</code> gives <code>&lt;out&gt;</code>, one number per unit (the rows added up). Biases are 1-D, as PyTorch stores them.</li>
                         <li>A block used by two others (the RNN&rsquo;s shared weights, the residual stream) gets both of their gradients, added.</li>
                     </ul>
                     <p class="formula-desc">The gradient always has the shape of the thing it is the gradient of. That is the check.</p>

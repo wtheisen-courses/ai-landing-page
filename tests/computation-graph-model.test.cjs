@@ -40,14 +40,14 @@ test('PP03 Q2: ∂L/∂b₁ with two sigmoid layers, in the key\'s order', async
     const { m, d } = await at((await model()).presetKnobs('pp03'));
     assert.equal(m.flat(d.nested), 'CE(softmax(σ(σ(X Ω₁ᵀ + b₁) Ω₂ᵀ + b₂) Ω₃ᵀ + b₃), y)');
     assert.equal(chainText(d.chain), '∂L/∂ŷ · ∂ŷ/∂Z₃ · ∂Z₃/∂A₂ · ∂A₂/∂Z₂ · ∂Z₂/∂A₁ · ∂A₁/∂Z₁ · ∂Z₁/∂b₁');
-    assert.equal(text(d.grad.inOrder), '(ŷ − y) @ (Ω₃) ⊙ (σ(Z₂)(1 − σ(Z₂))) @ (Ω₂) ⊙ (σ(Z₁)(1 − σ(Z₁)))(1)');
-    assert.equal(shape(d.grad.shape), '<1, 256>');
+    assert.equal(text(d.grad.inOrder), '(ŷ − y) @ (Ω₃) ⊙ (σ(Z₂)(1 − σ(Z₂))) @ (Ω₂) ⊙ (σ(Z₁)(1 − σ(Z₁))) @ (1)');
+    assert.equal(shape(d.grad.shape), '<256>');
 });
 
 test('the old final (Model4_1): 784 → 100 → 10, the chain for b₁', async () => {
     const { d } = await at();
     assert.equal(chainText(d.chain), '∂L/∂ŷ · ∂ŷ/∂Z₂ · ∂Z₂/∂A₁ · ∂A₁/∂Z₁ · ∂Z₁/∂b₁');
-    assert.equal(text(d.grad.matrix), 'Σ_rows (((ŷ − y) @ Ω₂) ⊙ 𝟙[Z₁ > 0])');
+    assert.equal(text(d.grad.matrix), '(((ŷ − y) @ Ω₂) ⊙ 𝟙[Z₁ > 0])ᵀ @ 1');
     assert.deepEqual(d.params, ['W1', 'b1', 'W2', 'b2']);
 });
 
@@ -190,6 +190,7 @@ test('the CNN as im2col: the kernel\'s gradient is the linear layer\'s rule, fla
     assert.equal(text(d.grad.inOrder), '(ŷ − y) @ (Ω₂)(reshape)(unpool) ⊙ (𝟙[Z₁ > 0]) @ (im2col(X))');
     const b = (await at({ ...m.presetKnobs('cnn'), conv: 'im2col', target: 'b1' })).d;
     assert.equal(text(b.grad.lines.find(l => l.n === 'b1').syms), 'flat(∂L/∂Z₁)ᵀ @ 1');
+    assert.equal(shape(b.grad.shape), '<8>');
     const two = (await at({ ...m.presetKnobs('cnn'), conv: 'im2col', layers: 2 })).d;
     assert.equal(text(two.grad.lines.find(l => l.n === 'P1').syms), 'col2im(flat(∂L/∂Z₂) @ flat(K₂))');
     // ⋆ stays the default, and the chain is the same either way
