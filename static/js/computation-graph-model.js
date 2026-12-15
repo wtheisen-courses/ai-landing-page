@@ -81,14 +81,14 @@ const shp = (...a) => a;
 const st = a => `<${a.join(', ')}>`;
 
 // ---- part d.'s expressions: a small tree, drawn with as few brackets as reading left to right needs ----
-// d: ∂L/∂ a block;  s: symbols;  mm: a b;  had: a ⊙ b;  conv: a ⋆ b;  div: a / b;  T: aᵀ;  add: a + b;  minus: a − b;
+// d: ∂L/∂ a block;  s: symbols;  mm: a @ b;  had: a ⊙ b;  conv: a ⋆ b;  div: a / b;  T: aᵀ;  add: a + b;  minus: a − b;
 // pre: Σ_rows a;  call: f(a)
 const E = {
     d: n => ({ k: 'd', n }), s: (...syms) => ({ k: 's', syms }), mm: (a, b) => ({ k: 'mm', a, b }), had: (a, b) => ({ k: 'had', a, b }),
     conv: (a, b) => ({ k: 'conv', a, b }), div: (a, b) => ({ k: 'div', a, b }), T: a => ({ k: 'T', a }), add: terms => (terms.length === 1 ? terms[0] : { k: 'add', terms }),
     minus: (a, b) => ({ k: 'minus', a, b }), pre: (f, a) => ({ k: 'pre', f, a }), call: (f, a) => ({ k: 'call', f, a }),
 };
-const INFIX = { mm: ' ', had: ' ⊙ ', conv: ' ⋆ ', div: ' / ' };
+const INFIX = { mm: ' @ ', had: ' ⊙ ', conv: ' ⋆ ', div: ' / ' };
 /**
  * { syms, p, k }: p is how tightly it binds (4 an atom, 3 a product, 2 a prefix sum, 1 a sum), k its outer operation.
  * dsym(n) gives ∂L/∂n: its name, or the expression itself when the whole thing is put together.
@@ -103,9 +103,9 @@ function draw(e, dsym) {
         case 'pre': { const a = draw(e.a, dsym); return { syms: [T(`${e.f} `), ...(a.p < 4 ? par(a) : a.syms)], p: 2, k: 'pre' }; }
         case 'add': return { syms: e.terms.flatMap((t, i) => { const r = draw(t, dsym); return [...(i ? [T(' + ')] : []), ...(r.p < 2 ? par(r) : r.syms)]; }), p: 1, k: 'add' };
         case 'minus': { const a = draw(e.a, dsym), b = draw(e.b, dsym); return { syms: [...a.syms, T(' − '), ...(b.p < 2 ? par(b) : b.syms)], p: 1, k: 'minus' }; }
-        default: {   // a product: its left side stays bare when that reads the same (a Ω ⊙ d), else in brackets ((a ⊙ d) Ω)
+        default: {   // a product: its left side stays bare only beside the same operation (a @ Ω @ d); @ and ⊙ mixed get brackets ((a @ Ω) ⊙ d)
             const a = draw(e.a, dsym), b = draw(e.b, dsym);
-            const bareLeft = a.p === 4 || (a.p === 3 && (a.k === e.k || (e.k === 'had' && a.k === 'mm')));
+            const bareLeft = a.p === 4 || (a.p === 3 && a.k === e.k);
             return { syms: [...(bareLeft ? a.syms : par(a)), T(INFIX[e.k]), ...(b.p < 4 ? par(b) : b.syms)], p: 3, k: e.k };
         }
     }
@@ -136,11 +136,11 @@ function net() {
 const R = (r, a) => ({ r, a });
 
 // backward rules, shared by the networks
-const mmNote = (a, b) => `${st(a)} × ${st(b)}`;
+const mmNote = (a, b) => `${st(a)} @ ${st(b)}`;
 const rules = {
     /** Z = … + In Ωᵀ + …: back to In (× Ω), to Ω ((∂L/∂Z)ᵀ In), to b (sum the rows), or a residual In (straight through). */
-    toIn: (W, Z, In) => ({ form: [W.sym], tag: [T('× '), W.sym], go: d => E.mm(d, E.s(W.sym)), note: mmNote(Z.shape, W.shape) }),
-    toW: (In, Z, W) => ({ form: [In.sym], tag: [T('× '), In.sym], go: d => E.mm(E.T(d), E.s(In.sym)),
+    toIn: (W, Z, In) => ({ form: [W.sym], tag: [T('@ '), W.sym], join: '@', go: d => E.mm(d, E.s(W.sym)), note: mmNote(Z.shape, W.shape) }),
+    toW: (In, Z, W) => ({ form: [In.sym], tag: [T('ᵀ@ '), In.sym], join: '@', go: d => E.mm(E.T(d), E.s(In.sym)),
         note: `${mmNote([Z.shape[1], Z.shape[0]], In.shape)}: ${Z.shape[0] === 1 ? 'one row' : 'sums over the batch'}` }),
     toB: () => ({ form: [T('1')], tag: [T('× 1')], go: d => E.pre('Σ_rows', d), note: 'one bias per unit: add up the rows' }),
     resid: () => ({ form: [T('1')], tag: [T('+ 1')], go: d => d, note: 'the residual: straight back' }),
@@ -148,7 +148,7 @@ const rules = {
         const form = kind === 'relu' ? [T('𝟙['), Z.sym, T(' > 0]')]
             : kind === 'sigmoid' ? [T('σ('), Z.sym, T(')(1 − σ('), Z.sym, T('))')]
                 : [T('(1 − '), after(A.sym, '²'), T(')')];
-        return { form, tag: [T('⊙ '), ...form], go: d => E.had(d, E.s(...form)), note: 'elementwise: the shape stays' };
+        return { form, tag: [T('⊙ '), ...form], join: '⊙', go: d => E.had(d, E.s(...form)), note: 'elementwise: the shape stays' };
     },
 };
 
@@ -218,19 +218,30 @@ function rnn(sp) {
  * kernels with padding 1, 8 then 16 filters; pooling halves the size), flatten, one linear layer, softmax + CE.
  */
 function cnn(sp) {
-    const nb = sp.layers, g = net();
+    const nb = sp.layers, g = net(), im2col = sp.conv === 'im2col';
     let In = g.leaf('X', sy('X', 'red'), shp('n', 1, 28, 28), 0, 0), row = 1, ch = 1, side = 28;
     for (let k = 1; k <= nb; k++) {
         const f = 8 * k;
         const K = g.leaf(`K${k}`, sy(`K${sub(k)}`, 'blue'), shp(f, ch, 3, 3), row, -1, 'param');
         const b = g.leaf(`b${k}`, sy(`b${sub(k)}`, 'gray'), shp(f), row, 1, 'param');
         const X0 = In;
-        const Z = g.op(`Z${k}`, sy(`Z${sub(k)}`, 'purple'), [R(X0.id), ' ⋆ ', R(K.id), ' + ', R(b.id)], shp('n', f, side, side), row++, 0, {
-            [X0.id]: { form: [T('flip('), K.sym, T(')')], tag: [T('⋆ flip('), K.sym, T(')')], go: d => E.conv(d, E.call('flip', E.s(K.sym))),
+        const rows = `n·${side * side}`, cols = ch * 9;   // im2col: one row per output position, one column per kernel weight
+        const back = im2col ? {
+            [X0.id]: { form: [T('flat('), K.sym, T(')')], tag: [T('@ flat('), K.sym, T('), col2im')], join: '@',
+                go: d => E.call('col2im', E.mm(E.call('flat', d), E.call('flat', E.s(K.sym)))),
+                note: `${st([rows, f])} @ ${st([f, cols])}, then col2im adds each patch back where it came from (overlaps add)` },
+            [K.id]: { form: [T('im2col('), X0.sym, T(')')], tag: [T('ᵀ@ im2col('), X0.sym, T(')')], join: '@',
+                go: d => E.call('reshape', E.mm(E.T(E.call('flat', d)), E.call('im2col', E.s(X0.sym)))),
+                note: `${st([f, rows])} @ ${st([rows, cols])}: sums over the batch and every position, then reshape to ${st(K.shape)}` },
+            [b.id]: { form: [T('1')], tag: [T('ᵀ@ 1')], join: '@', go: d => E.mm(E.T(E.call('flat', d)), E.s(T('1'))),
+                note: `${st([f, rows])} @ ${st([rows, 1])}: one bias per filter, the batch and every position added up` },
+        } : {
+            [X0.id]: { form: [T('flip('), K.sym, T(')')], tag: [T('⋆ flip('), K.sym, T(')')], join: '⋆', go: d => E.conv(d, E.call('flip', E.s(K.sym))),
                 note: 'a full convolution with the kernel flipped: back to the input’s size' },
             [K.id]: { form: [X0.sym], tag: [X0.sym, T(' ⋆')], go: d => E.conv(E.s(X0.sym), d), note: 'each kernel weight adds up every place it touched, over the batch' },
             [b.id]: { form: [T('1')], tag: [T('× 1')], go: d => E.pre('Σ_{n,h,w}', d), note: 'one bias per filter: add up the batch and every position' },
-        }, { infix: true });
+        };
+        const Z = g.op(`Z${k}`, sy(`Z${sub(k)}`, 'purple'), [R(X0.id), ' ⋆ ', R(K.id), ' + ', R(b.id)], shp('n', f, side, side), row++, 0, back, { infix: true });
         const A = { id: `A${k}`, sym: sy(`A${sub(k)}`, 'gold') };
         const Ak = g.op(A.id, A.sym, ['relu(', R(Z.id), ')'], Z.shape, row++, 0, { [Z.id]: rules.act('relu', Z, A) });
         side /= 2;
@@ -267,16 +278,16 @@ function tf(sp) {
     });
     const rk = E.s(T('√dₖ')), Psym = sy('P', 'gold', 'P');
     g.op('S', sy('S', 'purple'), [R('Q'), ' ', R('K', 'ᵀ'), ' / √dₖ'], shp(n, n), 3, 0, {
-        Q: { form: [K.sym, T(' / √dₖ')], tag: [T('× '), K.sym, T(' / √dₖ')], go: dd => E.div(E.mm(dd, E.s(K.sym)), rk), note: mmNote([n, n], K.shape) },
-        K: { form: [Q.sym, T(' / √dₖ')], tag: [T('ᵀ× '), Q.sym, T(' / √dₖ')], go: dd => E.div(E.mm(E.T(dd), E.s(Q.sym)), rk), note: `${mmNote([n, n], Q.shape)}, turned: K came in as Kᵀ` },
+        Q: { form: [K.sym, T(' / √dₖ')], tag: [T('@ '), K.sym, T(' / √dₖ')], join: '@', go: dd => E.div(E.mm(dd, E.s(K.sym)), rk), note: mmNote([n, n], K.shape) },
+        K: { form: [Q.sym, T(' / √dₖ')], tag: [T('ᵀ@ '), Q.sym, T(' / √dₖ')], join: '@', go: dd => E.div(E.mm(E.T(dd), E.s(Q.sym)), rk), note: `${mmNote([n, n], Q.shape)}, turned: K came in as Kᵀ` },
     }, { infix: true });
     g.op('P', sy('P', 'gold'), ['softmax(', R('S'), ')'], shp(n, n), 4, 0, {
         S: { form: [T('softmax′')], tag: [T('softmax′')], go: dd => E.had(E.s(Psym), E.minus(dd, E.pre('Σ_cols', E.had(dd, E.s(Psym))))),
             note: 'softmax, row by row: P ⊙ (δ − each row’s Σ δ ⊙ P)' },
     });
     const C = g.op('C', sy('C', 'purple'), [R('P'), ' ', R('V')], shp(n, d), 5, 0, {
-        P: { form: [after(V.sym, 'ᵀ')], tag: [T('× '), after(V.sym, 'ᵀ')], go: dd => E.mm(dd, E.T(E.s(V.sym))), note: mmNote([n, d], [d, n]) },
-        V: { form: [after(Psym, 'ᵀ')], tag: [after(Psym, 'ᵀ'), T(' ×')], go: dd => E.mm(E.T(E.s(Psym)), dd), note: mmNote([n, n], [n, d]) },
+        P: { form: [after(V.sym, 'ᵀ')], tag: [T('@ '), after(V.sym, 'ᵀ')], join: '@', go: dd => E.mm(dd, E.T(E.s(V.sym))), note: mmNote([n, d], [d, n]) },
+        V: { form: [after(Psym, 'ᵀ')], tag: [after(Psym, 'ᵀ'), T(' @')], join: '@', go: dd => E.mm(E.T(E.s(Psym)), dd), note: mmNote([n, n], [n, d]) },
     }, { infix: true });
     const res = (id, sym, In, A, W, b, row) => {
         const out = { id, shape: In.shape };
@@ -303,7 +314,7 @@ const BUILD = { ffn, rnn, cnn, tf };
 /** The sizes and pieces a state describes. For the feed-forward net: K linear layers, the hidden ones then the output. */
 export function specOf(s) {
     const P = PRESETS[s.preset];
-    if (P.arch !== 'ffn') return { P, arch: P.arch, layers: P.arch === 'cnn' ? s.layers : 1, head: 'ce', batch: P.arch === 'cnn' ? 'n' : 1 };
+    if (P.arch !== 'ffn') return { P, arch: P.arch, layers: P.arch === 'cnn' ? s.layers : 1, head: 'ce', batch: P.arch === 'cnn' ? 'n' : 1, conv: s.conv };
     const own = s.preset === 'custom' ? { n0: s.n0, widths: [s.h1, s.h2, s.h3, s.h4], classes: s.nOut } : {};
     const k = own.classes || P.classes, H = s.layers;
     const out = s.head === 'bce' ? 1 : s.head === 'ce' ? Math.max(2, k) : s.preset === 'custom' || P.head === 'mse' ? k : 1;   // a classifier turned regression: one output
@@ -383,6 +394,13 @@ export function chainOf(g, target) {
     return { factors, tree: root ? number(root[0]) : { k: 'seq', items: [] } };
 }
 
+/** How a piece of the chain meets the one before it: @ (a matrix product), ⊙ (elementwise), ⋆, or null (plain ·). */
+export function joinOf(factors, e) {
+    while (e.k !== 'f') e = e.k === 'seq' ? e.items[0] : e.terms[0];
+    const f = factors[e.i];
+    return f.to === 'L' || f.to === 'yhat' ? null : f.rule.join || null;
+}
+
 // ---- d.) the gradient ----
 
 /**
@@ -412,7 +430,7 @@ export function gradientOf(g, target, chain) {
             if (f.to === 'yhat') return [{ syms: yy.syms, fs: [e.i - 1, e.i] }];
             return [{ syms: f.rule.form[0].t.startsWith('(') ? f.rule.form : [T('('), ...f.rule.form, T(')')], fs: [e.i] }];
         }
-        if (e.k === 'seq') return e.items.flatMap(ord);
+        if (e.k === 'seq') return e.items.flatMap((x, i) => { const j = i ? joinOf(chain.factors, x) : null, p = ord(x); return j && p.length ? [{ syms: [T(` ${j} `)] }, ...p] : p; });
         return [{ syms: [T('(')] }, ...e.terms.flatMap((t, i) => [...(i ? [{ syms: [T(' + ')] }] : []), ...ord(t)]), { syms: [T(')')] }];
     };
     const pieces = ord(chain.tree);
@@ -530,7 +548,7 @@ export function codeOf(sp) {
 // ---- state ----
 
 export const STATE_VERSION = 1;
-export const STATE_DEFAULTS = { preset: 'final', layers: 1, acts: 'rrrr', head: 'ce', part: 'a', target: 'b1', numbers: false, n0: 784, h1: 100, h2: 64, h3: 32, h4: 16, nOut: 10 };
+export const STATE_DEFAULTS = { preset: 'final', layers: 1, acts: 'rrrr', head: 'ce', part: 'a', target: 'b1', numbers: false, n0: 784, h1: 100, h2: 64, h3: 32, h4: 16, nOut: 10, conv: 'conv' };
 export const LEGACY_PARAMS = {};
 export function migrateState(s) { return s; }
 
@@ -549,6 +567,7 @@ export function normalizeState(s) {
     out.acts = typeof out.acts === 'string' && /^[rs]{4}$/.test(out.acts) ? out.acts : D.acts;
     if (!['bce', 'ce', 'mse'].includes(out.head)) out.head = D.head;
     if (!PARTS.includes(out.part)) out.part = D.part;
+    out.conv = out.conv === 'im2col' ? 'im2col' : 'conv';   // the CNN's gradient: ⋆, or im2col (added 2026-12-15; older links open in ⋆)
     out.numbers = out.numbers === true && numberable(out);
     for (const k of SIZE_KEYS) out[k] = SIZES.includes(+out[k]) ? +out[k] : D[k];
     if (out.head === 'ce' && out.nOut < 2) out.nOut = 2;   // a classifier has at least two classes

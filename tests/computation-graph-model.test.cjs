@@ -27,33 +27,33 @@ test('b.) the lecture exercise loss, as the key writes it', async () => {
     assert.equal(m.flat(d.nested), 'BCE(σ(relu(relu(X Ω₁ᵀ + b₁) Ω₂ᵀ + b₂) Ω₃ᵀ + b₃), y)');
 });
 
-test('c.) and d.) the lecture exercise ∂L/∂Ω₂: the key\'s chain, ((ŷ − y) Ω₃ ⊙ 𝟙[Z₂ > 0])ᵀ A₁, 16 × 32', async () => {
+test('c.) and d.) the lecture exercise ∂L/∂Ω₂: the key\'s chain, (((ŷ − y) @ Ω₃) ⊙ 𝟙[Z₂ > 0])ᵀ @ A₁, 16 × 32', async () => {
     const { d } = await at({ ...(await model()).presetKnobs('lecture'), target: 'W2' });
     assert.equal(chainText(d.chain), '∂L/∂ŷ · ∂ŷ/∂Z₃ · ∂Z₃/∂A₂ · ∂A₂/∂Z₂ · ∂Z₂/∂Ω₂');
-    assert.equal(text(d.grad.matrix), '((ŷ − y) Ω₃ ⊙ 𝟙[Z₂ > 0])ᵀ A₁');
+    assert.equal(text(d.grad.matrix), '(((ŷ − y) @ Ω₃) ⊙ 𝟙[Z₂ > 0])ᵀ @ A₁');
     assert.equal(shape(d.grad.shape), '<16, 32>');
     assert.deepEqual(d.grad.lines.map(l => `∂L/∂${text([l.sym])} = ${text(l.syms)} ${shape(l.shape)}`), [
-        '∂L/∂Z₃ = (ŷ − y) <n, 1>', '∂L/∂A₂ = ∂L/∂Z₃ Ω₃ <n, 16>', '∂L/∂Z₂ = ∂L/∂A₂ ⊙ 𝟙[Z₂ > 0] <n, 16>', '∂L/∂Ω₂ = (∂L/∂Z₂)ᵀ A₁ <16, 32>']);
+        '∂L/∂Z₃ = (ŷ − y) <n, 1>', '∂L/∂A₂ = ∂L/∂Z₃ @ Ω₃ <n, 16>', '∂L/∂Z₂ = ∂L/∂A₂ ⊙ 𝟙[Z₂ > 0] <n, 16>', '∂L/∂Ω₂ = (∂L/∂Z₂)ᵀ @ A₁ <16, 32>']);
 });
 
 test('PP03 Q2: ∂L/∂b₁ with two sigmoid layers, in the key\'s order', async () => {
     const { m, d } = await at((await model()).presetKnobs('pp03'));
     assert.equal(m.flat(d.nested), 'CE(softmax(σ(σ(X Ω₁ᵀ + b₁) Ω₂ᵀ + b₂) Ω₃ᵀ + b₃), y)');
     assert.equal(chainText(d.chain), '∂L/∂ŷ · ∂ŷ/∂Z₃ · ∂Z₃/∂A₂ · ∂A₂/∂Z₂ · ∂Z₂/∂A₁ · ∂A₁/∂Z₁ · ∂Z₁/∂b₁');
-    assert.equal(text(d.grad.inOrder), '(ŷ − y)(Ω₃)(σ(Z₂)(1 − σ(Z₂)))(Ω₂)(σ(Z₁)(1 − σ(Z₁)))(1)');
+    assert.equal(text(d.grad.inOrder), '(ŷ − y) @ (Ω₃) ⊙ (σ(Z₂)(1 − σ(Z₂))) @ (Ω₂) ⊙ (σ(Z₁)(1 − σ(Z₁)))(1)');
     assert.equal(shape(d.grad.shape), '<1, 256>');
 });
 
 test('the old final (Model4_1): 784 → 100 → 10, the chain for b₁', async () => {
     const { d } = await at();
     assert.equal(chainText(d.chain), '∂L/∂ŷ · ∂ŷ/∂Z₂ · ∂Z₂/∂A₁ · ∂A₁/∂Z₁ · ∂Z₁/∂b₁');
-    assert.equal(text(d.grad.matrix), 'Σ_rows ((ŷ − y) Ω₂ ⊙ 𝟙[Z₁ > 0])');
+    assert.equal(text(d.grad.matrix), 'Σ_rows (((ŷ − y) @ Ω₂) ⊙ 𝟙[Z₁ > 0])');
     assert.deepEqual(d.params, ['W1', 'b1', 'W2', 'b2']);
 });
 
-test('the last layer\'s weights: (ŷ − y)ᵀ A, no extra brackets', async () => {
+test('the last layer\'s weights: (ŷ − y)ᵀ @ A, no extra brackets', async () => {
     const { d } = await at({ target: 'W2' });
-    assert.equal(text(d.grad.matrix), '(ŷ − y)ᵀ A₁');
+    assert.equal(text(d.grad.matrix), '(ŷ − y)ᵀ @ A₁');
     assert.equal(shape(d.grad.shape), '<10, 100>');
 });
 
@@ -98,7 +98,7 @@ test('the "Good Luck" RNN: Ω_x is used twice, so the chain adds two paths and d
     const { m, d } = await at({ ...(await model()).presetKnobs('rnn'), target: 'Wx' });
     assert.equal(m.flat(d.nested), 'CE(softmax(tanh(x₂ Ω_xᵀ + tanh(x₁ Ω_xᵀ + c₀ Ω_cᵀ + b_c) Ω_cᵀ + b_c) Ω_yᵀ + b_y), y)');
     assert.equal(tree(d, d.tree), '∂L/∂ŷ · ∂ŷ/∂Z_y · ∂Z_y/∂c₂ · ∂c₂/∂Z₂ · (∂Z₂/∂Ω_x + ∂Z₂/∂c₁ · ∂c₁/∂Z₁ · ∂Z₁/∂Ω_x)');
-    assert.equal(text(d.grad.matrix), '((ŷ − y) Ω_y ⊙ (1 − c₂²))ᵀ x₂ + (((ŷ − y) Ω_y ⊙ (1 − c₂²)) Ω_c ⊙ (1 − c₁²))ᵀ x₁');
+    assert.equal(text(d.grad.matrix), '(((ŷ − y) @ Ω_y) ⊙ (1 − c₂²))ᵀ @ x₂ + (((((ŷ − y) @ Ω_y) ⊙ (1 − c₂²)) @ Ω_c) ⊙ (1 − c₁²))ᵀ @ x₁');
     assert.equal(shape(d.grad.shape), '<16, 8>');
     assert.deepEqual(d.params, ['Wx', 'Wc', 'bc', 'Wy', 'by']);
 });
@@ -124,7 +124,7 @@ test('the transformer block: the residual stream adds a path round the feed-forw
     assert.deepEqual(d.where.map(w => m.symText(w.sym)), ['X₁', 'N₁']);
     assert.equal(tree(d, d.tree), '∂L/∂ŷ · ∂ŷ/∂Z_y · ∂Z_y/∂X₂ · (∂X₂/∂X₁ + ∂X₂/∂A₁ · ∂A₁/∂Z₁ · ∂Z₁/∂N₂ · ∂N₂/∂X₁) · ∂X₁/∂C · ∂C/∂V · ∂V/∂Ω_V');
     assert.equal(text(d.grad.lines.find(l => l.n === 'X1').syms), '∂L/∂X₂ + LN′(∂L/∂N₂)');
-    assert.equal(text(d.grad.lines.find(l => l.n === 'WV').syms), '(∂L/∂V)ᵀ N₁');
+    assert.equal(text(d.grad.lines.find(l => l.n === 'WV').syms), '(∂L/∂V)ᵀ @ N₁');
     const q = (await at({ ...(await model()).presetKnobs('transformer'), target: 'WQ' })).d;
     assert.equal(text(q.grad.lines.find(l => l.n === 'S').syms), 'P ⊙ (∂L/∂P − Σ_cols (∂L/∂P ⊙ P))');
     assert.equal(q.grad.matrix, null);   // too long for one line: the table carries it
@@ -177,4 +177,32 @@ test('four hidden layers: five weights, and the chain to W1 runs through every l
     assert.ok(d.by.W5 && !d.by.W6);
     assert.equal(d.chain.at(-1).den.t ?? m.symText(d.chain.at(-1).den), 'Ω₁');
     assert.deepEqual(d.grad.shape, d.by.W1.shape);
+});
+
+test('the CNN as im2col: the kernel\'s gradient is the linear layer\'s rule, flat(δ)ᵀ @ im2col(X), with its shapes', async () => {
+    const m = await model();
+    const { d } = await at({ ...m.presetKnobs('cnn'), conv: 'im2col' });
+    assert.equal(text(d.grad.matrix), 'reshape(flat(unpool(unflatten((ŷ − y) @ Ω₂)) ⊙ 𝟙[Z₁ > 0])ᵀ @ im2col(X))');
+    const K = d.grad.lines.find(l => l.n === 'K1');
+    assert.equal(text(K.syms), 'reshape(flat(∂L/∂Z₁)ᵀ @ im2col(X))');
+    assert.ok(K.note.startsWith('<8, n·784> @ <n·784, 9>'));
+    assert.equal(shape(d.grad.shape), '<8, 1, 3, 3>');
+    assert.equal(text(d.grad.inOrder), '(ŷ − y) @ (Ω₂)(reshape)(unpool) ⊙ (𝟙[Z₁ > 0]) @ (im2col(X))');
+    const b = (await at({ ...m.presetKnobs('cnn'), conv: 'im2col', target: 'b1' })).d;
+    assert.equal(text(b.grad.lines.find(l => l.n === 'b1').syms), 'flat(∂L/∂Z₁)ᵀ @ 1');
+    const two = (await at({ ...m.presetKnobs('cnn'), conv: 'im2col', layers: 2 })).d;
+    assert.equal(text(two.grad.lines.find(l => l.n === 'P1').syms), 'col2im(flat(∂L/∂Z₂) @ flat(K₂))');
+    // ⋆ stays the default, and the chain is the same either way
+    const conv = (await at(m.presetKnobs('cnn'))).d;
+    assert.equal(text(conv.grad.lines.find(l => l.n === 'K1').syms), 'X ⋆ ∂L/∂Z₁');
+    assert.equal(chainText(conv.chain), chainText(d.chain));
+});
+
+test('the chain\'s joins: @ for a matrix product, ⊙ for an activation, · elsewhere', async () => {
+    const m = await model(), { d } = await at({ target: 'W1' });
+    const joined = e => (e.k === 'f' ? `∂${m.symText(d.chain[e.i].num)}/∂${m.symText(d.chain[e.i].den)}`
+        : e.items.map((x, i) => (i ? ` ${m.joinOf(d.chain, x) || '·'} ` : '') + joined(x)).join(''));
+    assert.equal(joined(d.tree), '∂L/∂ŷ · ∂ŷ/∂Z₂ @ ∂Z₂/∂A₁ ⊙ ∂A₁/∂Z₁ @ ∂Z₁/∂Ω₁');
+    assert.equal(text(d.grad.inOrder), '(ŷ − y) @ (Ω₂) ⊙ (𝟙[Z₁ > 0]) @ (X)');
+    assert.equal(text(d.grad.matrix), '(((ŷ − y) @ Ω₂) ⊙ 𝟙[Z₁ > 0])ᵀ @ X');
 });

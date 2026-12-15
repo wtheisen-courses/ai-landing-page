@@ -12,7 +12,7 @@ import { defineViz, fitCanvas } from './lib/viz-runtime.js';
 import { FigureStyle } from './lib/figure-style.js';
 import { esc, highlight, fitCode } from './lib/code-view.js';
 import { PRESETS, PRESET_ORDER, STATE_VERSION, STATE_DEFAULTS, LEGACY_PARAMS, migrateState, normalizeState, derive,
-         presetKnobs, SIZES, randomNet } from './computation-graph-model.js?v=runtime-19';
+         presetKnobs, SIZES, randomNet, joinOf } from './computation-graph-model.js?v=runtime-21';
 
 const col = (name, a) => window.EAIColor(name, a), SIZE = FigureStyle.SIZE;
 const embedded = () => document.documentElement.hasAttribute('data-embed');
@@ -411,7 +411,7 @@ function chips(s, d) {
 /** c.)'s chain: each factor numbered, the paths that split and meet again in brackets, added. */
 function treeHTML(d, e) {
     if (e.k === 'f') { const f = d.chain[e.i]; return `<span class="cg-f" data-f="f${e.i}">${frac(symHTML(f.num), symHTML(f.den))}<span class="cg-fi">${CIRC[e.i]}</span></span>`; }
-    if (e.k === 'seq') return e.items.map(x => treeHTML(d, x)).join('<span class="cg-dot">·</span>');
+    if (e.k === 'seq') return e.items.map((x, i) => (i ? `<span class="cg-dot">${esc(joinOf(d.chain, x) || '·')}</span>` : '') + treeHTML(d, x)).join('');
     return `(${e.terms.map(x => treeHTML(d, x)).join(' + ')})`;
 }
 
@@ -520,13 +520,15 @@ const viz = defineViz({
         },
         settings: {
             el: '#cg-settings',
-            subs: ['preset', 'layers', 'head', 'sizes', 'random', 'numbers'],   // a slide may take a few: &parts=layers,head,random
+            subs: ['preset', 'layers', 'conv', 'head', 'sizes', 'random', 'numbers'],   // a slide may take a few: &parts=layers,head,random
             controls: [
                 { part: 'network', controls: [
                     { type: 'select', key: 'preset', sub: 'preset', label: 'Network', options: PRESET_ORDER.map(k => ({ value: k, label: PRESETS[k].label })), patch: v => presetKnobs(v) },
                     { type: 'segmented', key: 'layers', sub: 'layers', label: 'Hidden layers', options: [1, 2, 3, 4].map(v => ({ value: v, label: String(v) })), patch: v => ({ layers: +v }), hidden: s => arch(s) !== 'ffn' },
                     // a stepper whose max is a function: the runtime's clamp leaves it to normalize (a segmented 1|2 would clamp an FFN's 3 layers to 1)
                     { type: 'stepper', key: 'layers', sub: 'layers', label: 'Conv blocks', min: 1, max: () => 2, hidden: s => arch(s) !== 'cnn' },
+                    // the conv layer's gradient: as a convolution (X ⋆ δ), or unfolded into patches, as the linear layer's (flat(δ)ᵀ @ im2col(X))
+                    { type: 'segmented', key: 'conv', sub: 'conv', label: 'Conv gradient', options: [{ value: 'conv', label: '⋆ conv', title: 'As a convolution: ∂L/∂K = X ⋆ δ' }, { value: 'im2col', label: 'im2col', title: 'Unfolded into patches: ∂L/∂K = reshape(flat(δ)ᵀ @ im2col(X)), the linear layer’s rule' }], hidden: s => arch(s) !== 'cnn' },
                     { type: 'segmented', key: 'head', sub: 'head', label: 'Output', options: [{ value: 'bce', label: 'σ + BCE' }, { value: 'ce', label: 'softmax + CE' }, { value: 'mse', label: 'linear + MSE', title: 'Regression: no activation on the output, mean squared error' }], hidden: s => arch(s) !== 'ffn' },
                     ...[['n0', 'Input', 0], ['h1', 'Hidden 1', 1], ['h2', 'Hidden 2', 2], ['h3', 'Hidden 3', 3], ['h4', 'Hidden 4', 4], ['nOut', 'Outputs', 0]].map(([key, label, k]) => ({
                         type: 'select', key, sub: 'sizes', label, options: SIZES.map(n => ({ value: n, label: String(n) })), patch: v => ({ [key]: +v }),

@@ -7,7 +7,7 @@ navigation:
     link: "index.html"
     icon: "fa-home"
 permalink: "computation-graph.html"
-extraModule: "static/js/computation-graph.js?v=runtime-20"
+extraModule: "static/js/computation-graph.js?v=runtime-21"
 tags: visualization
 cardTitle: "Computation Graph"
 cardIcon: fa-project-diagram
@@ -78,6 +78,7 @@ cardImage: static/img/vis_cards/computation-graph.png
                         <li><strong>Click an activation</strong> block (feed-forward nets) to swap ReLU and σ; set the hidden layers (or the CNN&rsquo;s conv blocks) and the output under the graph.</li>
                         <li>Point at a block, a line of code or a piece of the answer to see where it is in the others.</li>
                         <li><strong>FFN: your own</strong> sets each layer&rsquo;s width; <strong>Random network</strong> draws one, with its activations, output and the weight or bias to ask about.</li>
+                        <li><strong>Conv gradient</strong> (the CNN only): <strong>⋆ conv</strong> writes the kernel&rsquo;s gradient as a convolution, <code>X ⋆ δ</code>; <strong>im2col</strong> unfolds the input into patches so it is the linear layer&rsquo;s rule, <code>flat(δ)ᵀ @ im2col(X)</code>, transpose and all.</li>
                         <li><strong>Numbers</strong> (FFN 5, the book&rsquo;s football net, only) puts one game through it: values on the way down, derivatives on the way back.</li>
                     </ul>
                 '},
@@ -94,18 +95,20 @@ cardImage: static/img/vis_cards/computation-graph.png
                             <tr><td><code>softmax</code> then <code>CE</code></td><td><code>∂L/∂Z = ŷ − y</code></td></tr>
                             <tr><td><code>c = tanh(Z)</code></td><td><code>1 − c²</code></td></tr>
                             <tr><td><code>Z = X ⋆ K + b</code></td><td>back to X: <code>δ ⋆ flip(K)</code>, a full convolution; <code>∂L/∂K = X ⋆ δ</code>; <code>∂L/∂b</code>: add up every position</td></tr>
+                            <tr><td><code>Z = X ⋆ K + b</code>, as im2col</td><td><code>im2col(X)</code>: one row per output position (<code>n·H·W</code> of them), one column per kernel weight; <code>flat(δ)</code>: <code>δ</code> with its channels last, <code>&lt;n·H·W, filters&gt;</code>. Then <code>∂L/∂K = reshape(flat(δ)ᵀ @ im2col(X))</code>, <code>∂L/∂b = flat(δ)ᵀ @ 1</code>, back to X: <code>col2im(flat(δ) @ flat(K))</code></td></tr>
                             <tr><td><code>P = maxpool(A)</code></td><td>each gradient goes back to the spot that held the max; the rest get 0</td></tr>
                             <tr><td><code>X₁ = X + …</code></td><td>a residual: <code>1</code>, the gradient passes straight back</td></tr>
-                            <tr><td><code>S = Q Kᵀ / √dₖ</code></td><td><code>∂L/∂Q = δ K / √dₖ</code>, <code>∂L/∂K = δᵀ Q / √dₖ</code></td></tr>
+                            <tr><td><code>S = Q Kᵀ / √dₖ</code></td><td><code>∂L/∂Q = δ @ K / √dₖ</code>, <code>∂L/∂K = δᵀ @ Q / √dₖ</code></td></tr>
                             <tr><td><code>P = softmax(S)</code>, by rows</td><td><code>P ⊙ (δ − Σ_cols(δ ⊙ P))</code></td></tr>
                             <tr><td><code>N = LN(X)</code></td><td><code>(δ − mean δ − N ⊙ mean(δ ⊙ N)) / σ</code>, row by row</td></tr>
                         </tbody>
                     </table>
                     <h4><i class="fa fa-th"></i> Making the shapes work</h4>
                     <ul>
-                        <li>Going back through <code>Z = A Ωᵀ + b</code> multiplies by <code>Ω</code>: <code>&lt;n, out&gt; × &lt;out, in&gt;</code> gives <code>&lt;n, in&gt;</code>.</li>
+                        <li><code>@</code> is a matrix product, <code>⊙</code> elementwise. Where both are in one formula, the brackets say which comes first.</li>
+                        <li>Going back through <code>Z = A Ωᵀ + b</code> multiplies by <code>Ω</code>: <code>&lt;n, out&gt; @ &lt;out, in&gt;</code> gives <code>&lt;n, in&gt;</code>.</li>
                         <li>An activation acts on each number by itself, so its derivative multiplies elementwise (<code>⊙</code>) and the shape stays.</li>
-                        <li>For a weight, turn the result (<code>ᵀ</code>) and multiply by the layer input: <code>&lt;out, n&gt; × &lt;n, in&gt;</code> gives <code>&lt;out, in&gt;</code>, the weight shape, summed over the batch.</li>
+                        <li>For a weight, turn the result (<code>ᵀ</code>) and multiply by the layer input: <code>&lt;out, n&gt; @ &lt;n, in&gt;</code> gives <code>&lt;out, in&gt;</code>, the weight shape, summed over the batch.</li>
                         <li>For a bias, add up the rows: one number per unit.</li>
                         <li>A block used by two others (the RNN&rsquo;s shared weights, the residual stream) gets both of their gradients, added.</li>
                     </ul>
