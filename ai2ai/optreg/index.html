@@ -27,7 +27,6 @@
     <path d="M228.6 97.7C228.6 98.86 227.66 99.8 226.5 99.8C225.34 99.8 224.4 98.86 224.4 97.7C224.4 96.54 225.34 95.6 226.5 95.6C227.66 95.6 228.6 96.54 228.6 97.7Z" fill="#1155CC" stroke="#1155CC" stroke-width="1"></path>
     <path d="M192 143L190.5 147.5L185.8 147.5L189.6 150.3L188.2 154.8L192 152L195.8 154.8L194.4 150.3L198.2 147.5L193.5 147.5L192 143Z" fill="#674EA7" stroke="#FFFFFF" stroke-width="0.8"></path>
   </svg>
-  
   <div class="cover-text" data-b="vt3h0">
     <div class="kicker">Unit 01 · Chapter 7<span class="kick-lec" data-rt="">Unit 01 · Lecture 7</span></div>
     <h1>Optimization and Regularization</h1>
@@ -76,8 +75,6 @@
   <p data-b="r9c7k">Unfortunately, the chapter ended on two problems. The first is the inverse. With <span class="num">119</span> features <b-m tex="X\T X"><span class="c red sym" data-at="0,1" data-k="X">X</span><sup>T</sup> <span class="c red sym" data-at="4,5" data-k="X">X</span></b-m> is a <span class="num">119</span> by <span class="num">119</span> matrix, and inverting it takes on the order of <b-m tex="119^3">119<sup>3</sup></b-m> steps. Worse, when one feature can be built from the others (total yards is just pass yards plus rush yards) the inverse <b class="warn">doesn't exist at all</b>.</p>
   <p data-b="lgokj">The second is <b class="def">overfitting</b>. Our <span class="mono"><b class="ex">degree-8</b></span> curve fit the <span class="num">13</span> games from <span class="mono"><b class="gray">2012</b></span> with an <b class="def">MSE</b> of <span class="num">15</span>, then missed the <span class="mono"><b class="gray">2013</b></span> games with an <b class="def">MSE</b> of <span class="num">9,553</span>.</p>
   <p data-b="c5nuq">The first problem is about how we find our weights. The second is about which weights we might want in the first place.</p>
-  
-  
   
 <div class="foot" data-rt=""><span>Optimization and Regularization</span><span>02</span></div></section>
 
@@ -309,7 +306,6 @@ z
   <b-code lang="python" dual="" data-b="s8j08"><div class="gutter" aria-hidden="true"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div></div><div class="src"><div class="ln"><span class="kw">import</span> numpy <span class="kw">as</span> np</div><div class="ln"></div><div class="ln">x = np.array([<span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>])</div><div class="ln">y = np.array([<span class="nu">14</span>, <span class="nu">20</span>, <span class="nu">31</span>, <span class="nu">40</span>, <span class="nu">49</span>])</div><div class="ln">X = np.column_stack([np.ones(<span class="bi">len</span>(x)), x])</div><div class="ln">w = np.zeros(<span class="nu">2</span>)</div><div class="ln" data-lk="alpha">alpha = <span class="nu">0.01</span></div><div class="ln"></div><div class="ln"><span class="ctl">for</span> step <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5000</span>):</div><div class="ln" data-lk="grad">    grad = -<span class="nu">2</span> * X.T @ (y - X @ w)   <span class="cm"># dL/dw</span></div><div class="ln" data-lk="step">    w = w - alpha * grad            <span class="cm"># one step downhill</span></div><div class="ln"><span class="bi">print</span>(w.round(<span class="nu">2</span>))</div></div></b-code>
   <b-out data-b="ywbj7"><div class="label">Output</div><pre>[<span class="nu nn">-5.2</span>  <span class="nu nn">9.</span> ]</pre></b-out>
   <p data-b="ul0dh">Here <b-m tex="ω"><span class="c blue sym" data-at="0,1" data-k="ω">ω</span></b-m> is the whole list of weights, <b-m tex="∂ℒ/∂ω">∂<span class="c red sym" data-at="1,2" data-k="ℒ">ℒ</span>/∂<span class="c blue sym" data-at="4,5" data-k="ω">ω</span></b-m> is the same gradient we set to zero last chapter, and <b-m tex="α">α</b-m> is the <b class="def">learning rate</b>, how big a step we take each time. Rather than solving for where the gradient is zero, we keep stepping against it until it is. This is called <b class="name">gradient descent</b>, and notice that <b class="take">there's no inverse anywhere</b>. Each step costs a couple of matrix multiplications, so a million features is slow but no longer impossible.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 1: Optimization</span><span>03</span></div></section>
 
 <section class="page" id="gd-code" data-view="reading" data-topic="gradient-descent">
@@ -327,7 +323,6 @@ z
   </table>
   <p data-b="a3a0k">A bigger step gets there faster, until it doesn't. At <b-m tex="α = 0.02">α = 0.02</b-m> each step jumps clean over the bottom of the bowl and lands higher up the other side, and every step after that makes it worse (by step <span class="num">1,000</span> every weight is <code>nan</code>). For these five games anything above <span class="num">0.0106</span> blows up. <b class="warn">Picking the learning rate is most of the work</b> in getting gradient descent to behave.</p>
   <p data-b="ipo0c">Unfortunately, gradient descent only fixes the cost. It walks to the bottom of the same bowl <b class="def">OLS</b> solved for, so it inherits whatever is wrong with that bottom. Give it total, pass and rush yards and the bowl stretches into a long, nearly flat valley (total yards is the sum of the other two in all but one game). The bottom of that valley is at weights of <span class="num">−64</span>, +<span class="num">72</span> and +<span class="num">74</span> points per <span class="num">100</span> yards, and gradient descent would find the same weights, just very slowly.</p>
-  
   
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 1: Optimization</span><span>04</span></div></section>
 
@@ -791,7 +786,6 @@ L 149.921719 23.323779
 </b-fig>
   <p data-b="lfa67"><b class="name">Linear regressions</b> are <b class="warn">prone to overfitting</b> because nothing in the <b class="def">SSE</b> cares how big the weights get. If a weight of <span class="num">1.9</span> million shaves a little more error off the training games, <b class="def">OLS</b> will happily use it.</p>
   
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 1: Optimization</span><span>05</span></div></section>
 
 <section class="page" id="why-small-weights" data-view="reading" data-topic="overfitting regularization" style="--gap: 22pt;">
@@ -810,7 +804,6 @@ L 149.921719 23.323779
   </table>
   <p data-b="mlo0p">The weights and the 2013 error climb together. To bend through every 2012 game the <b class="ex"><span class="mono">degree-8</span></b> curve needs each weight to almost exactly cancel the ones next to it, and that balance only holds where the 2012 games were. Our one 2013 game with fewer yards than any 2012 game (220) gets a prediction of <span class="num">−330</span> points.</p>
   <p data-b="th4vh">A model that needs <b class="warn">enormous, finely balanced weights</b> is almost always fitting the noise. So the obvious fix is to make big weights cost us something.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 1: Optimization</span><span>06</span></div></section>
 
 <section class="page" id="regularization" data-view="reading" data-topic="regularization" data-part="Regularization" style="--gap: 22pt;"><div class="sec-label" data-rt="">Section 2: Regularization</div>
@@ -818,7 +811,6 @@ L 149.921719 23.323779
   <p data-b="nl5mt">To help <b class="take">prevent overfitting</b> when using <b class="name">linear regressions</b>, we can perform a technique called <b class="name">regularization</b>.</p>
   <p data-b="lentt">The goal of <b class="name">regularization</b> is to <b class="take">encourage models to learn the broader patterns</b> within the data rather than memorizing it.</p>
   <p data-b="buwgo"><b class="def">Regularization</b> does this by adding a second term to the loss that measures how big the weights are. There are two common ways to measure it, adding up the squared weights (called <b class="name">L2</b>, or <b class="name">ridge</b>) or adding up their absolute values (<b class="name">L1</b>, or <b class="name">LASSO</b>).</p>
-  
   
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>07</span></div></section>
 
@@ -1428,7 +1420,6 @@ L 149.921719 23.323779
   </table>
   <p data-b="ivjin">The penalty costs us a little on 2012 and saves us almost everything on 2013. At <b-m tex="λ = 1"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span> = 1</b-m> the <b class="ex"><span class="mono">degree-8</span></b> curve even does slightly better on 2013 than the plain line did (<span class="num">55</span> against <span class="num">56</span>), with nine weights instead of two. Push <b-m tex="λ"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span></b-m> up to <span class="num">100</span> and the curve flattens back toward a line, so <b class="take"><b-m tex="λ"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span></b-m> is a dial between variance and bias</b>.</p>
   
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>11</span></div></section>
 
 <section class="page" id="ridge-inverse" data-view="reading" data-topic="penalty" style="--gap: 22pt;">
@@ -1458,7 +1449,6 @@ L 149.921719 23.323779
 <section class="page" id="ridge-yards" data-view="reading" data-topic="penalty" style="--gap: 22pt;">
   <h2 data-b="k8214">Ridge on Three Kinds of Yards</h2>
   <p data-b="unred">Back to total, pass and rush yards from the learning rate page. Plain OLS gave us weights of <span class="num">−64</span>, +<span class="num">72</span> and +<span class="num">74</span>. Ridge with <b-m tex="λ = 1"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span> = 1</b-m> gives <b>+5.9</b> on total yards, <b>+2.0</b> on pass yards and <b>+3.9</b> on rush yards. The predictions barely change (<span class="num">100</span> passing yards is still worth about <span class="num">8</span> points and <span class="num">100</span> rushing yards about <span class="num">10</span>), but now every weight is positive and none of them are absurd.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>14</span></div></section>
 
 <section class="page" id="budget" data-view="reading" data-topic="budget" style="--gap: 22pt;">
@@ -1518,9 +1508,7 @@ L 149.921719 23.323779
 <section class="page" id="corners" data-view="reading" data-topic="budget" style="--gap: 22pt;">
   <h2 data-b="v4in6">Sparsity</h2>
   <p data-b="ndr5u">Look at the L1 row of the cost pictures. At λ = <span class="num">3</span> the star lands exactly on one of the axes, so one of the two weights is exactly <span class="num">0</span>. A model with weights of exactly <span class="num">0</span> is called <b class="def">sparse</b>. The budget pictures show why it happens: the L1 budget is a diamond, and the loss bowl almost always touches a diamond first at one of its corners, which sit right on the axes. The L2 budget is a circle with no corners, so its star gets pulled in close to an axis but never quite lands on it.</p>
-  
   <p data-b="sq9gt">The cost and the budget aren't really two different ideas, they're the same problem written two ways. For every budget <b-m tex="t">t</b-m> there's some <b class="warn">λ</b> that puts the star in exactly the same spot (proving it takes Lagrange multipliers). <b class="take">A big λ is a small budget</b>, and a small <b class="warn">λ</b> is a big one.</p>
-  
   
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>17</span></div></section>
 
@@ -1529,7 +1517,6 @@ L 149.921719 23.323779
   <p data-b="cahtx">A weight of exactly <span class="num">0</span> means that feature is out of the model entirely, so L1 is doing <b class="take">feature selection</b> for us for free. Let's give it something to select. Here are seven things from Notre Dame's box score: total yards, first downs, turnovers, penalties, third-down conversions, time of possession and number of plays.</p>
   <p data-b="aa3gx">Plain <b class="def">OLS</b> uses all seven and explains <span class="num">64%</span> of the variation in points. <b class="def">LASSO</b> with a moderate <b-m tex="λ"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span></b-m> keeps exactly two of them, <b>total yards</b> (about <span class="num">7.9</span> points per <span class="num">100</span> yards) and <b>turnovers</b> (about <span class="num">−1.9</span> points each), and still explains <span class="num">61%</span>. The other five weights are exactly <span class="num">0</span>. Most of what a box score tells you about points, it turns out, is how far you moved the ball and how often you gave it away.</p>
   <p class="aside" data-b="pefn0">One practical detail: before using LASSO we rescale every feature to the same spread. Otherwise a feature measured in big units (yards) and one measured in small units (turnovers) get penalized very differently for the same amount of usefulness.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>18</span></div></section>
 
 <section class="page" id="reg-code" data-view="reading" data-topic="penalty" style="--gap: 22pt;">
@@ -1554,7 +1541,6 @@ L 149.921719 23.323779
 <span class="olab">nd_possession_min</span>      <span class="nu nn">0.00</span>
 <span class="olab">nd_plays</span>               <span class="nu nn">0.00</span></pre></b-out>
   <p data-b="ewhws">These <b class="def">LASSO</b> weights are per standard deviation (that's what <code>StandardScaler</code> did), so compare them to each other rather than to the <span class="num">9</span> points per <span class="num">100</span> yards from before.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>20</span></div></section>
 
 <section class="page" id="mle-map" data-view="reading" data-topic="map" style="--gap: 22pt;">
@@ -1579,7 +1565,6 @@ L 149.921719 23.323779
     <eq-row label="map-ridge">= \arg\min_\omega\ \text{SSE}(\omega) + \frac{\sigma^2}{\tau^2}\sum_j \omega_j^2</eq-row>
   <div class="eq-ml" data-rt=""><div class="eqml" role="math"><div class="eqml-n"></div><div class="eqml-e"><div class="eqml-note">MAP</div><math display="block" displaystyle="true" style="display:inline-block"><mrow><mover><mrow class="sym sym-1155CC sa-5-24"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝛚</mi><mtext>𝐌𝐀𝐏</mtext></msub></mrow></mrow><mo stretchy="false" class="wbk-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi mathvariant="normal">max</mi><mrow class="sym sym-1155CC sa-36-42"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mtext>&nbsp;</mtext><mi mathvariant="normal">p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow class="sym sym-38761D sa-46-47"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#38761D;">𝐲</mi></mrow></mrow><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mrow class="sym sym-1155CC sa-53-59"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi mathvariant="normal">p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow class="sym sym-1155CC sa-64-70"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div><div class="eqml-n"></div><div class="eqml-s"><span class="eqml-arrow">↓</span><math><mrow><mtext>take&nbsp;</mtext><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></mrow></math></div><div class="eqml-n"></div><div class="eqml-e"><math display="block" displaystyle="true" style="display:inline-block"><mrow><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi mathvariant="normal">min</mi><mrow class="sym sym-1155CC sa-11-17"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mtext>&nbsp;</mtext><mfrac><mrow><mtext>SSE</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow class="sym sym-1155CC sa-36-42"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn><msup><mi mathvariant="normal">σ</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi mathvariant="normal">τ</mi><mn>2</mn></msup></mrow></mfrac><msub><mo movablelimits="false">∑</mo><mi mathvariant="normal">j</mi></msub><msup><mrow class="sym sym-1155CC sa-82-90"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝛚</mi><mi mathvariant="normal">𝐣</mi></msub></mrow></mrow><mn>2</mn></msup></mrow></math></div><div class="eqml-n"></div><div class="eqml-s"><span class="eqml-arrow">↓</span><math><mrow><mtext>multiply&nbsp;by&nbsp;</mtext><mn>2</mn><msup><mi mathvariant="normal">σ</mi><mn>2</mn></msup></mrow></math></div><div class="eqml-n">[7.6]</div><div class="eqml-e"><math display="block" displaystyle="true" style="display:inline-block"><mrow><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi mathvariant="normal">min</mi><mrow class="sym sym-1155CC sa-11-17"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mtext>&nbsp;</mtext><mtext>SSE</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow class="sym sym-1155CC sa-30-36"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><mi style="color:#1155CC;">𝛚</mi></mrow></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mfrac><msup><mi mathvariant="normal">σ</mi><mn>2</mn></msup><msup><mi mathvariant="normal">τ</mi><mn>2</mn></msup></mfrac><msub><mo movablelimits="false">∑</mo><mi mathvariant="normal">j</mi></msub><msup><mrow class="sym sym-1155CC sa-70-78"><mpadded width="0.1px"><mphantom><msub><mi mathvariant="normal">X</mi><mi mathvariant="normal">Q</mi></msub></mphantom></mpadded><mrow><msub style="color:#1155CC;"><mi mathvariant="normal">𝛚</mi><mi mathvariant="normal">𝐣</mi></msub></mrow></mrow><mn>2</mn></msup></mrow></math></div></div></div></b-eq>
   <p data-b="ewxqy">That's the ridge loss <b-ref eq="ridge"><a href="#eq-ridge">[7.2]</a></b-ref> with <b-m tex="λ = σ^2/τ^2"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span> = σ<sup>2</sup>/τ<sup>2</sup></b-m>. So <b class="take"><b-m tex="λ"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span></b-m> is how noisy we think the data is, divided by how big we think the weights are</b>. Our yards-and-turnovers line misses by about <span class="num">7.7</span> points a game (<b-m tex="σ^2 ≈ 60">σ<sup>2</sup> ≈ 60</b-m>), so if we expected weights of about ±<span class="num">5</span> (<b-m tex="τ = 5">τ = 5</b-m>) we'd get <b-m tex="λ ≈ 2.4"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span> ≈ 2.4</b-m>. A flat prior (<b-m tex="τ → ∞">τ → ∞</b-m>) sends <b-m tex="λ"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span></b-m> to <span class="num">0</span> and <b class="def">MAP</b> back to <b class="def">MLE</b>. A Laplace prior, <b-m tex="p(ω_j) ∝ e^{-|ω_j|/b}">p(<span class="c blue sym" data-at="2,5" data-k="ω_j">ω<sub>j</sub></span>) ∝ e<sup>−|<span class="c blue sym" data-at="2,5" data-k="ω_j">ω<sub>j</sub></span>|/b</sup></b-m>, gives <b-m tex="λ Σ|ω_j|"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span> Σ|<span class="c blue sym" data-at="4,7" data-k="ω_j">ω<sub>j</sub></span>|</b-m> instead, which is LASSO.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>22</span></div></section>
 
 <section class="page" id="map" data-view="reading" data-topic="map" style="--gap: 22pt;">
@@ -1587,7 +1572,6 @@ L 149.921719 23.323779
   <p data-b="chzo8"><b class="name">L1</b> and <b class="name">L2 regularization</b> are a form of <b class="name">MAP Estimation</b>.</p>
   <p data-b="e37sd"><b class="name">MAP</b> stands for Maximum A Posteriori which is a <b class="name">Bayesian</b> approach for <b class="def">applying a prior to our weights</b>.</p>
   <p data-b="hvjoa">So both kinds of regularization are a prior in disguise. Ridge is a belief that the weights are probably small, <b class="def">LASSO</b> a sharper belief that piles up right at <span class="num">0</span>, and <b-m tex="λ"><span class="c orange sym" data-at="0,1" data-k="λ">λ</span></b-m> is how strongly we believe it compared to the data. <b class="take">Regularization is really just us telling the model what we expected ahead of time</b>.</p>
-  
 <div class="foot" data-rt=""><span>Optimization and Regularization · Section 2: Regularization</span><span>23</span></div></section>
 <div class="card-defs" aria-hidden="true"><div class="card-def" data-card="model"><h2 data-b="pu93p">Model</h2>
   <p data-b="k98bu"><b class="def">Model</b>: the agent's own guess at what the environment will do next, which state follows and what reward comes with it.</p>

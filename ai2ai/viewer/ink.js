@@ -9,7 +9,7 @@
 //                view it was drawn in (index entries carry "view"); picking one from another view switches to that view.
 //   Instructor   register a device once with Instructor sign-in (GitHub icon in the navbar): the GitHub token is checked and kept
 //                for the whole site. On that device the pen then writes into today's lecture notes and the toolbar has
-//                Publish, on every chapter and view. Publish commits ink/<id>.json and ink/index.json to
+//                Publish, on every chapter and view. Publish commits ink/<id>.jsonl and ink/index.json to
 //                the site's repository (fine-grained token: contents read and write, that repository only; kept on this
 //                device only). Picking a pen starts writing; the arrow (or L) stops.
 //   Tools        pens in the book's colours (even width, smoothed), highlighter, eraser, undo, laser pointer (not saved),
@@ -17,12 +17,47 @@
 //   Input        Pencil and mouse write; fingers scroll.
 //
 // A layer: {"id","title","pages":[{"after":"page-id","id":"wb-…"}],"strokes":[{"p":"page-id","c":"#hex","w":2.2,
-// "o":0.35?,"f":"<blank>"?,"pts":[[x,y,pressure],…]}],"code":{"<b-code data-b>":{"p":"page-id","src"?,"out"?,"err"?,"figs"?}}},
+// "o":0.35?,"f":"<blank>"?,"pts":[[x,y],…]}],"code":{"<b-code data-b>":{"p":"page-id","src"?,"out"?,"err"?,"figs"?}}},
 // coordinates in points from the page's top-left (a page is 432 pt wide). "f" tags a fill-in blank's handwriting (the iPad
 // app's blank pads: the blank's data-b block and its index there, "bx12#0"). "code" holds what the instructor ran in
 // lecture (an edited cell's source, its output, its plots: base64 PNGs in the draft, site paths once published), put
 // back on the page with the notes and drawn into the notes PDF (Eric, 2026-11-10).
+// Its file, ink/<id>.jsonl (inkFile below; the editor's format, docs/ink.md "The files"): the layer's other fields on the
+// first line, then a line a page, {"p":"page-id","s":[{"c","w","d":[x0,y0,dx,dy,…],"o"?,"f"?,"a"?,"b"?},…]}, the points
+// in whole tenths of a point, each from the one before.
 // Self-contained on purpose: the published page gets this file's source verbatim.
+// A layer's file and back (BookModel InkLayer, tools/agent/inkfile.py: the same bytes).
+var inkFile = {
+  tenths: function (v) { return (v < 0 ? -1 : 1) * Math.floor(Math.abs(v) * 10 + 0.5); },
+  read: function (text) {
+    var lines = text.split('\n').filter(function (l) { return l.trim(); });
+    var layer = JSON.parse(lines[0]); layer.strokes = [];
+    lines.slice(1).forEach(function (l) {
+      var j = JSON.parse(l);
+      j.s.forEach(function (f) {
+        var s = { p: j.p }, x = 0, y = 0, pts = [];
+        for (var k in f) if (k !== 'd') s[k] = f[k];
+        for (var i = 0; i < f.d.length; i += 2) { x += f.d[i]; y += f.d[i + 1]; pts.push([x / 10, y / 10]); }
+        s.pts = pts; layer.strokes.push(s);
+      });
+    });
+    return layer;
+  },
+  write: function (layer) {
+    var head = {}, order = [], by = {};
+    for (var k in layer) if (k !== 'strokes') head[k] = layer[k];
+    (layer.strokes || []).forEach(function (s) {
+      if (!by[s.p]) { by[s.p] = []; order.push(s.p); }
+      var f = { c: s.c, w: s.w == null ? 1.4 : s.w, d: [] }, x = 0, y = 0;
+      s.pts.forEach(function (q) { var px = inkFile.tenths(q[0]), py = inkFile.tenths(q[1]); f.d.push(px - x, py - y); x = px; y = py; });
+      ['o', 'f', 'a', 'b'].forEach(function (k) { if (s[k] != null) f[k] = s[k]; });
+      for (var k2 in s) if (['p', 'c', 'w', 'pts', 'o', 'f', 'a', 'b'].indexOf(k2) < 0) f[k2] = s[k2];
+      by[s.p].push(f);
+    });
+    return [head].concat(order.map(function (p) { return { p: p, s: by[p] }; })).map(function (x) { return JSON.stringify(x) + '\n'; }).join('');
+  }
+};
+
 function eaiInk(opts) {
   'use strict';
   opts = opts || {};
@@ -200,7 +235,8 @@ function eaiInk(opts) {
   function pgW(pg) { return window.Book && Book.pageW ? Book.pageW(pg) : (parseFloat(getComputedStyle(pg).width) > 700 ? 720 : 432); }   // the page's width in pt (Lecture pages are 720)
   function toPt(pg, e) { var r = rectOf(pg), k = pgW(pg) / r.width; return [r1((e.clientX - r.left) * k), r1((e.clientY - r.top) * k), Math.round((e.pressure > 0 ? e.pressure : 0.5) * 100) / 100]; }
   // Every stroke on its block (Bill's Editor, 2026-12-13; docs/ink.md "Every stroke on its block"): a stroke with an
-  // anchor ("a": [block, x, y, w, h], that block's frame in page pt when it was written, in the editor's layout) is
+  // anchor ("a": [block, x, y, w, h], that block's frame in page pt when it was written, in the editor's layout; on a
+  // figure or drawing the rect its whole file filled, crop and trim included) is
   // drawn where the block is on this page, which the web lays out a little differently: moved with it, and on a figure
   // or drawing scaled with it. One with no anchor, or whose block isn't on the page, is drawn where it was written.
   var anchored = false;
@@ -237,6 +273,9 @@ function eaiInk(opts) {
     var pr = rectOf(pg), k = pgW(pg) / (pr.width || 1), r = rectOf(el);
     var x = (r.left - pr.left) * k, y = (r.top - pr.top) * k, w = r.width * k, h = r.height * k;
     var pic = a.length >= 5 && a[3] > 0.5 && a[4] > 0.5 && (el.matches('b-fig, svg.draw, figure, img') || !!el.querySelector(':scope > svg.draw, :scope > img'));
+    // on a picture the anchor is the rect its whole file fills (InkAnchors.canvas): a cropped figure's grown by its crop
+    var c = pic && el.cropBox ? el.cropBox() : null;
+    if (c && (c[0] || c[1] || c[2] || c[3])) { var fw = w / (1 - c[0] - c[2]), fh = h / (1 - c[1] - c[3]); x -= c[0] * fw; y -= c[1] * fh; w = fw; h = fh; }
     var bb = box(s), cx = s._w ? s._w.c[0] : (bb[0] + bb[2]) / 2, cy = s._w ? s._w.c[1] : (bb[1] + bb[3]) / 2;
     // written in the space under its block (Eric, 2026-12-13): kept as far below the block's bottom as it was (InkAnchors)
     var top = s._w ? s._w.t : bb[1], under = !pic && a.length >= 5 && top >= a[2] + a[4] - 1;
@@ -295,7 +334,7 @@ function eaiInk(opts) {
     box.appendChild(gh);
     barState();
   }
-  function load(id) { return fetch('ink/' + id + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function load(id) { return fetch('ink/' + id + '.jsonl', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text().then(inkFile.read) : null; }).catch(function () { return null; }); }
   fetch('ink/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { layers: [] }; }).catch(function () { return { layers: [] }; })
     .then(function (ix) {
       layers = (ix.layers || []).slice().sort(function (a, b) { return a.id < b.id ? 1 : -1; });
@@ -388,7 +427,7 @@ function eaiInk(opts) {
   addEventListener('pagehide', function () { if (saveSoon.t) save(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && saveSoon.t) save(); });
   // where the pen writes: the instructor into today's lecture notes (a draft on this device until published), anyone else into My notes
-  // a chapter whose notes are its one public layer per view (ink/lecture.json, ink/workbook.json: Eric, 2026-12-13)
+  // a chapter whose notes are its one public layer per view (ink/lecture.jsonl, ink/workbook.jsonl: Eric, 2026-12-13)
   // is written in Bill's Editor only: here the instructor's pen is My notes too, nothing to publish from the web (a
   // web-published layer would be a second copy beside the one the editor publishes)
   function oneLayer() { return layers.some(function (l) { return l.id === 'lecture' || l.id === 'workbook'; }); }
@@ -959,7 +998,7 @@ function eaiInk(opts) {
       });
     });
     ups.reduce(function (p, f) { return p.then(f); }, Promise.resolve())
-      .then(function () { save(); return gh(dir + '/ink/' + target.id + '.json', token, JSON.stringify(target)); })
+      .then(function () { save(); return gh(dir + '/ink/' + target.id + '.jsonl', token, inkFile.write(target)); })
       .then(function () { return gh(dir + '/ink/index.json', token, JSON.stringify({ layers: ix }, null, 1)); })
       .then(function () {
         layers = ix.slice().reverse();
