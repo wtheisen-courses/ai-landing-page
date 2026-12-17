@@ -29,6 +29,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/fetch_books.sh
 
+      # the visualizations aren't here either (2026-12-17): they live in the library repo, read with a read-only deploy key
+      - name: Check out the library's visualizations
+        uses: actions/checkout@v4
+        with:
+          repository: wtheisen-courses/library
+          ssh-key: ${{ secrets.LIBRARY_DEPLOY_KEY }}
+          path: .library
+          sparse-checkout: visualizations
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -83,6 +92,9 @@ jobs:
 
       - name: Install npm dependencies
         run: npm ci
+
+      - name: Stage the visualizations into the site
+        run: scripts/stage_visualizations.sh .library
 
       # the tests, including the visualizer layout (tests/viz-layout.test.cjs): a page that breaks it doesn't go live
       - name: Run tests
