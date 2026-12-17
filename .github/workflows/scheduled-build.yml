@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - published   # lecture ink and notebooks (scripts/fetch_books.sh)
   schedule:
     - cron: '*/30 * * * *' # Every 30 minutes (UTC)
   workflow_dispatch: {}
@@ -19,6 +20,14 @@ jobs:
     steps:
       - name: Checkout main (source)
         uses: actions/checkout@v4
+        with:
+          ref: main   # (a push to the published branch builds main too)
+
+      # the books aren't in git (2026-12-17): the release "books" with the branch "published" laid over it
+      - name: Fetch the published books
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/fetch_books.sh
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

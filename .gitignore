@@ -28,3 +28,9 @@ data/
 !static/data/
 !static/data/attention/
 *.tar.gz
+
+# The published books: built by billding-blocks, not kept in git (2026-12-17). scripts/fetch_books.sh puts them here
+# from the release "books" and the branch "published".
+/ai2ai/
+/ballm/
+/.book-published.json
