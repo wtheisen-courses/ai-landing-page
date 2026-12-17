@@ -1,0 +1,31 @@
+{
+ "_last": {
+  "at": "2026-11-15T12:56:51Z",
+  "failed": {},
+  "ok": [
+   "ballm-rag-lora"
+  ],
+  "run": "43716247420"
+ },
+ "ballm-rag-lora": {
+  "at": "2026-11-15T12:57:02Z",
+  "commit": "dc706a08244b399ac305482baccc29f4c1b184c6",
+  "files": [
+   {
+    "name": "Solutions_BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
+    "path": "ballm/rag-lora/Solutions_BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
+    "role": "solutions",
+    "sha": "918853df9cef95e63e087a1ace24169c43eeb1e6"
+   },
+   {
+    "name": "BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
+    "path": "ballm/rag-lora/BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
+    "role": "student",
+    "sha": "642285cc25a007dbe0469cba4804b72bed7145f5"
+   }
+  ],
+  "tab": "Programming Day 10: RAG, LoRA, and Distillation",
+  "title": "RAG, LoRA, and Distillation",
+  "web": "ballm/rag-lora"
+ }
+}

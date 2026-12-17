@@ -1,0 +1,10 @@
+# The published branch (tools/site_books.py in wtheisen-courses/billding-blocks): only what git has to serve.
+# Everything else a publish writes is in the release "books".
+*
+!*/
+!.gitignore
+!**/ink/**
+!**/*.ipynb
+!**/molab/**
+!**/nb/**
+!ballm/notebooks.json
