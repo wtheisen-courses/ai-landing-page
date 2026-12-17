@@ -1,42 +1,4 @@
 {
- "_ink": {
-  "agents": [
-   "lecture"
-  ],
-  "attention": [
-   "lecture"
-  ],
-  "backprop": [
-   "lecture"
-  ],
-  "bptt": [
-   "lecture"
-  ],
-  "cnn": [
-   "lecture"
-  ],
-  "eval": [
-   "lecture"
-  ],
-  "ffn": [
-   "lecture"
-  ],
-  "reasoning": [
-   "lecture"
-  ],
-  "review-02-01": [
-   "lecture"
-  ],
-  "rl": [
-   "lecture"
-  ],
-  "rnn": [
-   "lecture"
-  ],
-  "transformer": [
-   "lecture"
-  ]
- },
  "_last": {
   "at": "2026-12-17T12:20:20Z",
   "event": "workflow_dispatch",

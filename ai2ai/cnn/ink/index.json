@@ -1,9 +1,3 @@
 {
- "layers": [
-  {
-   "id": "lecture",
-   "title": "Lecture",
-   "view": "slides"
-  }
- ]
+ "layers": []
 }
