@@ -34,3 +34,28 @@ data/
 /ai2ai/
 /ballm/
 /.book-published.json
+
+# The visualizations: in the library repo (its visualizations/), staged here by scripts/stage_visualizations.sh at build
+# time (2026-12-17). Everything below comes from the library; the few files of the site's own are let back in.
+/.library/
+/tests/
+/src/visualizations/
+/src/dev/
+/src/_includes/components/
+/static/js/*
+!/static/js/fontkit-1.1.1.LICENSE.md
+!/static/js/fontkit-1.1.1.min.js
+!/static/js/pdf-lib-1.17.1.LICENSE.md
+!/static/js/pdf-lib-1.17.1.min.js
+!/static/js/preview-theme.js
+!/static/js/topics.js
+/static/css/*
+!/static/css/bluegold.css
+!/static/css/gruvbox-dark.css
+!/static/css/preview-theme.css
+!/static/css/topics.css
+/static/img/vis_cards/
+/static/data/attention/
+/static/json/cifar10-*.json
+/static/json/mnist-*.json
+/static/json/cross-entropy-*.json

@@ -7,6 +7,12 @@
 **URL:** https://ai.williamtheisen.com
 **Repo:** Eleventy static site with 30+ algorithm visualizations, course materials, and curated resources.
 
+**The visualizations' source lives in the library repo** (`wtheisen-courses/library`, its `visualizations/`, since
+2026-12-17): one folder per visualization (`page.njk`, scripts, styles, `card.png`, `tests/`), `lib/` (the runtime,
+components), `dev/`, `static/` (their data). This repo has none of those files in git: `scripts/stage_visualizations.sh
+[LIBRARY_CHECKOUT]` lays them into this tree at the paths named below (the build does it before `npm test`), and git
+ignores them. Change a visualization in the library, never here. The paths in this file are where the staged copies sit.
+
 **Visualizers are moving onto a shared runtime** (`static/js/lib/viz-runtime.js`, design in `VIZ_RUNTIME.md`).
 Migrated so far: **knn**, **svm**, **pca-explorer**, **dtree**, **linear-transform**, **naive-bayes**, **logistic-regression**, **perceptron**, **clustering**, **markov**, **minimax**, **astar**, **entropy**, **cross-entropy**, **bbn**, **shidoku**, **expert**, **neural-network**, **backpropagation**, **normalization**, **cnn**, **rnn**, **bpe**, **markov-babbler**, **attention**, **transformer**, **mnist**, **diffusion**, **reinforcement-learning** and **rlhf** (rebuilt), **bandits** (new; **pca** redirects to pca-explorer); **regularization** and **linear-regression** (page mode: their own code, on the
 runtime). A rebuilt page is the template for the next one; follow section 7b, not the IIFE pattern.

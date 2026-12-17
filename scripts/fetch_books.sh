@@ -6,7 +6,7 @@
 # Needs gh (signed in, or GH_TOKEN).
 set -eu
 cd "$(dirname "$0")/.."
-repo=${GITHUB_REPOSITORY:-wtheisen/ai-landing-page}
+repo=${GITHUB_REPOSITORY:-wtheisen-courses/ai-landing-page}
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 gh release download books -R "$repo" -D "$tmp" --pattern '*.tar.gz'
 rm -rf ai2ai ballm

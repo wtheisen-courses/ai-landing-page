@@ -215,6 +215,10 @@ module.exports = function(eleventyConfig) {
     return md.render(content);
   });
 
+  // The visualizations' pages (src/visualizations/, src/dev/, the components) are staged from the library and ignored
+  // by git (scripts/stage_visualizations.sh), so templates aren't picked by .gitignore: nothing else under src/ is in it.
+  eleventyConfig.setUseGitIgnore(false);
+
   // ===== PASSTHROUGH COPY =====
   // Copy static assets
   eleventyConfig.addPassthroughCopy({ "static": "static" });
