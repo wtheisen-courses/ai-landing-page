@@ -224,9 +224,9 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "static": "static" });
   eleventyConfig.addPassthroughCopy({ "static/ico/favicon.ico": "favicon.ico" });
   eleventyConfig.addPassthroughCopy({ "CNAME": "CNAME" });
-  // AI2AI textbook: landing page + chapters (fetched at build: scripts/fetch_books.sh)
-  eleventyConfig.addPassthroughCopy({ "ai2ai": "ai2ai" });
-  eleventyConfig.addPassthroughCopy({ "ballm": "ballm" });   // BaLLM, the CSE 10124 book (same editor as AI2AI)
+  // The books, every course's (ai2ai/, ballm/, rl/ …), each at its folder on the site: fetched into _books/ at build
+  // (scripts/fetch_books.sh)
+  eleventyConfig.addPassthroughCopy({ "_books": "/" });
   eleventyConfig.addPassthroughCopy({ "404.html": "404.html" });
 
   // ===== WATCH TARGETS =====
