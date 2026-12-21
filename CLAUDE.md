@@ -74,5 +74,6 @@ npm run serve    # Dev server with hot reload
 
 ### The books
 
-The AI2AI and BaLLM chapters aren't in git here: billding-blocks (tools/site_books.py) publishes them to this repo's
-release `books` and branch `published`, and `scripts/fetch_books.sh` puts them in place at build time.
+The courses' books (AI2AI's ai2ai/, BaLLM's ballm/, RL's rl/) aren't in git here: billding-blocks (tools/site_books.py)
+publishes them to this repo's release `books` and branch `published`, and `scripts/fetch_books.sh` puts them in
+`_books/` at build time, which Eleventy copies to the site's root. Neither side keeps a list of the books.
