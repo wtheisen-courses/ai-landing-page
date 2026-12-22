@@ -74,15 +74,15 @@ function parseDateAdded(dateStr) {
 }
 
 // Find book cover thumbnail
-function findCoverImage(name, coverField) {
+function findCoverImage(name, author, coverField) {
   if (coverField) return coverField;
 
   // Try to find in book_cover_thumbnails directory
   const thumbnailDir = path.join(process.cwd(), 'static', 'img', 'book_cover_thumbnails');
   if (!fs.existsSync(thumbnailDir)) return '';
 
-  // Slugify the name for matching
-  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  // The file is named by title and author, since titles repeat (matches cover_slug in scripts/fetch_book_covers.py)
+  const slug = `${name} ${author}`.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 
   const extensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
   for (const ext of extensions) {
@@ -174,7 +174,7 @@ function loadResourcesFromCSV(text) {
     }
 
     // Library-specific fields
-    const resolvedCover = findCoverImage(name, cover);
+    const resolvedCover = findCoverImage(name, author, cover);
     if (resolvedCover) entry.cover = resolvedCover;
     if (checkedOut) entry.checked_out = true;
     if (rating) entry.rating = rating;
