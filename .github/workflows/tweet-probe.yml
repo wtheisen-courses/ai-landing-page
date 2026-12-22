@@ -1,0 +1,12 @@
+name: Tweet probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-2ssrmo]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/tweet_probe.py
