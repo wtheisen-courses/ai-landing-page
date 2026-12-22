@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import difflib
+import json
 import pathlib
 import re
 import sys
@@ -19,6 +20,7 @@ import requests
 SEARCH_URL = "https://openlibrary.org/search.json"
 COVER_FMT = "https://covers.openlibrary.org/b/{key}/{value}-{size}.jpg?default=false"
 GOOGLE_BOOKS_SEARCH_URL = "https://www.googleapis.com/books/v1/volumes"
+GOOGLE_BOOKS_VIEW_URL = "https://books.google.com/books"  # the Dynamic Links lookup: by ISBN, no key and no daily quota
 GOOGLE_BOOKS_DISABLED = False
 
 ISBN_KEYS = (
@@ -287,7 +289,7 @@ def search_open_library(title: str, author: str, timeout: int) -> List[Tuple[str
     docs_by_key = {}
     query_author = primary_author(author)
     for query_title in title_variants(title):
-        params = {"title": query_title, "limit": 10}
+        params = {"title": query_title, "limit": 10, "fields": "key,title,author_name,cover_i,edition_key,isbn"}
         if query_author:
             params["author"] = query_author
         try:
@@ -411,11 +413,34 @@ def download_candidate(key: str, value: str, size: str, timeout: int) -> Tuple[s
         response = requests.get(url, timeout=timeout)
     except requests.RequestException as exc:
         print(f"[warn] cover fetch error for {key}:{value}: {exc}", file=sys.stderr)
-        return (None, None)
+    else:
+        content_type = response.headers.get("content-type", "")
+        if response.status_code == 200 and content_type.startswith("image/"):
+            return url, response.content
+    if key == "isbn":
+        return download_google_isbn_cover(value, timeout)
+    return (None, None)
 
-    content_type = response.headers.get("content-type", "")
-    if response.status_code == 200 and content_type.startswith("image/"):
-        return url, response.content
+
+def download_google_isbn_cover(isbn: str, timeout: int) -> Tuple[str, bytes] | Tuple[None, None]:
+    """Google Books' cover of exactly this ISBN. It lists a thumbnail only for a book whose cover it has."""
+    params = {"bibkeys": f"ISBN:{isbn}", "jscmd": "viewapi", "callback": "x"}
+    try:
+        response = requests.get(GOOGLE_BOOKS_VIEW_URL, params=params, timeout=timeout)
+        response.raise_for_status()
+        books = json.loads(response.text[response.text.index("(") + 1:response.text.rindex(")")])
+        thumbnail = next((book["thumbnail_url"] for book in books.values() if book.get("thumbnail_url")), None)
+        if not thumbnail:
+            return (None, None)
+        # zoom=5 is the small thumbnail and zoom=1 the largest that isn't often a "no image" picture
+        url = thumbnail.replace("&edge=curl", "").replace("zoom=5", "zoom=1")
+        cover = requests.get(url, timeout=timeout)
+        cover.raise_for_status()
+    except (requests.RequestException, ValueError) as exc:
+        print(f"[warn] Google Books lookup failed for ISBN {isbn}: {exc}", file=sys.stderr)
+        return (None, None)
+    if cover.headers.get("content-type", "").startswith("image/"):
+        return url, cover.content
     return (None, None)
 
 
