@@ -163,6 +163,17 @@ module.exports = function(eleventyConfig) {
     return str.replace(/https?:\/\/[^\s]+/g, '').trim();
   });
 
+  // An X post's words name its picture without https://
+  eleventyConfig.addFilter("stripPictureLinks", text => String(text || '').replace(/\s*pic\.twitter\.com\/\w+/g, '').trim());
+
+  // The newest links of the Learning list. Of one day's, the lowest in the Sheet is the newest. A link the saver hasn't
+  // looked up yet (its name is still its address) waits until it has a title.
+  eleventyConfig.addFilter("newestSaves", (items, count) => (items || [])
+    .filter(item => item.link && item.name !== item.link && item.date_added_sort_key)
+    .map((item, row) => ({ item, row }))
+    .sort((a, b) => b.item.date_added_sort_key.localeCompare(a.item.date_added_sort_key) || b.row - a.row)
+    .slice(0, count).map(({ item }) => item));
+
   eleventyConfig.addFilter("tweetId", link => (String(link || '').match(/\/status\/(\d+)/) || [])[1] || '');
 
   // The Learning list's filter buttons

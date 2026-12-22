@@ -1,0 +1,80 @@
+{# The newest links from the Learning list, one at a time: a strip that scrolls and snaps, so a finger can swipe it.
+   The arrows, the dots and the slow turning are the script's; without it the strip still scrolls. #}
+{% set recent = resources | filterLearning | newestSaves(5) %}
+{% if recent | length > 0 %}
+<section class="recent-saves" aria-label="Recently saved links">
+    <div class="recent-saves-bar">
+        <strong>Recently saved</strong>
+        <a href="#learning">See all</a>
+    </div>
+    <div class="recent-saves-track">
+        {% for item in recent %}
+        {% set is_tweet = (item.type | learningKind) == 'tweet' %}
+        {% set words = (item.notes or item.name) | stripUrls | stripPictureLinks if is_tweet else item.name %}
+        <div class="recent-saves-slide">
+            <div class="learning-card">
+                <div class="learning-card-header">
+                    <div class="learning-card-icon{{ ' tweet-icon' if is_tweet }}"><i class="{{ item.type | typeIcon }}"></i></div>
+                    <div class="learning-card-title-group">
+                        <h4 class="learning-card-title">
+                            <a href="{{ item.link }}" target="_blank" rel="noopener">{{ words or 'Post on X' }}</a>
+                        </h4>
+                        <p class="learning-card-author">{{ item.author }}{% if item.author and item.date_added_display %} &middot; {% endif %}{{ item.date_added_display }}</p>
+                    </div>
+                </div>
+                {# X's embed, filled in by the Learning list's script (learning.njk) once the card is seen #}
+                {% if is_tweet and 'pic.twitter.com/' in (item.notes | default('')) %}<div class="learning-card-embed" data-tweet="{{ item.link | tweetId }}"></div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="recent-saves-controls" hidden>
+        <button type="button" class="recent-saves-step" data-step="-1" aria-label="Previous link">&lsaquo;</button>
+        {% for item in recent %}<button type="button" class="recent-saves-dot" data-to="{{ loop.index0 }}" aria-label="Link {{ loop.index }} of {{ recent | length }}"></button>{% endfor %}
+        <button type="button" class="recent-saves-step" data-step="1" aria-label="Next link">&rsaquo;</button>
+    </div>
+</section>
+<script>
+(function() {
+    var box = document.querySelector('.recent-saves'), track = box.querySelector('.recent-saves-track');
+    var controls = box.querySelector('.recent-saves-controls'), dots = controls.querySelectorAll('[data-to]');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, turning;
+    // a post with its picture is as tall as X makes it, so it's scaled to fit the card, but never too small to read:
+    // what's left of a very tall one fades out at the bottom
+    box.querySelectorAll('.learning-card-embed').forEach(function(embed) {
+        var fit = new ResizeObserver(function() {
+            var post = embed.querySelector('.twitter-tweet');
+            if (!post || !post.offsetHeight) return;
+            var scale = Math.max(0.62, Math.min(1, embed.clientHeight / post.offsetHeight));
+            post.style.transform = 'scale(' + scale + ')';
+            embed.classList.toggle('is-cut', post.offsetHeight * scale > embed.clientHeight + 1);
+        });
+        fit.observe(embed);
+        new MutationObserver(function() { [].forEach.call(embed.children, function(c) { fit.observe(c); }); }).observe(embed, { childList: true });
+    });
+    if (dots.length < 2) return;
+    controls.hidden = false;
+    var at = function() { return Math.round(track.scrollLeft / track.clientWidth); };
+    var go = function(i) {
+        track.scrollTo({ left: (i + dots.length) % dots.length * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+    };
+    var mark = function() {
+        var now = at();
+        dots.forEach(function(d, i) { d.setAttribute('aria-current', i === now ? 'true' : 'false'); });
+    };
+    track.addEventListener('scroll', mark, { passive: true });
+    mark();
+    // it turns by itself until someone uses it, and waits while it's pointed at or focused
+    if (!still) turning = setInterval(function() {
+        if (!document.hidden && !box.matches(':hover') && !box.contains(document.activeElement)) go(at() + 1);
+    }, 7000);
+    ['click', 'touchstart', 'wheel'].forEach(function(e) {
+        box.addEventListener(e, function() { clearInterval(turning); }, { passive: true });
+    });
+    controls.addEventListener('click', function(e) {
+        var b = e.target.closest('button');
+        if (b) go(b.dataset.to ? +b.dataset.to : at() + +b.dataset.step);
+    });
+})();
+</script>
+{% endif %}
