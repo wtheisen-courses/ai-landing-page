@@ -15,5 +15,5 @@ jobs:
           python3 -m http.server 8099 -d docs >/dev/null 2>&1 &
           sleep 2; cd $GITHUB_WORKSPACE; NODE_PATH=/tmp/pw/node_modules node .probe/shot.js
       - run: |
-          cd .probe/out && montage light-*.png dark-1.png dark-2.png phone-0.png phone-1.png phone-2.png -tile 3x -geometry 900x+6+6 -quality 80 /tmp/all.jpg
+          cd .probe/out && montage light-*.png dark-1.png -tile 2x -geometry 900x+6+6 /tmp/a.png && montage phone-*.png -tile 5x -geometry 360x+4+4 /tmp/b.png && convert /tmp/a.png /tmp/b.png -append -quality 82 /tmp/all.jpg
           echo IMGSTART; base64 -w 4000 /tmp/all.jpg; echo IMGEND
