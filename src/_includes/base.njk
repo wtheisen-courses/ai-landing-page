@@ -621,6 +621,9 @@
 	.learning-card-embed {
 	    padding: 0 12px;
 	}
+	.learning-card.has-embed .learning-card-body {
+	    display: none;
+	}
 	.learning-card-embed .twitter-tweet {
 	    margin: 0 0 8px !important;
 	}
@@ -677,10 +680,43 @@
 	    scroll-snap-align: start;
 	    scroll-snap-stop: always;
 	}
+	.recent-saves .learning-card {
+	    height: 300px;
+	}
+	.recent-saves .learning-card-header {
+	    margin: auto 0;
+	    padding: 12px 24px;
+	}
+	.recent-saves .learning-card-embed {
+	    flex: 1 1 0;
+	    min-height: 0;
+	    display: flex;
+	    justify-content: center;
+	    align-items: flex-start;
+	    padding: 0;
+	    margin: 8px;
+	    overflow: hidden;
+	}
+	.recent-saves .learning-card-embed:empty {
+	    display: block;
+	    flex: 0 0 1px;
+	    margin: 0;
+	}
+	.recent-saves .learning-card-embed .twitter-tweet {
+	    flex: 0 0 auto;
+	    width: 380px !important;
+	    max-width: 100% !important;
+	    margin: 0 !important;
+	    transform-origin: top center;
+	}
+	.recent-saves .has-embed .learning-card-header {
+	    display: none;
+	}
 	.recent-saves .learning-card-title {
 	    display: -webkit-box;
 	    -webkit-box-orient: vertical;
-	    -webkit-line-clamp: 3;
+	    -webkit-line-clamp: 7;
+	    font-size: 1.15em;
 	    overflow: hidden;
 	    overflow-wrap: anywhere;
 	}

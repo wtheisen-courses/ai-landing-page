@@ -19,9 +19,11 @@
                         <h4 class="learning-card-title">
                             <a href="{{ item.link }}" target="_blank" rel="noopener">{{ words or 'Post on X' }}</a>
                         </h4>
-                        <p class="learning-card-author">{{ item.author }}{% if item.author and item.date_added_display %} &middot; {% endif %}{{ item.date_added_display }}{% if 'pic.twitter.com/' in (item.notes | default('')) %} &middot; has a picture{% endif %}</p>
+                        <p class="learning-card-author">{{ item.author }}{% if item.author and item.date_added_display %} &middot; {% endif %}{{ item.date_added_display }}</p>
                     </div>
                 </div>
+                {# X's embed, filled in by the Learning list's script (learning.njk) once the card is seen #}
+                {% if is_tweet and 'pic.twitter.com/' in (item.notes | default('')) %}<div class="learning-card-embed" data-tweet="{{ item.link | tweetId }}"></div>{% endif %}
             </div>
         </div>
         {% endfor %}
@@ -37,6 +39,15 @@
     var box = document.querySelector('.recent-saves'), track = box.querySelector('.recent-saves-track');
     var controls = box.querySelector('.recent-saves-controls'), dots = controls.querySelectorAll('[data-to]');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, turning;
+    // a post with its picture is as tall as X makes it, so it's scaled to fit the card
+    box.querySelectorAll('.learning-card-embed').forEach(function(embed) {
+        var fit = new ResizeObserver(function() {
+            var post = embed.querySelector('.twitter-tweet');
+            if (post && post.offsetHeight) post.style.transform = 'scale(' + Math.min(1, embed.clientHeight / post.offsetHeight) + ')';
+        });
+        fit.observe(embed);
+        new MutationObserver(function() { [].forEach.call(embed.children, function(c) { fit.observe(c); }); }).observe(embed, { childList: true });
+    });
     if (dots.length < 2) return;
     controls.hidden = false;
     var at = function() { return Math.round(track.scrollLeft / track.clientWidth); };

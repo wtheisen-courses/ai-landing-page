@@ -239,7 +239,7 @@
                     return twttr.widgets.createTweet(e.target.dataset.tweet, e.target, { dnt: true, conversation: 'none', theme: dark ? 'dark' : 'light' });
                 }).then(function(shown) {
                     // the embed holds the words too, so the card's own copy steps aside
-                    if (shown) window.jQuery(e.target).closest('.learning-card').find('.learning-card-body').hide();
+                    if (shown) e.target.closest('.learning-card').classList.add('has-embed');
                 }).catch(function() {});   // no embed: the card keeps its text and its link
             });
         }, { rootMargin: '200px' });
