@@ -9,4 +9,4 @@ jobs:
     permissions: {contents: read}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/tweet_probe.py
+      - run: node test/live-probe.cjs

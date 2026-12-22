@@ -11,8 +11,15 @@
     {# For tweets: short title (first 3 words), strip URLs from notes #}
     {% set tweet_title = display_name | stripUrls | truncateWords(3) if is_tweet else display_name %}
     {% set tweet_text = item.notes | stripUrls if is_tweet else item.notes %}
+    {# A link the saver hasn't filled in yet (apps-script/learning-saver.js) is named by its address #}
+    {% if is_tweet and not tweet_title %}{% set tweet_title = 'Post on X' %}{% endif %}
+    {% set media_data = item.media | parseJson if is_tweet else null %}
+    {% set has_images = media_data and media_data.images and media_data.images.length > 0 %}
+    {# Tweets saved since 2026-12 have no pictures of their own: X's embed shows them (the script below) #}
+    {% set embed_id = item.link | tweetId if is_tweet and not has_images and 'pic.twitter.com/' in (item.notes | default('')) else '' %}
+    {% set kind = item.type | learningKind %}
 
-    <div class="learning-card-wrapper" data-haystack="{{ search_blob }}">
+    <div class="learning-card-wrapper" data-kind="{{ kind }}" data-haystack="{{ search_blob }}">
         <div class="learning-card">
             <div class="learning-card-header">
                 <div class="learning-card-icon{{ ' tweet-icon' if is_tweet else '' }}">
@@ -50,16 +57,14 @@
                     </a>
                 </div>
             {% endif %}
-            {% if is_tweet and item.media %}
-                {% set media_data = item.media | parseJson %}
-                {% if media_data and media_data.images and media_data.images.length > 0 %}
-                    <div class="learning-card-media">
-                        {% for img in media_data.images %}
-                            <img src="/static/img/tweets/{{ img }}" alt="Tweet media" loading="lazy">
-                        {% endfor %}
-                    </div>
-                {% endif %}
+            {% if has_images %}
+                <div class="learning-card-media">
+                    {% for img in media_data.images %}
+                        <img src="/static/img/tweets/{{ img }}" alt="Tweet media" loading="lazy">
+                    {% endfor %}
+                </div>
             {% endif %}
+            {% if embed_id %}<div class="learning-card-embed" data-tweet="{{ embed_id }}"></div>{% endif %}
             {% if (item.notes and not is_tweet) or (is_tweet and tweet_text) %}
                 <div class="learning-card-body">
                     {% if is_tweet %}
@@ -121,6 +126,11 @@
                     <input type="text" id="learning-search" class="form-control" placeholder="Search learning resources by title, author, type, or notes&hellip;">
                 </div>
             </div>
+            <div class="btn-group" id="learning-kinds" role="group" aria-label="Show only" style="margin-bottom: 10px;">
+                {% for k in [['', 'All'], ['tweet', 'Tweets'], ['paper', 'Papers'], ['video', 'Videos'], ['other', 'Everything else']] %}
+                    <button type="button" class="btn btn-default{{ ' active' if loop.first }}" data-kind="{{ k[0] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ k[1] }}</button>
+                {% endfor %}
+            </div>
         </div>
     </div>
 
@@ -176,18 +186,64 @@
     <script>
     window.addEventListener("load", function() {
         if (window.jQuery) {
-            var $learningCards = window.jQuery('.learning-card-wrapper');
-            window.jQuery('#learning-search').on('input', function() {
-                var term = window.jQuery(this).val().toLowerCase().trim();
-                $learningCards.each(function() {
-                    var $card = window.jQuery(this);
-                    var haystack = ($card.data('haystack') || '').toString();
-                    var fallback = $card.text().toLowerCase();
-                    var matches = term === '' || haystack.indexOf(term) !== -1 || fallback.indexOf(term) !== -1;
-                    $card.toggle(matches);
+            var $ = window.jQuery, kind = '';
+            var $cards = $('.learning-card-wrapper'), $years = $('#learning-archive .panel');
+            var opened = $years.map(function() { return $(this).find('.panel-collapse').hasClass('in'); }).get();
+            var narrowed = false;
+            // the year panels show how many of their cards match, and one with a match opens while the list is narrowed
+            var show = function() {
+                var term = $('#learning-search').val().toLowerCase().trim();
+                $cards.each(function() {
+                    var haystack = ($(this).data('haystack') || '').toString();
+                    $(this).toggle((!kind || this.dataset.kind === kind) && (!term || haystack.indexOf(term) !== -1));
                 });
+                var was = narrowed;
+                narrowed = !!(term || kind);
+                $years.each(function(i) {
+                    var n = $(this).find('.learning-card-wrapper').filter(function() { return this.style.display !== 'none'; }).length;
+                    $(this).toggle(n > 0).find('.badge').text(n);
+                    if (narrowed || was) {
+                        var open = narrowed || opened[i];
+                        $(this).find('.panel-collapse').toggleClass('in', open).css('height', '').attr('aria-expanded', open);
+                        $(this).find('.panel-heading button').attr('aria-expanded', open).toggleClass('collapsed', !open);
+                    }
+                });
+            };
+            $('#learning-search').on('input', show);
+            $('#learning-kinds button').on('click', function() {
+                kind = this.dataset.kind;
+                $('#learning-kinds button').removeClass('active').attr('aria-pressed', 'false');
+                $(this).addClass('active').attr('aria-pressed', 'true');
+                show();
             });
         }
+
+        // A tweet's picture, through X's own embed: its script loads only when such a card is about to be seen
+        var embeds = document.querySelectorAll('.learning-card-embed'), x;
+        if (!embeds.length || !window.IntersectionObserver) return;
+        var ready = function() {
+            return x = x || new Promise(function(done, fail) {
+                var s = document.createElement('script');
+                s.src = 'https://platform.twitter.com/widgets.js';
+                s.onload = function() { window.twttr.ready(done); };
+                s.onerror = fail;
+                document.head.appendChild(s);
+            });
+        };
+        var seen = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (!e.isIntersecting) return;
+                seen.unobserve(e.target);
+                var dark = (document.documentElement.getAttribute('data-theme') || '').indexOf('dark') !== -1;
+                ready().then(function(twttr) {
+                    return twttr.widgets.createTweet(e.target.dataset.tweet, e.target, { dnt: true, conversation: 'none', theme: dark ? 'dark' : 'light' });
+                }).then(function(shown) {
+                    // the embed holds the words too, so the card's own copy steps aside
+                    if (shown) window.jQuery(e.target).closest('.learning-card').find('.learning-card-body').hide();
+                }).catch(function() {});   // no embed: the card keeps its text and its link
+            });
+        }, { rootMargin: '200px' });
+        embeds.forEach(function(el) { seen.observe(el); });
     });
     </script>
 {% else %}

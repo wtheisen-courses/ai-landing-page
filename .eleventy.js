@@ -163,6 +163,15 @@ module.exports = function(eleventyConfig) {
     return str.replace(/https?:\/\/[^\s]+/g, '').trim();
   });
 
+  eleventyConfig.addFilter("tweetId", link => (String(link || '').match(/\/status\/(\d+)/) || [])[1] || '');
+
+  // The Learning list's filter buttons
+  eleventyConfig.addFilter("learningKind", type => {
+    const t = String(type || '').toLowerCase();
+    if (t === 'tweet' || t === 'thread') return 'tweet';
+    return t === 'paper' || t === 'video' ? t : 'other';
+  });
+
   // Type icon mapping
   const TYPE_ICONS = {
     'book': 'fa-solid fa-book',
