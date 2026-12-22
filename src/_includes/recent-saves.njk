@@ -39,11 +39,15 @@
     var box = document.querySelector('.recent-saves'), track = box.querySelector('.recent-saves-track');
     var controls = box.querySelector('.recent-saves-controls'), dots = controls.querySelectorAll('[data-to]');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, turning;
-    // a post with its picture is as tall as X makes it, so it's scaled to fit the card
+    // a post with its picture is as tall as X makes it, so it's scaled to fit the card, but never too small to read:
+    // what's left of a very tall one fades out at the bottom
     box.querySelectorAll('.learning-card-embed').forEach(function(embed) {
         var fit = new ResizeObserver(function() {
             var post = embed.querySelector('.twitter-tweet');
-            if (post && post.offsetHeight) post.style.transform = 'scale(' + Math.min(1, embed.clientHeight / post.offsetHeight) + ')';
+            if (!post || !post.offsetHeight) return;
+            var scale = Math.max(0.62, Math.min(1, embed.clientHeight / post.offsetHeight));
+            post.style.transform = 'scale(' + scale + ')';
+            embed.classList.toggle('is-cut', post.offsetHeight * scale > embed.clientHeight + 1);
         });
         fit.observe(embed);
         new MutationObserver(function() { [].forEach.call(embed.children, function(c) { fit.observe(c); }); }).observe(embed, { childList: true });
