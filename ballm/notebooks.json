@@ -12,12 +12,6 @@
   "commit": "dc706a08244b399ac305482baccc29f4c1b184c6",
   "files": [
    {
-    "name": "Solutions_BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
-    "path": "ballm/rag-lora/Solutions_BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
-    "role": "solutions",
-    "sha": "918853df9cef95e63e087a1ace24169c43eeb1e6"
-   },
-   {
     "name": "BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
     "path": "ballm/rag-lora/BaLLM_Chapter_2.04_RAG_LoRA_and_Distillation.ipynb",
     "role": "student",
