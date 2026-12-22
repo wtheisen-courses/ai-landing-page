@@ -49,6 +49,9 @@ DEFAULT_TIMEOUT = 20
 
 ISBN_CLEAN_RE = re.compile(r"[^0-9Xx]")
 OLID_CLEAN_RE = re.compile(r"[^A-Za-z0-9]")
+# The ISBN in a store link: Amazon's /dp/ and /gp/product/ codes are the ISBN-10 of a printed book (B0... codes
+# aren't), and other shops put the ISBN-13 in the address.
+LINK_ISBN_RE = re.compile(r"/(?:dp|gp/product)/(\d{9}[\dXx])(?![0-9A-Za-z])|(?<!\d)(97[89]\d{10})(?!\d)")
 TOKEN_SPLIT_RE = re.compile(r"[\s,;/|]+")
 TITLE_NORMALIZE_RE = re.compile(r"[^a-z0-9]+")
 
@@ -88,9 +91,9 @@ def unique(seq: Iterable[str]) -> List[str]:
     return out
 
 
-def slugify(name: str) -> str:
-    """Convert a name to a filesystem-safe slug (matches resources.js logic)."""
-    return re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_')
+def cover_slug(title: str, author: str) -> str:
+    """A book's cover file name: title and author, since titles repeat (matches findCoverImage in resources.js)."""
+    return re.sub(r'[^a-z0-9]+', '_', f"{title} {author}".lower()).strip('_')
 
 
 @dataclass
@@ -98,7 +101,7 @@ class LibraryItem:
     index: int
     book_id: str
     title: str
-    slug: str  # Slugified title for filename
+    slug: str  # cover_slug(title, author), the file name
     author: str
     isbns: List[str]
     olids: List[str]
@@ -115,6 +118,8 @@ def collect_isbns(row: dict[str, str], header_map: dict[str, str]) -> List[str]:
             cleaned = ISBN_CLEAN_RE.sub("", token).upper()
             if cleaned:
                 values.append(cleaned)
+    for match in LINK_ISBN_RE.finditer(row_value(row, header_map, "link", "url", "href")):
+        values.append((match.group(1) or match.group(2)).upper())
     return unique(values)
 
 
@@ -178,7 +183,7 @@ def extract_library_items(rows: List[dict[str, str]], header_map: dict[str, str]
                 index=idx,
                 book_id=book_id.strip(),
                 title=title.strip(),
-                slug=slugify(title),
+                slug=cover_slug(title, author),
                 author=author.strip(),
                 isbns=collect_isbns(row, header_map),
                 olids=collect_olids(row, header_map),
