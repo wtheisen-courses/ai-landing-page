@@ -20,7 +20,7 @@
     {% set kind = item.type | learningKind %}
 
     <div class="learning-card-wrapper" data-kind="{{ kind }}" data-haystack="{{ search_blob }}">
-        <div class="learning-card">
+        <div class="learning-card{{ ' with-post' if embed_id }}">
             <div class="learning-card-header">
                 <div class="learning-card-icon{{ ' tweet-icon' if is_tweet else '' }}">
                     <i class="{{ icon_class }}"></i>
@@ -230,6 +230,14 @@
                 document.head.appendChild(s);
             });
         };
+        // a post is as tall as X makes it, so it's scaled to fit its card, but never too small to read:
+        // what's left of a very tall one fades out at the bottom
+        var fitPost = function(box, post) {
+            if (!post.offsetHeight) return;
+            var scale = Math.max(0.62, Math.min(1, box.clientHeight / post.offsetHeight));
+            post.style.transform = 'scale(' + scale + ')';
+            box.classList.toggle('is-cut', post.offsetHeight * scale > box.clientHeight + 1);
+        };
         var seen = new IntersectionObserver(function(entries) {
             entries.forEach(function(e) {
                 if (!e.isIntersecting) return;
@@ -239,7 +247,11 @@
                     return twttr.widgets.createTweet(e.target.dataset.tweet, e.target, { dnt: true, conversation: 'none', theme: dark ? 'dark' : 'light' });
                 }).then(function(shown) {
                     // the embed holds the words too, so the card's own copy steps aside
-                    if (shown) e.target.closest('.learning-card').classList.add('has-embed');
+                    if (!shown) return;
+                    e.target.closest('.learning-card').classList.add('has-embed');
+                    var fit = new ResizeObserver(function() { fitPost(e.target, shown); });
+                    fit.observe(e.target);
+                    fit.observe(shown);
                 }).catch(function() {});   // no embed: the card keeps its text and its link
             });
         }, { rootMargin: '200px' });
