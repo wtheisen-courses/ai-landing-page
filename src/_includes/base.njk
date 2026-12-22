@@ -675,6 +675,7 @@
 	}
 	.recent-saves-slide {
 	    flex: 0 0 100%;
+	    min-width: 0;
 	    display: flex;
 	    padding: 3px 2px 8px;
 	    scroll-snap-align: start;
@@ -682,6 +683,7 @@
 	}
 	.recent-saves .learning-card {
 	    height: 330px;
+	    min-width: 0;
 	}
 	.recent-saves .learning-card-header {
 	    margin: auto 0;
@@ -708,6 +710,8 @@
 	    max-width: 100% !important;
 	    margin: 0 !important;
 	    transform-origin: top center;
+	    border-radius: 12px;
+	    overflow: hidden;
 	}
 	.recent-saves .learning-card-embed.is-cut {
 	    -webkit-mask-image: linear-gradient(#000 82%, transparent);
