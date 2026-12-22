@@ -192,6 +192,7 @@ function lookUpPage(link) {
   };
   const title = meta('citation_title') || meta('og:title') || words((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
   if (!title) throw new Error('the page has no title');
+  if (/^(verifying your browser|just a moment|attention required|access denied|are you a robot)/i.test(title)) throw new Error('the site turned the lookup away');
   const writers = (html.match(/<meta\b[^>]*name\s*=\s*["']citation_author["'][^>]*>/gi) || []).length;
   const first = meta('citation_author').split(',')[0];
   return { name: clip(title, 300), author: first ? first + (writers > 1 ? ' et al.' : '') : clip(meta('author') || meta('og:site_name'), 100) };

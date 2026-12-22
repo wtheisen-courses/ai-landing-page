@@ -47,6 +47,11 @@ test('when the lookup fails the link is still saved, and the hourly run fills it
   w.fillIn();
   assert.equal(w.grid[1][3], 'back again');
 });
+test("a site's robot check is not taken for a title", () => {
+  const w = world({ 'openreview.net/forum': [200, '<title>Verifying your browser | OpenReview</title>'] });
+  assert.equal(w.share('https://openreview.net/forum?id=ab'), 'Saved. The title will follow.');
+  assert.equal(w.grid[1][3], 'https://openreview.net/forum?id=ab');
+});
 test('the same tweet twice is one row', () => {
   const w = world({ 'status/5': oembed('hi') });
   w.share('https://x.com/a/status/5'); assert.equal(w.share('https://x.com/i/status/5?s=20'), 'Already in the list: hi');

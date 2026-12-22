@@ -1,6 +1,6 @@
-const fs=require('fs'),{execFileSync}=require('child_process');
-const g={UrlFetchApp:{fetch:u=>{let o='',code=0,type='';try{o=execFileSync('curl',['-sL','-m','20','-A','Mozilla/5.0 (compatible; Google-Apps-Script)','-w','\n%{http_code} %{content_type}',u],{maxBuffer:5e7}).toString()}catch(e){o='\n0 '}
- const i=o.lastIndexOf('\n');[code,type]=[Number(o.slice(i+1).split(' ')[0]),o.slice(i+1).split(' ').slice(1).join(' ')];return{getResponseCode:()=>code,getContentText:()=>o.slice(0,i),getHeaders:()=>({'Content-Type':type})}}}};
-const {lookUp}=new Function(...Object.keys(g),fs.readFileSync('apps-script/learning-saver.js','utf8')+'\nreturn {lookUp}')(...Object.values(g));
-for(const u of ['https://x.com/yulintwt/status/2015662742762594648','https://x.com/terriblemaps/status/2036783457003774072','https://x.com/techbromemes/status/2028550668215091259','https://x.com/karpathy/status/2031792523187040643','https://x.com/wagiecapital/status/2022723741332177141','https://arxiv.org/pdf/2001.08361','https://openreview.net/forum?id=1ikK0kHjvj','https://www.youtube.com/watch?v=aircAruvnKk','https://www.nature.com/articles/s41586-024-07566-y','https://sankalp.bearblog.dev/my-claude-code-experience-after-2-weeks-of-usage/','https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf'])
- {try{console.log('PROBE',u,JSON.stringify(lookUp(u)).slice(0,260))}catch(e){console.log('PROBE',u,'FAILED',e.message)}}
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('https://example.com');await p.setContent('<div id=a style="width:260px"></div><div id=b></div>');await p.addScriptTag({url:'https://platform.twitter.com/widgets.js'});
+for(const [el,id] of [['a','2036783457003774072'],['b','2028550668215091259']]){
+const ok=await p.evaluate(async([el,id])=>{await new Promise(r=>twttr.ready(r));const x=await Promise.race([twttr.widgets.createTweet(id,document.getElementById(el),{dnt:true,conversation:'none'}),new Promise(r=>setTimeout(()=>r('timeout'),20000))]);return x&&(x.offsetHeight||x)},[el,id]);
+await p.waitForTimeout(3000);const im=[];for(const f of p.frames().slice(1))im.push(...await f.evaluate(()=>[...document.images].filter(i=>i.naturalWidth>100).map(i=>new URL(i.src).host+new URL(i.src).pathname.slice(0,7)+' '+i.naturalWidth)).catch(()=>[]));
+console.log('PROBE embed',id,'height',ok,'pictures',JSON.stringify(im))}await b.close()})()

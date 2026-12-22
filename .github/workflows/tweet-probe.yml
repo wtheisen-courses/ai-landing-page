@@ -5,8 +5,8 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     permissions: {contents: read}
     steps:
       - uses: actions/checkout@v4
-      - run: node test/live-probe.cjs
+      - run: npm i --no-save playwright && npx playwright install --with-deps --only-shell chromium && node test/live-probe.cjs
