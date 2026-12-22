@@ -64,11 +64,14 @@
                     {% endif %}
                 </div>
                 <div class="panel-footer library-card-footer">
-                    <span class="label {{ status_class }}"
-                          data-toggle="tooltip"
-                          data-placement="top"
-                          title="{{ tooltip_text }}"
-                    >{{ status_text }}</span>
+                    <span>
+                        <span class="label {{ status_class }}"
+                              data-toggle="tooltip"
+                              data-placement="top"
+                              title="{{ tooltip_text }}"
+                        >{{ status_text }}</span>
+                        {% if item.read %}<span class="label label-info" data-toggle="tooltip" data-placement="top" title="I've read this one">Read</span>{% endif %}
+                    </span>
                     <span class="library-card-date" style="color: #777;">
                         <i class="fa fa-clock-o" style="margin-right: 6px;"></i>{{ date_added if date_added else 'Date not recorded' }}
                     </span>

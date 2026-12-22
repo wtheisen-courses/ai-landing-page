@@ -152,6 +152,7 @@ function loadResourcesFromCSV(text) {
     // Library-specific fields
     const cover = bestOf(row, 'cover', 'image', 'thumbnail', 'cover_image');
     const checkedOut = toBool(bestOf(row, 'checked_out', 'checkedout', 'status'));
+    const read = toBool(bestOf(row, 'read'));
     const rating = bestOf(row, 'rating', 'stars', 'score');
     const notes = bestOf(row, 'notes', 'description', 'summary');
     const media = bestOf(row, 'media');
@@ -177,6 +178,7 @@ function loadResourcesFromCSV(text) {
     const resolvedCover = findCoverImage(name, author, cover);
     if (resolvedCover) entry.cover = resolvedCover;
     if (checkedOut) entry.checked_out = true;
+    if (read) entry.read = true;
     if (rating) entry.rating = rating;
     if (notes) entry.notes = notes;
     if (media) entry.media = media;
