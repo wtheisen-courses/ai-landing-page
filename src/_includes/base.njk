@@ -516,8 +516,8 @@
 	    padding-right: 8px;
 	}
 	.learning-card-wrapper {
-	    flex: 1 1 calc(25% - 16px);
-	    max-width: calc(25% - 16px);
+	    flex: 1 1 calc(33.333% - 16px);
+	    max-width: calc(33.333% - 16px);
 	    min-width: 220px;
 	    display: flex;
 	}
@@ -533,10 +533,14 @@
 	        max-width: 100%;
 	    }
 	}
+	/* no card is taller than 340px, whatever is in it: long words and tall posts fade out at the bottom.
+	   One with a post from X takes the whole height at once, so nothing moves when the post arrives */
 	.learning-card {
 	    display: flex;
 	    flex-direction: column;
 	    width: 100%;
+	    min-width: 0;
+	    max-height: 340px;
 	    border-radius: 6px;
 	    border: 1px solid #ddd;
 	    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -545,11 +549,15 @@
 	    color: #333;
 	    transition: transform 0.2s ease, box-shadow 0.2s ease;
 	}
+	.learning-card.with-post {
+	    height: 340px;
+	}
 	.learning-card:hover {
 	    transform: translateY(-2px);
 	    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 	}
 	.learning-card-header {
+	    flex-shrink: 0;
 	    display: flex;
 	    align-items: flex-start;
 	    gap: 12px;
@@ -577,10 +585,15 @@
 	    min-width: 0;
 	}
 	.learning-card-title {
+	    display: -webkit-box;
+	    -webkit-box-orient: vertical;
+	    -webkit-line-clamp: 3;
 	    margin: 0 0 4px 0;
 	    font-size: 0.92em;
 	    font-weight: 600;
 	    line-height: 1.35;
+	    overflow: hidden;
+	    overflow-wrap: anywhere;
 	}
 	.learning-card-title a {
 	    color: inherit;
@@ -596,7 +609,12 @@
 	}
 	.learning-card-body {
 	    flex: 1 1 auto;
-	    padding: 0 12px 12px 12px;
+	    min-height: 0;
+	    overflow: hidden;
+	    overflow-wrap: anywhere;
+	    -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+	    mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+	    padding: 0 12px 18px 12px;
 	    font-size: 0.85em;
 	    color: #555;
 	    line-height: 1.5;
@@ -605,6 +623,9 @@
 	    margin: 0;
 	}
 	.learning-card-media {
+	    flex: 0 1 auto;
+	    min-height: 0;
+	    overflow: hidden;
 	    display: flex;
 	    flex-wrap: wrap;
 	    gap: 6px;
@@ -619,15 +640,38 @@
 	    object-fit: cover;
 	}
 	.learning-card-embed {
-	    padding: 0 12px;
+	    flex: 1 1 0;
+	    min-height: 0;
+	    display: flex;
+	    justify-content: center;
+	    align-items: flex-start;
+	    margin: 8px;
+	    overflow: hidden;
 	}
-	.learning-card.has-embed .learning-card-body {
-	    display: none;
+	.learning-card-embed:empty {
+	    display: block;
+	    flex: 0 0 1px;
+	    margin: 0;
 	}
 	.learning-card-embed .twitter-tweet {
-	    margin: 0 0 8px !important;
+	    flex: 0 0 auto;
+	    width: 380px !important;
+	    max-width: 100% !important;
+	    margin: 0 !important;
+	    transform-origin: top center;
+	    border-radius: 12px;
+	    overflow: hidden;
+	}
+	.learning-card-embed.is-cut {
+	    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+	    mask-image: linear-gradient(#000 82%, transparent);
+	}
+	.has-embed .learning-card-header,
+	.has-embed .learning-card-body {
+	    display: none;
 	}
 	.learning-card-footer {
+	    flex-shrink: 0;
 	    display: flex;
 	    align-items: center;
 	    justify-content: space-between;
@@ -683,50 +727,14 @@
 	}
 	.recent-saves .learning-card {
 	    height: 330px;
-	    min-width: 0;
 	}
 	.recent-saves .learning-card-header {
 	    margin: auto 0;
 	    padding: 12px 24px;
 	}
-	.recent-saves .learning-card-embed {
-	    flex: 1 1 0;
-	    min-height: 0;
-	    display: flex;
-	    justify-content: center;
-	    align-items: flex-start;
-	    padding: 0;
-	    margin: 8px;
-	    overflow: hidden;
-	}
-	.recent-saves .learning-card-embed:empty {
-	    display: block;
-	    flex: 0 0 1px;
-	    margin: 0;
-	}
-	.recent-saves .learning-card-embed .twitter-tweet {
-	    flex: 0 0 auto;
-	    width: 380px !important;
-	    max-width: 100% !important;
-	    margin: 0 !important;
-	    transform-origin: top center;
-	    border-radius: 12px;
-	    overflow: hidden;
-	}
-	.recent-saves .learning-card-embed.is-cut {
-	    -webkit-mask-image: linear-gradient(#000 82%, transparent);
-	    mask-image: linear-gradient(#000 82%, transparent);
-	}
-	.recent-saves .has-embed .learning-card-header {
-	    display: none;
-	}
 	.recent-saves .learning-card-title {
-	    display: -webkit-box;
-	    -webkit-box-orient: vertical;
 	    -webkit-line-clamp: 7;
 	    font-size: 1.15em;
-	    overflow: hidden;
-	    overflow-wrap: anywhere;
 	}
 	.recent-saves-controls {
 	    display: flex;
@@ -801,6 +809,8 @@
 	}
 	/* Video thumbnail styles */
 	.learning-card-thumbnail {
+	    flex: 0 1 auto;
+	    min-height: 0;
 	    position: relative;
 	    aspect-ratio: 16 / 9;
 	    overflow: hidden;
