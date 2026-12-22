@@ -652,6 +652,68 @@
 	.learning-card-link:hover {
 	    color: #1da1f2;
 	}
+	/* The newest saves, on the home page: the learning cards, one at a time */
+	.recent-saves {
+	    margin: 18px 0 10px;
+	}
+	.recent-saves-bar {
+	    display: flex;
+	    justify-content: space-between;
+	    margin-bottom: 6px;
+	}
+	.recent-saves-track {
+	    display: flex;
+	    overflow-x: auto;
+	    scroll-snap-type: x mandatory;
+	    scrollbar-width: none;
+	}
+	.recent-saves-track::-webkit-scrollbar {
+	    display: none;
+	}
+	.recent-saves-slide {
+	    flex: 0 0 100%;
+	    display: flex;
+	    padding: 3px 2px 8px;
+	    scroll-snap-align: start;
+	    scroll-snap-stop: always;
+	}
+	.recent-saves .learning-card-title {
+	    display: -webkit-box;
+	    -webkit-box-orient: vertical;
+	    -webkit-line-clamp: 3;
+	    overflow: hidden;
+	    overflow-wrap: anywhere;
+	}
+	.recent-saves-controls {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	}
+	.recent-saves-controls[hidden] {
+	    display: none;
+	}
+	.recent-saves-controls .recent-saves-step {
+	    width: 32px;
+	    height: 32px;
+	    padding: 0;
+	    border: 0;
+	    background: transparent;
+	    font-size: 24px;
+	    line-height: 1;
+	}
+	.recent-saves-dot {
+	    width: 24px;
+	    height: 24px;
+	    padding: 8px;
+	    border: 0;
+	    background: currentColor;
+	    background-clip: content-box;
+	    border-radius: 50%;
+	    opacity: 0.25;
+	}
+	.recent-saves-dot[aria-current="true"] {
+	    opacity: 0.8;
+	}
 	/* Learning cards dark theme */
 	[data-theme="gruvbox-dark"] .learning-card {
 	    border-color: #504945;
