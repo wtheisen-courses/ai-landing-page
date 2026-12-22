@@ -61,14 +61,15 @@ jobs:
           mkdir -p static/csv
           curl -L -s "$COURSE_RESOURCES_CSV_URL" -o static/csv/resources.csv
 
-      # a cache is saved only under a new key, so the key follows the sheet: a new book's cover is kept for later builds
+      # a cache is saved only under a new key, so the key follows the sheet: a new book's cover is kept for later builds.
+      # the restored cache goes over the covers in git: after replacing one of those, raise the version
       - name: Restore book cover cache
         uses: actions/cache@v4
         with:
           path: static/img/book_cover_thumbnails
-          key: book-covers-v2-${{ hashFiles('static/csv/resources.csv') }}
+          key: book-covers-v3-${{ hashFiles('static/csv/resources.csv') }}
           restore-keys: |
-            book-covers-v2-
+            book-covers-v3-
 
       - name: Restore YouTube thumbnail cache
         uses: actions/cache@v4
